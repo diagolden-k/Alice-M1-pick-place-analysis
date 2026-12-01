@@ -53,6 +53,7 @@ python ml/run_leakage_safe_augmentation.py # in-distribution train-only aug + ex
 python ml/validate_augmentation_ok.py      # is recommended aug statistically OK?
 python ml/build_novel_physics_features.py  # CSV/FK tip-over / regrasp / sync / slip / impact
 python ml/validate_novel_physics_features.py
+python ml/validate_combined_feature_bank.py  # existing 299 + novel 90 pooled
 ```
 
 Artifacts:
@@ -62,10 +63,11 @@ Artifacts:
 - `ml/outputs/augmentation_ok_validation/`
 - `ml/outputs/novel_physics_features/`
 - `ml/outputs/novel_physics_validation/`
+- `ml/outputs/combined_feature_bank_validation/`
 
 ### Novel physics features (candidates only)
 
-Locked k=5 is unchanged. Novel features may be **pre-registered** as a future ≤5 add-on after external confirmation; do not re-fish on these 48. See `ml/outputs/novel_physics_validation/novel_validation_report.md`.
+Locked k=5 is unchanged. Novel features may be **pre-registered** as a future ≤5 add-on after external confirmation; do not re-fish on these 48. Deduplicate finger_sync mean/rms (keep at_grasplift ± rms). See `novel_validation_report.md` and `combined_validation_report.md`.
 
 ### In-distribution augmentation rules
 

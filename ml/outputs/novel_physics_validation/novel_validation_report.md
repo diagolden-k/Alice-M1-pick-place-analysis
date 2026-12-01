@@ -43,17 +43,17 @@ Feasible CSV/FK novel features **do add usable signal**, but only as a **small c
 | + best one | 6 | 0.882 | 0.879 | +0.118 | −0.003 |
 | + all keep_strict | 46 | 0.824 | 0.775 | +0.059 | −0.107 |
 
-## Recommended a-priori add-on (≤5)
+## Recommended a-priori add-on (≤5, deduped)
 
 Do **not** re-freeze locked5. For a future external-episode confirm, pre-register:
 
 1. `novel_finger_sync_at_grasplift_mean`
 2. `novel_post_release_omega_max`
-3. `novel_finger_sync_rms`
-4. `novel_lift_closure_slope`
-5. `novel_finger_sync_mean`
+3. `novel_lift_closure_slope`
+4. `novel_palm_roll_place_std`
+5. `novel_finger_sync_rms`
 
-Optional tip-over watchlist (not in top5 by \|d\| but physics-aligned): `novel_palm_roll_place_std`.
+Drop `novel_finger_sync_mean` — it overlaps rms (|r|≈0.93) and at_grasplift (|r|≈0.88). Combined-bank check: `ml/outputs/combined_feature_bank_validation/`.
 
 ## Episode 2 sanity
 
