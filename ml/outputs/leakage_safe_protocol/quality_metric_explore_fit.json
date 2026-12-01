@@ -1,0 +1,47 @@
+{
+  "formula": "score = 100 * sum_i w_i * u_i  (no classifier blend)",
+  "weights_from": "explore Cohen's d",
+  "terms": [
+    {
+      "feature": "approach_track_err_std",
+      "direction": "invert",
+      "cohens_d_explore": -1.1534573737913887,
+      "q05": 0.02664622518694076,
+      "q95": 0.04622316171256227,
+      "weight": 0.2243786569643602
+    },
+    {
+      "feature": "approach_speed_maxabs",
+      "direction": "invert",
+      "cohens_d_explore": -0.8182632086193943,
+      "q05": 0.10934835164322808,
+      "q95": 0.18585134131176245,
+      "weight": 0.15917432578360138
+    },
+    {
+      "feature": "lift_closure_std",
+      "direction": "as_is",
+      "cohens_d_explore": 0.8021758227153691,
+      "q05": 0.008594312963719016,
+      "q95": 0.04618904008363549,
+      "weight": 0.1560448941069477
+    },
+    {
+      "feature": "carry_right_vy_mean",
+      "direction": "invert",
+      "cohens_d_explore": -1.4915656481154909,
+      "q05": -0.09020288917593883,
+      "q95": -0.005925618975502478,
+      "weight": 0.2901498611936204
+    },
+    {
+      "feature": "prop_retreat_burst_speed",
+      "direction": "as_is",
+      "cohens_d_explore": 0.8752112594371161,
+      "q05": 0.03320570858544784,
+      "q95": 0.11403171292568977,
+      "weight": 0.17025226195147017
+    }
+  ],
+  "confirm_corr_with_label": 0.6950072114870838
+}

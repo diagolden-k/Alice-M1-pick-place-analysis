@@ -1,0 +1,18 @@
+method,status,plus,locked,plus_mean,plus_loo,plus_632,locked_632,plus_cond,p_mid,ref
+explore/confirm once (C tuned),done,0.9411764705882353,0.7647058823529411,,,,,,,
+Wilson/Bayes posterior on confirm,done,,,0.8947368421052632,,,,,,
+LOO accuracy/AUC/Brier/logloss,done,,,,0.8958333333333334,,,,,
+"Nested CV (outer5, inner C)",done,0.8958333333333334,0.875,,,,,,,
+.632 / .632+ bootstrap,done,,,,,0.901379174467451,0.8612349100476049,,,
+Apparent vs LOO optimism,done,0.04166666666666663,,,,,,,,
+Multi-k stratified CV (3–8),done,,,,,,,,,
+Calibration slope/intercept,done,"{'intercept': 0.5329459459432645, 'slope': 0.24068291370595082}",,,,,,,,
+LOFO feature ablation,done,,,,,,,,,
+Bootstrap coefficient sign stability,done,,,,,,,,,
+VIF / condition number,done,,,,,,,3.736952381194884,,
+Learning curve (train-size),done,,,,,,,,,
+Train label-noise robustness,done,,,,,,,,,
+Permutation feature importance,done,,,,,,,,,
+McNemar LOO paired locked vs plus,done,,,,,,,,0.9999999999999998,
+Multi-model / split / noise / aug stress,prior,,,,,,,,,locked_plus_strict3_robustness
+External/new episodes,impossible_without_new_data,,,,,,,,,

@@ -1,0 +1,10 @@
+removed,loo_acc,delta
+approach_track_err_std,0.8541666666666666,-0.04166666666666674
+carry_right_vy_mean,0.875,-0.02083333333333337
+novel_finger_sync_at_grasplift_mean,0.875,-0.02083333333333337
+(none),0.8958333333333334,0.0
+lift_closure_std,0.8958333333333334,0.0
+approach_speed_maxabs,0.8958333333333334,0.0
+prop_retreat_burst_speed,0.8958333333333334,0.0
+novel_lift_closure_slope,0.8958333333333334,0.0
+novel_post_release_omega_max,0.8958333333333334,0.0

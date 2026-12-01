@@ -1,0 +1,103 @@
+{
+  "method": "local_gauss_mild",
+  "features": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed"
+  ],
+  "majority_baseline": 0.5625,
+  "leakage": {
+    "explore_confirm_episode_overlap": [],
+    "n_explore": 31,
+    "n_confirm": 17,
+    "synth_uses_only_explore_parents": true,
+    "confirm_never_in_train_matrix": true
+  },
+  "in_distribution": {
+    "n_synth_raw": 31,
+    "n_synth_kept": 23,
+    "keep_rate": 0.7419354838709677,
+    "maha_kept_mean": 1.324533400002449,
+    "maha_kept_p95": 1.8155229183560773,
+    "ks_min_p": 0.25391776761202084,
+    "ks_median_p": 0.5107882234319333,
+    "ks_n_sig_unadj_05": 0,
+    "class_mean_shift": [
+      {
+        "label": 0,
+        "mean_abs_delta": 0.0023577970908435844,
+        "max_abs_delta": 0.0051870748108996945,
+        "n_synth": 11
+      },
+      {
+        "label": 1,
+        "mean_abs_delta": 0.005320825488490105,
+        "max_abs_delta": 0.01198286415055605,
+        "n_synth": 12
+      }
+    ],
+    "pass_keep_rate_ge_0_5": true,
+    "pass_maha_p95_le_gate": true,
+    "pass_mean_abs_shift_lt_0_5std": true
+  },
+  "label_consistency": {
+    "real_model_C": 3.0,
+    "synth_label_agreement": 0.9130434782608695,
+    "majority_on_synth": 0.5217391304347826,
+    "pass_agreement_ge_0_8": true
+  },
+  "primary_confirm_utility": {
+    "confirm_acc_none": 0.7647058823529411,
+    "confirm_acc_aug": 0.8823529411764706,
+    "confirm_delta": 0.11764705882352944,
+    "confirm_acc_synth_only": 0.9411764705882353,
+    "confirm_acc_with_shuffled_synth_labels": 0.8823529411764706,
+    "pass_synth_only_ge_majority": true,
+    "pass_shuffle_not_better_than_aug": true,
+    "pass_aug_not_worse_than_none_by_2pp": true
+  },
+  "paired_from_previous_repeats": {
+    "n_pairs": 80,
+    "diff_mean": 0.004411764705882351,
+    "diff_std": 0.046586422642745436,
+    "diff_q05": -0.05882352941176472,
+    "diff_q50": 0.0,
+    "diff_q95": 0.11764705882352933,
+    "frac_aug_ge_none": 0.8625,
+    "wilcoxon_aug_gt_none_p": 0.20994869235947577,
+    "noninferiority_margin": 0.02,
+    "wilcoxon_noninferior_p": 1.89699730538222e-06,
+    "pass_noninferior": true,
+    "pass_not_clearly_worse": true
+  },
+  "fresh_paired_holdouts": {
+    "n": 30,
+    "delta_mean": -0.0019607843137254906,
+    "delta_std": 0.05001690045679497,
+    "frac_ge_0": 0.8,
+    "wilcoxon_noninferior_p": 0.024071753710782927,
+    "pass_noninferior": true
+  },
+  "checks": {
+    "no_explore_confirm_overlap": true,
+    "indist_keep_rate": true,
+    "indist_maha": true,
+    "indist_mean_shift": true,
+    "label_agreement": true,
+    "confirm_not_worse_2pp": true,
+    "synth_only_ge_majority": true,
+    "shuffle_not_better": true,
+    "paired_noninferior_saved": true,
+    "paired_noninferior_fresh": true
+  },
+  "n_pass": 10,
+  "n_total": 10,
+  "verdict": "augmentation_acceptable_with_caveats",
+  "caveats": [
+    "KS tests may flag mild local differences even for acceptable near-manifold noise.",
+    "Feature-space aug has no trajectory parent IDs; leakage check is via explore-only generation + original-only confirm.",
+    "Acceptable \u2260 deploy-ready; external episodes still required."
+  ]
+}

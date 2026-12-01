@@ -117,6 +117,24 @@ python3 ml/validate_generalization.py
 
 상세: `ml/outputs/validation/validation_report.md`
 
+## Leakage-safe 운영 프로토콜 (권장)
+
+원 top-25 OOF(~94%)는 selection leakage입니다. N=48에서는 **피처를 freeze**하고 explore/confirm으로만 보고합니다.
+
+```bash
+python3 ml/run_leakage_safe_protocol.py
+python3 ml/run_leakage_safe_extra_stats.py         # 추가 추론 검정
+python3 ml/run_leakage_safe_augmentation.py        # 분포 안 증강 + 검증 확대
+python3 ml/predict_episode.py --episode 2          # locked 모델 우선
+python3 ml/predict_episode.py --episode 2 --legacy # 구 top-25 번들
+```
+
+- 고정 피처: `ml/frozen_protocol/LOCKED_FEATURES.json` (k=5, 재선정 금지)
+- 규칙: `ml/frozen_protocol/PROTOCOL.md`
+- 1차 지표: **confirm Acc 1회 + bootstrap CI** (`ml/outputs/leakage_safe_protocol/`)
+- 추가 검증: Wilson/binomial/McNemar/FDR/.632/반복 holdout (`ml/outputs/leakage_safe_extra_stats/`)
+- 증강: train-only + OOD gate, confirm은 원본만 (`ml/outputs/leakage_safe_augmentation/`)
+
 ## 좌표계 참고
 
 CSV에 허리/베이스 관절이 없어 FK는 **torso_link 기준**입니다. 로봇 상세는 `ALICE_M1_ROBOT_INFO.md` 참고.
