@@ -178,6 +178,44 @@ SVM-RBF는 전 셋에서 LogReg보다 대체로 낮고 (TVT: stable9 0.85 / fixe
 - 그래도 majority(0.56)·permutation·adversarial·.632 모두에서 신호는 유지 → **폐기할 수준은 아님**.
 - 실무 인용: 고정 리스트 Acc를 쓰려면 soft leakage를 명시하거나, **nested 재선택 수치(~0.75)** 를 보수 보고.
 
+### 3.7 Tiny sets (k=3..5)
+
+스크립트: `ml/validate_tiny_feature_sets.py` → `ml/outputs/tiny_feature_sets/`
+
+stable9를 3~5개로 줄여 LogReg로 동일 계열 검증.
+
+#### Fixed curated (사전 지정 shortlist)
+
+| set | k | 5-fold | LOO | TVT mean±std | perm p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| k3_uni_core | 3 | 0.792 | 0.771 | 0.783±0.116 | 0.010 |
+| k3_lofo | 3 | 0.833 | 0.812 | 0.743±0.128 | 0.010 |
+| k3_phase_cover | 3 | 0.771 | 0.750 | 0.770±0.119 | 0.010 |
+| **k4_uni_lofo** | 4 | **0.875** | 0.812 | **0.860±0.111** | 0.010 |
+| k4_approach_carry_tilt | 4 | 0.833 | 0.833 | 0.803±0.130 | 0.010 |
+| **k5_stable_top** | 5 | **0.875** | **0.896** | **0.893±0.103** | 0.010 |
+| k5_kinematics | 5 | 0.792 | 0.750 | 0.783±0.116 | 0.010 |
+| stable9 (ref) | 9 | 0.875 | 0.896 | 0.900±0.089 | 0.010 |
+
+`k5_stable_top` = `carry_right_vy_mean`, `approach_speed_maxabs`, `approach_track_err_std`, `lift_closure_std`, `prop_retreat_burst_speed`  
+→ **9개와 LOO/TVT가 거의 동일** (4개 피처 제거해도 손실 거의 없음).
+
+#### Nested honest (train에서만 부분집합/top-k 선택)
+
+| protocol | k | 5-fold Acc | notes |
+| --- | ---: | ---: | --- |
+| nested best-subset (stable9) | 3 | **0.729** | LOO-outer는 **0.604** (선택 불안정) |
+| nested best-subset (stable9) | 4 | **0.854** | |
+| nested best-subset (stable9) | 5 | **0.854** | fold 공통: approach_speed/track + lift_closure |
+| nested top-\|d\| (pool40) | 3–5 | 0.63–0.67 | pool에서 즉석 top-k는 tiny에서 약함 |
+
+#### 해석 / 추천
+
+1. **k=5 (`k5_stable_top`)**: stable9 성능을 유지하는 최소 실용 셋. 1순위 고정 shortlist.
+2. **k=4 (`k4_uni_lofo`)**: TVT 0.86으로 준수, LOO 0.81 — 조금 더 공격적 축소.
+3. **k=3**: fixed도 ~0.75–0.81, nested는 **0.60–0.73** → 과도한 축소. 해석용 프로토타입만.
+4. 전체 데이터에서 LOO로 고른 enum best(k4 LOO 0.917)는 **선택 낙관** — 인용 시 nested 0.85와 함께.
+
 ---
 
 ## 4. 과적합인가? — 판정
@@ -217,7 +255,7 @@ SVM-RBF는 전 셋에서 LogReg보다 대체로 낮고 (TVT: stable9 0.85 / fixe
 
 1. **피처 선택·모델 선택을 모두 fold 안(nested)에서** 수행한 수치만 1차 지표로 사용 (또는 사전 고정 셋 + TVT/LOO).
 2. Quality score는 **라벨로 만든 가중치/확률을 같은 셋에서 상관 검증하지 말 것**.
-3. 기본 피처: **stable9 또는 fixed17**; pool40은 후보 풀 + honest 선택만.
+3. 기본 피처: **k5_stable_top (5개)** 또는 stable9 / fixed17; k=3은 비권장. pool40은 후보 풀 + honest 선택만.
 4. `episode_results`의 pred/P_success는 **OOF 또는 held-out**로 교체.
 5. FDR·효과크기·선택 안정도·dissimilar Acc를 보고서에 병기.
 6. 신규 demo/test 에피소드 **외부 holdout** 전에는 성능 숫자를 확정하지 말 것.
