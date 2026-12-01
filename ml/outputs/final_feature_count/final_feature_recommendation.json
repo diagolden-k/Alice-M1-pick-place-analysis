@@ -1,0 +1,468 @@
+{
+  "recommendation": {
+    "final_k": 5,
+    "final_name": "k5_grow_from_k5",
+    "final_features": [
+      "carry_right_vy_mean",
+      "approach_speed_maxabs",
+      "approach_track_err_std",
+      "lift_closure_std",
+      "prop_retreat_burst_speed"
+    ],
+    "metrics": {
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8933333333333332,
+      "tvt_acc_std": 0.10306416555826872,
+      "acc_632": 0.8700708246443394,
+      "adv_mean": 0.8541666666666667,
+      "nested_stab_cv5": 0.7083333333333334,
+      "soft_delta_cv5": 0.16666666666666663,
+      "score": 0.8575177061610849
+    },
+    "runner_up": {
+      "name": "k7_grow_from_k5",
+      "k": 7,
+      "features": [
+        "carry_right_vy_mean",
+        "approach_speed_maxabs",
+        "approach_track_err_std",
+        "lift_closure_std",
+        "prop_retreat_burst_speed",
+        "prop_tilt_pitch_release",
+        "carry_right_track_err_std"
+      ],
+      "score": 0.8576096215002723
+    },
+    "selection_rule": "score=0.35*LOO+0.25*TVT+0.25*.632+0.15*adv-0.15*soft\u0394; among within 0.015 of best score, choose smallest k on grow_from_k5/stable9 chain",
+    "enum_top_by_k": {
+      "3": [
+        "approach_track_err_std",
+        "lift_closure_std",
+        "carry_right_track_err_std"
+      ],
+      "4": [
+        "approach_track_err_std",
+        "lift_closure_std",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed"
+      ],
+      "5": [
+        "approach_track_err_std",
+        "lift_closure_std",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed",
+        "lift_duration"
+      ],
+      "6": [
+        "approach_speed_maxabs",
+        "approach_track_err_std",
+        "lift_closure_std",
+        "prop_tilt_pitch_release",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed"
+      ],
+      "7": [
+        "approach_speed_maxabs",
+        "approach_track_err_std",
+        "lift_closure_std",
+        "prop_tilt_pitch_release",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed",
+        "lift_duration"
+      ],
+      "8": [
+        "approach_speed_maxabs",
+        "approach_track_err_std",
+        "lift_closure_std",
+        "prop_tilt_pitch_release",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed",
+        "carry_right_vz_mean",
+        "lift_duration"
+      ],
+      "9": [
+        "approach_speed_maxabs",
+        "approach_track_err_std",
+        "lift_closure_std",
+        "prop_tilt_pitch_release",
+        "carry_right_vy_mean",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed",
+        "carry_right_vz_mean",
+        "lift_duration"
+      ]
+    },
+    "feature_votes_enum_plus_nested_inter": {
+      "approach_speed_maxabs": 9,
+      "approach_track_err_std": 12,
+      "lift_closure_std": 14,
+      "prop_tilt_pitch_release": 5,
+      "carry_right_vy_mean": 3,
+      "carry_right_track_err_std": 8,
+      "prop_retreat_burst_speed": 9,
+      "carry_right_vz_mean": 3,
+      "lift_duration": 5
+    }
+  },
+  "stress_chain": [
+    {
+      "name": "stable9",
+      "k": 9,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std,prop_retreat_burst_speed,carry_right_vz_mean,lift_duration",
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8999999999999998,
+      "tvt_acc_std": 0.08944271909999159,
+      "tvt_acc_q05": 0.745,
+      "tvt_acc_q50": 0.9,
+      "apparent": 0.9375,
+      "acc_632": 0.8765007156755164,
+      "acc_632plus": 0.8765007156755164,
+      "adv_mean": 0.8520833333333332,
+      "rand_mean": 0.8666666666666668,
+      "noise_s1": 0.7447916666666666,
+      "vote_agree": 0.909839516594635,
+      "oob_maj": 0.8958333333333334,
+      "early_to_late": 0.9166666666666666,
+      "late_to_early": 0.7916666666666666,
+      "nested_stab_cv5": 0.7291666666666666,
+      "soft_delta_cv5": 0.14583333333333337,
+      "nested_stab_jaccard": 0.3994505494505495,
+      "score": 0.8636043455855457
+    },
+    {
+      "name": "k7_grow_from_k5",
+      "k": 7,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release,carry_right_track_err_std",
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8933333333333332,
+      "tvt_acc_std": 0.09637888196533974,
+      "tvt_acc_q05": 0.7,
+      "tvt_acc_q50": 0.9,
+      "apparent": 0.9166666666666666,
+      "acc_632": 0.8766884860010892,
+      "acc_632plus": 0.8766884860010892,
+      "adv_mean": 0.8645833333333333,
+      "rand_mean": 0.8854166666666667,
+      "noise_s1": 0.7406249999999999,
+      "vote_agree": 0.9407195942038449,
+      "oob_maj": 0.8958333333333334,
+      "early_to_late": 0.8333333333333334,
+      "late_to_early": 0.75,
+      "nested_stab_cv5": 0.7083333333333334,
+      "soft_delta_cv5": 0.1875,
+      "nested_stab_jaccard": 0.3441414141414141,
+      "score": 0.8576096215002723
+    },
+    {
+      "name": "k5_grow_from_k5",
+      "k": 5,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed",
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8933333333333332,
+      "tvt_acc_std": 0.10306416555826872,
+      "tvt_acc_q05": 0.7,
+      "tvt_acc_q50": 0.9,
+      "apparent": 0.9166666666666666,
+      "acc_632": 0.8700708246443394,
+      "acc_632plus": 0.8700708246443394,
+      "adv_mean": 0.8541666666666667,
+      "rand_mean": 0.8916666666666666,
+      "noise_s1": 0.75625,
+      "vote_agree": 0.9468004180322426,
+      "oob_maj": 0.8958333333333334,
+      "early_to_late": 0.8333333333333334,
+      "late_to_early": 0.7916666666666666,
+      "nested_stab_cv5": 0.7083333333333334,
+      "soft_delta_cv5": 0.16666666666666663,
+      "nested_stab_jaccard": 0.3214285714285714,
+      "score": 0.8575177061610849
+    },
+    {
+      "name": "k8_grow_from_k5",
+      "k": 8,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release,carry_right_track_err_std,carry_right_vz_mean",
+      "cv5_acc": 0.8541666666666666,
+      "loo_acc": 0.875,
+      "tvt_acc_mean": 0.8966666666666665,
+      "tvt_acc_std": 0.09122621455602672,
+      "tvt_acc_q05": 0.7,
+      "tvt_acc_q50": 0.9,
+      "apparent": 0.9166666666666666,
+      "acc_632": 0.8687877740092185,
+      "acc_632plus": 0.8687877740092185,
+      "adv_mean": 0.8458333333333332,
+      "rand_mean": 0.8583333333333332,
+      "noise_s1": 0.7562499999999999,
+      "vote_agree": 0.9282968413082533,
+      "oob_maj": 0.875,
+      "early_to_late": 0.8333333333333334,
+      "late_to_early": 0.7916666666666666,
+      "nested_stab_cv5": 0.7291666666666666,
+      "soft_delta_cv5": 0.125,
+      "nested_stab_jaccard": 0.39822843822843823,
+      "score": 0.8557386101689711
+    },
+    {
+      "name": "k6_grow_from_k5",
+      "k": 6,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release",
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.9066666666666666,
+      "tvt_acc_std": 0.08537498983243796,
+      "tvt_acc_q05": 0.8,
+      "tvt_acc_q50": 0.9,
+      "apparent": 0.9166666666666666,
+      "acc_632": 0.8670732891152488,
+      "acc_632plus": 0.8670732891152488,
+      "adv_mean": 0.81875,
+      "rand_mean": 0.8666666666666666,
+      "noise_s1": 0.746875,
+      "vote_agree": 0.9392232319818682,
+      "oob_maj": 0.875,
+      "early_to_late": 0.7916666666666666,
+      "late_to_early": 0.75,
+      "nested_stab_cv5": 0.7083333333333334,
+      "soft_delta_cv5": 0.1875,
+      "nested_stab_jaccard": 0.3566666666666667,
+      "score": 0.8516641556121456
+    }
+  ],
+  "curated_by_k": [
+    {
+      "name": "k3_freq_prefix",
+      "k": 3,
+      "cv5_acc": 0.8333333333333334,
+      "loo_acc": 0.8125,
+      "tvt_acc_mean": 0.7433333333333334,
+      "tvt_acc_std": 0.12827920936595907,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std"
+    },
+    {
+      "name": "k4_freq_prefix",
+      "k": 4,
+      "cv5_acc": 0.8333333333333334,
+      "loo_acc": 0.8125,
+      "tvt_acc_mean": 0.8033333333333332,
+      "tvt_acc_std": 0.11967548714010831,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release"
+    },
+    {
+      "name": "k5_freq_prefix",
+      "k": 5,
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.875,
+      "tvt_acc_mean": 0.8833333333333332,
+      "tvt_acc_std": 0.11855612829185828,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean"
+    },
+    {
+      "name": "k5_grow_from_k5",
+      "k": 5,
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8933333333333332,
+      "tvt_acc_std": 0.10306416555826872,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed"
+    },
+    {
+      "name": "k6_freq_prefix",
+      "k": 6,
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.875,
+      "tvt_acc_mean": 0.8800000000000001,
+      "tvt_acc_std": 0.1077032961426901,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std"
+    },
+    {
+      "name": "k6_grow_from_k5",
+      "k": 6,
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.9066666666666666,
+      "tvt_acc_std": 0.08537498983243796,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release"
+    },
+    {
+      "name": "k7_freq_prefix",
+      "k": 7,
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8933333333333332,
+      "tvt_acc_std": 0.09637888196533974,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std,prop_retreat_burst_speed"
+    },
+    {
+      "name": "k7_grow_from_k5",
+      "k": 7,
+      "cv5_acc": 0.8958333333333334,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8933333333333332,
+      "tvt_acc_std": 0.09637888196533974,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release,carry_right_track_err_std"
+    },
+    {
+      "name": "k8_freq_prefix",
+      "k": 8,
+      "cv5_acc": 0.8541666666666666,
+      "loo_acc": 0.875,
+      "tvt_acc_mean": 0.8966666666666665,
+      "tvt_acc_std": 0.09122621455602672,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std,prop_retreat_burst_speed,carry_right_vz_mean"
+    },
+    {
+      "name": "k8_grow_from_k5",
+      "k": 8,
+      "cv5_acc": 0.8541666666666666,
+      "loo_acc": 0.875,
+      "tvt_acc_mean": 0.8966666666666665,
+      "tvt_acc_std": 0.09122621455602672,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release,carry_right_track_err_std,carry_right_vz_mean"
+    },
+    {
+      "name": "k9_freq_prefix",
+      "k": 9,
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8999999999999998,
+      "tvt_acc_std": 0.08944271909999159,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std,prop_retreat_burst_speed,carry_right_vz_mean,lift_duration"
+    },
+    {
+      "name": "k9_grow_from_k5",
+      "k": 9,
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8999999999999998,
+      "tvt_acc_std": 0.08944271909999159,
+      "features": "carry_right_vy_mean,approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed,prop_tilt_pitch_release,carry_right_track_err_std,carry_right_vz_mean,lift_duration"
+    },
+    {
+      "name": "stable9",
+      "k": 9,
+      "cv5_acc": 0.875,
+      "loo_acc": 0.8958333333333334,
+      "tvt_acc_mean": 0.8999999999999998,
+      "tvt_acc_std": 0.08944271909999159,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std,prop_retreat_burst_speed,carry_right_vz_mean,lift_duration"
+    }
+  ],
+  "nested_by_k": [
+    {
+      "name": "nested_best_subset_k3_from_stable9_cv5",
+      "k": 3,
+      "family": "nested_subset",
+      "cv5_acc": 0.7291666666666666,
+      "feature_jaccard": 0.54,
+      "features": "lift_closure_std"
+    },
+    {
+      "name": "nested_stability_k3",
+      "k": 3,
+      "family": "nested_stability",
+      "cv5_acc": 0.6666666666666666,
+      "feature_jaccard": 0.29000000000000004,
+      "features": "approach_track_err_std"
+    },
+    {
+      "name": "nested_best_subset_k4_from_stable9_cv5",
+      "k": 4,
+      "family": "nested_subset",
+      "cv5_acc": 0.8541666666666666,
+      "feature_jaccard": 0.4533333333333333,
+      "features": "lift_closure_std"
+    },
+    {
+      "name": "nested_stability_k4",
+      "k": 4,
+      "family": "nested_stability",
+      "cv5_acc": 0.6875,
+      "feature_jaccard": 0.31047619047619046,
+      "features": "approach_track_err_std"
+    },
+    {
+      "name": "nested_best_subset_k5_from_stable9_cv5",
+      "k": 5,
+      "family": "nested_subset",
+      "cv5_acc": 0.8541666666666666,
+      "feature_jaccard": 0.6190476190476191,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std"
+    },
+    {
+      "name": "nested_stability_k5",
+      "k": 5,
+      "family": "nested_stability",
+      "cv5_acc": 0.7083333333333334,
+      "feature_jaccard": 0.3214285714285714,
+      "features": "approach_track_err_std,carry_right_vy_mean"
+    },
+    {
+      "name": "nested_best_subset_k6_from_stable9_cv5",
+      "k": 6,
+      "family": "nested_subset",
+      "cv5_acc": 0.8541666666666666,
+      "feature_jaccard": 0.5904761904761905,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std"
+    },
+    {
+      "name": "nested_stability_k6",
+      "k": 6,
+      "family": "nested_stability",
+      "cv5_acc": 0.7083333333333334,
+      "feature_jaccard": 0.3566666666666667,
+      "features": "approach_track_err_std,carry_right_vy_mean"
+    },
+    {
+      "name": "nested_best_subset_k7_from_stable9_cv5",
+      "k": 7,
+      "family": "nested_subset",
+      "cv5_acc": 0.8541666666666666,
+      "feature_jaccard": 0.6722222222222223,
+      "features": "approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_retreat_burst_speed"
+    },
+    {
+      "name": "nested_stability_k7",
+      "k": 7,
+      "family": "nested_stability",
+      "cv5_acc": 0.7083333333333334,
+      "feature_jaccard": 0.3441414141414141,
+      "features": "approach_track_err_std,carry_right_vy_mean"
+    },
+    {
+      "name": "nested_best_subset_k8_from_stable9_cv5",
+      "k": 8,
+      "family": "nested_subset",
+      "cv5_acc": 0.8541666666666666,
+      "feature_jaccard": 0.8,
+      "features": "approach_speed_maxabs,approach_track_err_std,carry_right_vy_mean,lift_closure_std,prop_retreat_burst_speed"
+    },
+    {
+      "name": "nested_stability_k8",
+      "k": 8,
+      "family": "nested_stability",
+      "cv5_acc": 0.7291666666666666,
+      "feature_jaccard": 0.39822843822843823,
+      "features": "approach_track_err_std,carry_right_vy_mean,prop_retreat_burst_jspeed"
+    },
+    {
+      "name": "nested_best_subset_k9_from_stable9_cv5",
+      "k": 9,
+      "family": "nested_subset",
+      "cv5_acc": 0.875,
+      "feature_jaccard": 1.0,
+      "features": "approach_speed_maxabs,approach_track_err_std,carry_right_track_err_std,carry_right_vy_mean,carry_right_vz_mean,lift_closure_std,lift_duration,prop_retreat_burst_speed,prop_tilt_pitch_release"
+    },
+    {
+      "name": "nested_stability_k9",
+      "k": 9,
+      "family": "nested_stability",
+      "cv5_acc": 0.7291666666666666,
+      "feature_jaccard": 0.3994505494505495,
+      "features": "approach_track_err_std,carry_right_vy_mean,prop_retreat_burst_jspeed"
+    }
+  ]
+}

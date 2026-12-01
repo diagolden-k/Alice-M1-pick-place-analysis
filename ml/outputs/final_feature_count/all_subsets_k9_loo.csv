@@ -1,0 +1,2 @@
+k,features,loo_acc,loo_f1
+9,"approach_speed_maxabs,approach_track_err_std,lift_closure_std,prop_tilt_pitch_release,carry_right_vy_mean,carry_right_track_err_std,prop_retreat_burst_speed,carry_right_vz_mean,lift_duration",0.8958333333333334,0.9019607843137255
