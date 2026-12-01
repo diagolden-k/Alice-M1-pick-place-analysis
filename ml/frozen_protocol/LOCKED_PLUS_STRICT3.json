@@ -1,0 +1,50 @@
+{
+  "protocol_id": "locked5_plus_strict3_v1",
+  "frozen_at": "2026-12-01",
+  "status": "candidate_addon_frozen_for_eval",
+  "parent_protocol": "leakage_safe_v1",
+  "selection_rule": "locked5_unchanged_plus_strict_multi_gate_novel_adds",
+  "soft_leakage_note": "Novel three were gated on explore labels of these 48 episodes (strict multi-gate). Treat as a priori for EXTERNAL episodes only; on this dataset report as candidate-eval, not a new fishing pass.",
+  "base_features": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed"
+  ],
+  "addon_features": [
+    "novel_finger_sync_at_grasplift_mean",
+    "novel_lift_closure_slope",
+    "novel_post_release_omega_max"
+  ],
+  "features": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed",
+    "novel_finger_sync_at_grasplift_mean",
+    "novel_lift_closure_slope",
+    "novel_post_release_omega_max"
+  ],
+  "n_features": 8,
+  "mechanism_map": {
+    "approach_track_err_std": "approach_stability",
+    "approach_speed_maxabs": "approach_aggressiveness",
+    "lift_closure_std": "grasp_lift_closure_dynamics",
+    "carry_right_vy_mean": "transport_lateral_motion",
+    "prop_retreat_burst_speed": "retreat_release_yank",
+    "novel_finger_sync_at_grasplift_mean": "grasp_finger_asynchrony",
+    "novel_lift_closure_slope": "lift_grip_slip",
+    "novel_post_release_omega_max": "post_release_angular_yank"
+  },
+  "hyperparams": {
+    "C_grid": [0.1, 0.3, 1.0, 3.0, 10.0],
+    "class_weight": "balanced",
+    "tune_on": "explore_inner_cv_only"
+  },
+  "split": {
+    "reuse": "ml/outputs/leakage_safe_protocol/explore_confirm_split.csv",
+    "rule": "Same explore/confirm episodes as locked5. Tune C on explore only. Confirm scored once. No feature reselection."
+  }
+}
