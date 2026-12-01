@@ -3,7 +3,8 @@
 작성: 2026-12-01 (Asia/Seoul)  
 피처(고정): `carry_right_vy_mean`, `approach_track_err_std`, `novel_post_release_omega_max`, `novel_finger_sync_at_grasplift_mean`, `novel_lift_closure_slope`  
 모델: LogReg L2 + `class_weight=balanced` + StandardScaler, **C는 train에서만** 그리드  
-데이터: N=48 (success 27 / fail 21)
+데이터: N=48 (success 27 / fail 21)  
+선별 과정: `ml/outputs/strict_feature_shortlist/STRICT5_SELECTION_PROCESS_REPORT.md`
 
 주의: strict5는 이 48개 분석에서 나온 shortlist라 soft leakage가 남음. 아래는 **분할 크기·특성에 대한 민감도**이며 외부 신규 배치 일반화 증명은 아님.
 
