@@ -350,16 +350,15 @@ Novel 3의 explore 통계 요약:
 
 ## 6. Soft leakage를 막고 “자유 선택”을 할 때 (후속 분석)
 
-상세: `ml/outputs/soft_leakage_free_selection/soft_leakage_free_selection_report.md`
+상세: `ml/outputs/soft_leakage_free_selection/soft_leakage_free_selection_report.md` (§5.0 반론 포함)
 
-| 결론 | 근거 |
+| 말해도 되는 것 | 말하면 안 되는 것 |
 | --- | --- |
-| Soft leakage를 **select/tune/confirm 분리**로 막으면 자유 선택은 Acc≈0.59–0.67로 붕괴 | double-holdout |
-| 같은 조건에서 **동결 plus3 ≈ 0.89**가 압도 | a priori 피처가 소표본에서 유리 |
-| 부득이 자유 선택 시 | **physics allowlist + bootstrap stab + (univ) + nested만 보고**; `d_only` 금지 |
-| 일관 선택의 실무 기준 | Jaccard≥0.35, opt−nested gap≤0.05, small-train q05≥0.60 |
+| 누수 없는 자유 선택은 N=48 double-holdout에서 Acc≈0.59–0.67, Jaccard 낮음 | “동결이 자유 선택보다 일반화가 좋다” (불공정: 동결은 이미 48개를 반영) |
+| free 정책 간에는 `physics_stab_univ` 등이 `d_only`보다 나음 | frozen Acc≈0.89를 leakage-free 성능의 증거로 인용 |
+| 동결 plus3는 **이 배치 후보 상한** (soft leakage 인정) | 외부 배치 없이 과적합이 아니라고 단정 |
 
-→ N=48에서는 soft leakage 차단과 자유 선택을 동시에 만족하기 어렵고, **plus3 동결 + 외부 배치 a priori**가 주전략이다.
+→ 동결의 높은 점수는 **우수함과 이 배치 과적합(선택 편향)이 섞인 것**. 재판은 **새 에피소드 a priori**에서만 닫힌다.
 
 ## 7. 실무 권고 (짧게)
 
