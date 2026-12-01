@@ -244,6 +244,38 @@ LOFO 요약:
 - nested stability LOO는 k4/k5 모두 **~0.60**으로 보수 하한이 낮음 — 새 데이터 없이 “5개면 끝”이라고 확정하긴 이름.
 - 실무: 고정 보고는 **k5 + .632≈0.87** 를 쓰고, 보수 구간은 nested **~0.70 (5-fold) / ~0.60 (LOO)**.
 
+### 3.9 k=6..8 추가 + 최종 피처 수 확정
+
+스크립트: `ml/validate_final_feature_count.py` → `ml/outputs/final_feature_count/`
+
+`grow_from_k5` 체인으로 k=5→9를 같은 stress 지표로 비교.  
+점수 = `0.35·LOO + 0.25·TVT + 0.25·.632 + 0.15·adv − 0.15·softΔ`, 최고점 ±0.015 안에서는 **더 작은 k** 선택.
+
+#### grow_from_k5 / stable9 stress
+
+| set | k | LOO | TVT | .632 | Adv | Nested stab | Soft Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **k5_grow** | **5** | **0.896** | 0.893 | 0.870 | **0.854** | 0.708 | 0.167 |
+| k6_grow | 6 | 0.896 | **0.907** | 0.867 | 0.819 | 0.708 | 0.188 |
+| k7_grow | 7 | 0.896 | 0.893 | **0.877** | **0.865** | 0.708 | 0.188 |
+| k8_grow | 8 | 0.875 | 0.897 | 0.869 | 0.846 | 0.729 | **0.125** |
+| stable9 | 9 | 0.896 | 0.900 | 0.877 | 0.852 | 0.729 | 0.146 |
+
+Nested best-subset(CV5)는 k=4..8에서 모두 **≈0.854**, k=9에서 0.875 — 피처를 더 넣어도 honest 성능은 거의 평탄.
+
+#### 최종 확정
+
+- **맞출 개수: 5개**
+- **피처 목록 (`k5_stable_top` / `k5_grow_from_k5`):**
+  1. `carry_right_vy_mean`
+  2. `approach_speed_maxabs`
+  3. `approach_track_err_std`
+  4. `lift_closure_std`
+  5. `prop_retreat_burst_speed`
+- **이유:** k6~8·9를 넣어도 LOO/.632가 유의미하게 안 오르고, k6는 TVT만 살짝 오른 대신 adversarial이 하락. 동점권에서 최소 k 선택.
+- **차점:** k7 (+ `prop_tilt_pitch_release`, `carry_right_track_err_std`) — 점수 거의 동일, 여유 있으면 해석용으로 추가 가능.
+- **비권장:** k=3~4(성능↓), k=8(LOO↓), 피처 수를 9로 늘리는 것(이득≈0).
+
 ---
 
 ## 4. 과적합인가? — 판정
@@ -283,7 +315,7 @@ LOFO 요약:
 
 1. **피처 선택·모델 선택을 모두 fold 안(nested)에서** 수행한 수치만 1차 지표로 사용 (또는 사전 고정 셋 + TVT/LOO).
 2. Quality score는 **라벨로 만든 가중치/확률을 같은 셋에서 상관 검증하지 말 것**.
-3. 기본 피처: **k5_stable_top (5개)** 또는 stable9 / fixed17; k=3은 비권장. pool40은 후보 풀 + honest 선택만.
+3. **최종 피처: 5개 (`k5_stable_top`)**. k6~8은 이득 미미. k=3 비권장. fixed17은 대안. pool40은 후보 풀만.
 4. `episode_results`의 pred/P_success는 **OOF 또는 held-out**로 교체.
 5. FDR·효과크기·선택 안정도·dissimilar Acc를 보고서에 병기.
 6. 신규 demo/test 에피소드 **외부 holdout** 전에는 성능 숫자를 확정하지 말 것.
