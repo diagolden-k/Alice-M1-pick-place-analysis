@@ -1,0 +1,154 @@
+{
+  "protocol_id": "leakage_safe_v1",
+  "n": 48,
+  "majority_baseline": 0.5625,
+  "confirm": {
+    "n": 17,
+    "k_correct": 14,
+    "accuracy": 0.8235294117647058,
+    "wilson_95_ci": {
+      "lo": 0.5897054143116588,
+      "hi": 0.9380887336237901
+    },
+    "exact_binomial_gt_majority": {
+      "pvalue": 0.023530670686707358,
+      "alternative": "greater",
+      "p0": 0.5625
+    },
+    "mcnemar_vs_majority": {
+      "b_model_only": 7,
+      "c_majority_only": 3,
+      "n_discordant": 10,
+      "pvalue_exact": 0.34375
+    },
+    "class_metrics": {
+      "tp": 7,
+      "tn": 7,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "precision_wilson": [
+        0.6456695649333126,
+        1.0
+      ],
+      "recall": 0.7,
+      "recall_wilson": [
+        0.39677814746114537,
+        0.8922087325936989
+      ],
+      "specificity": 1.0,
+      "specificity_wilson": [
+        0.6456695649333126,
+        1.0
+      ],
+      "f1": 0.8235294117647058,
+      "auc": 0.9428571428571428
+    }
+  },
+  "locked_univariate": {
+    "n_features": 5,
+    "n_sig_fdr05": 5,
+    "n_sig_fdr10": 5,
+    "rows": [
+      {
+        "feature": "approach_track_err_std",
+        "cohens_d": -1.2847340787933652,
+        "cliffs_delta": 0.6261022927689595,
+        "welch_t": -4.186121661385334,
+        "welch_p": 0.0002041098856640047,
+        "mannwhitney_p": 0.00023458196422732007,
+        "mean_success": 0.031033010360166608,
+        "mean_fail": 0.03789052424133374,
+        "welch_p_fdr": 0.0010205494283200235
+      },
+      {
+        "feature": "approach_speed_maxabs",
+        "cohens_d": -0.8241098589642164,
+        "cliffs_delta": 0.47795414462081126,
+        "welch_t": -2.5956968635173205,
+        "welch_p": 0.015339943019796484,
+        "mannwhitney_p": 0.005021386489022788,
+        "mean_success": 0.14552277156206947,
+        "mean_fail": 0.17606670747952954,
+        "welch_p_fdr": 0.015339943019796484
+      },
+      {
+        "feature": "lift_closure_std",
+        "cohens_d": 0.771865881509693,
+        "cliffs_delta": -0.4144620811287478,
+        "welch_t": 2.8160789764752163,
+        "welch_p": 0.007274190268821869,
+        "mannwhitney_p": 0.015033510820242808,
+        "mean_success": 0.029536502371375898,
+        "mean_fail": 0.02076767749232969,
+        "welch_p_fdr": 0.009092737836027336
+      },
+      {
+        "feature": "carry_right_vy_mean",
+        "cohens_d": -1.037297813312265,
+        "cliffs_delta": 0.5414462081128748,
+        "welch_t": -3.6879071997197945,
+        "welch_p": 0.0005958742232690842,
+        "mannwhitney_p": 0.0014740399112739117,
+        "mean_success": -0.05467681941673601,
+        "mean_fail": -0.026559168458819307,
+        "welch_p_fdr": 0.0014896855581727107
+      },
+      {
+        "feature": "prop_retreat_burst_speed",
+        "cohens_d": 0.9016980310222674,
+        "cliffs_delta": -0.527336860670194,
+        "welch_t": 3.3289247506913426,
+        "welch_p": 0.0018437542892794864,
+        "mannwhitney_p": 0.00195743407310121,
+        "mean_success": 0.07977332066631178,
+        "mean_fail": 0.050707209540788764,
+        "welch_p_fdr": 0.0030729238154658107
+      }
+    ]
+  },
+  "loo_probabilistic": {
+    "C": 1.0,
+    "loo_acc": 0.8958333333333334,
+    "brier": 0.11043896693876105,
+    "calibration": {
+      "intercept": 0.17433654437399518,
+      "slope": 1.05261779636038,
+      "ideal_intercept": 0.0,
+      "ideal_slope": 1.0
+    },
+    "note": "Brier lower is better; calibration slope~1, intercept~0 ideal"
+  },
+  "bootstrap_632": {
+    "apparent_acc": 0.9166666666666666,
+    "oob_acc_mean": 0.8404177225474405,
+    "oob_acc_std": 0.08490159339870265,
+    "n_boot_used": 300,
+    "acc_632": 0.8684773339833158,
+    "acc_632plus": 0.8649264062405966,
+    "relative_overfitting_r": 0.186494232749753,
+    "noinfo_error": 0.4921875
+  },
+  "repeated_confirm_like": {
+    "n_repeats": 100,
+    "test_acc_mean": 0.871764705882353,
+    "test_acc_std": 0.07992341935970598,
+    "test_acc_q05": 0.7058823529411765,
+    "test_acc_q50": 0.8823529411764706,
+    "test_acc_q95": 1.0,
+    "frac_beats_majority": 1.0,
+    "wilcoxon_gt_majority_pvalue": 1.179193512603038e-18,
+    "test_auc_mean": 0.9297142857142859
+  },
+  "dissimilar_group_loo": {
+    "n_clusters": 4,
+    "accuracy": 0.7083333333333334
+  },
+  "sample_size_planning": {
+    "to_show_acc_0.70_vs_majority": 98,
+    "to_show_acc_0.80_vs_majority": 31,
+    "to_show_confirm_acc_vs_majority": 25,
+    "note": "Approx one-sample proportion test N (external episodes), alpha=0.05, power=0.8"
+  },
+  "verdict": "extra_stats_support_signal_with_wide_uncertainty"
+}

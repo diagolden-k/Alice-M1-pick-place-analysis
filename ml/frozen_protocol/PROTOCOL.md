@@ -48,6 +48,9 @@ LOCKED_FEATURES.json ──► load X[:, locked]
 
 ```bash
 python ml/run_leakage_safe_protocol.py
+python ml/run_leakage_safe_extra_stats.py   # binomial/Wilson/FDR/.632/repeats/...
 ```
 
-Artifacts: `ml/outputs/leakage_safe_protocol/`
+Artifacts:
+- `ml/outputs/leakage_safe_protocol/`
+- `ml/outputs/leakage_safe_extra_stats/`
