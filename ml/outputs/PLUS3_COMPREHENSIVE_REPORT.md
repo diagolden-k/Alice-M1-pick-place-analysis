@@ -348,7 +348,20 @@ Novel 3의 explore 통계 요약:
 
 ---
 
-## 6. 실무 권고 (짧게)
+## 6. Soft leakage를 막고 “자유 선택”을 할 때 (후속 분석)
+
+상세: `ml/outputs/soft_leakage_free_selection/soft_leakage_free_selection_report.md`
+
+| 결론 | 근거 |
+| --- | --- |
+| Soft leakage를 **select/tune/confirm 분리**로 막으면 자유 선택은 Acc≈0.59–0.67로 붕괴 | double-holdout |
+| 같은 조건에서 **동결 plus3 ≈ 0.89**가 압도 | a priori 피처가 소표본에서 유리 |
+| 부득이 자유 선택 시 | **physics allowlist + bootstrap stab + (univ) + nested만 보고**; `d_only` 금지 |
+| 일관 선택의 실무 기준 | Jaccard≥0.35, opt−nested gap≤0.05, small-train q05≥0.60 |
+
+→ N=48에서는 soft leakage 차단과 자유 선택을 동시에 만족하기 어렵고, **plus3 동결 + 외부 배치 a priori**가 주전략이다.
+
+## 7. 실무 권고 (짧게)
 
 1. 분석·리포트 기본 모델: **plus3 + LogReg L2 + balanced + StandardScaler + train-C 튜닝 + thr 0.5**.  
 2. Locked5 정체성은 유지하되, 비교 테이블에 plus3를 **candidate add-on**으로 병기.  
@@ -357,7 +370,7 @@ Novel 3의 explore 통계 요약:
 
 ---
 
-## 7. 산출물 지도
+## 8. 산출물 지도
 
 | 주제 | 경로 |
 | --- | --- |
@@ -368,6 +381,7 @@ Novel 3의 explore 통계 요약:
 | 설정 스윕 | `ml/outputs/plus3_settings_sweep/` |
 | 모델·데이터 강건성 | `ml/outputs/locked_plus_strict3_robustness/` |
 | Train↓/자유선택/최악 | `ml/outputs/plus3_remaining_stress/` |
+| Soft-leakage–safe free select | `ml/outputs/soft_leakage_free_selection/` |
 | 쉬운 말 요약 | `ml/outputs/FINAL_PLAIN_LANGUAGE_REPORT.md` |
 | **본 종합본** | `ml/outputs/PLUS3_COMPREHENSIVE_REPORT.md` |
 
