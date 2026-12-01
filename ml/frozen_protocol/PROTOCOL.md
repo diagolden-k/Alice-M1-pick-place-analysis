@@ -54,6 +54,7 @@ python ml/validate_augmentation_ok.py      # is recommended aug statistically OK
 python ml/build_novel_physics_features.py  # CSV/FK tip-over / regrasp / sync / slip / impact
 python ml/validate_novel_physics_features.py
 python ml/validate_combined_feature_bank.py  # existing 299 + novel 90 pooled
+python ml/select_strict_feature_shortlist.py  # multi-gate shortlist on full pool
 ```
 
 Artifacts:
@@ -64,10 +65,15 @@ Artifacts:
 - `ml/outputs/novel_physics_features/`
 - `ml/outputs/novel_physics_validation/`
 - `ml/outputs/combined_feature_bank_validation/`
+- `ml/outputs/strict_feature_shortlist/`
 
 ### Novel physics features (candidates only)
 
 Locked k=5 is unchanged. Novel features may be **pre-registered** as a future ≤5 add-on after external confirmation; do not re-fish on these 48. Deduplicate finger_sync mean/rms (keep at_grasplift ± rms). See `novel_validation_report.md` and `combined_validation_report.md`.
+
+### Strict multi-gate shortlist
+
+`select_strict_feature_shortlist.py` applies effect + physics-family FDR + bootstrap stability + mechanism allowlist + corr prune on the full 389 pool (explore-only gates). Does **not** unfreeze locked5; use `STRICT_SHORTLIST.json` for external confirm / optional add-on.
 
 ### In-distribution augmentation rules
 
