@@ -59,6 +59,7 @@ python ml/validate_locked_plus_strict3.py     # validate locked5 + strict novel-
 python ml/validate_locked_plus_strict3_robustness.py  # multi-model / data-variant stress
 python ml/validate_plus3_no_new_data_suite.py         # exhaustive no-new-data validation menu
 python ml/validate_plus3_settings_sweep.py            # plus3 hyperparam/preprocess/split sweeps
+python ml/validate_plus3_remaining_stress.py          # small-train, free-select, worst-case
 ```
 
 Artifacts:
