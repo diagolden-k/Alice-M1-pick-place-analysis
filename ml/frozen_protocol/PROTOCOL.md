@@ -88,6 +88,7 @@ Validate with `validate_locked_plus_strict3.py` (same explore/confirm split; no 
 Stress with `validate_locked_plus_strict3_robustness.py` (models × splits/noise/aug).  
 Artifacts: `ml/outputs/locked_plus_strict3_validation/`, `ml/outputs/locked_plus_strict3_robustness/`,
 `ml/outputs/plus3_no_new_data_suite/`, `ml/outputs/plus3_settings_sweep/`,
+`ml/outputs/plus3_remaining_stress/`,
 `ml/outputs/FINAL_PLAIN_LANGUAGE_REPORT.md` (plain-language synthesis).
 
 ### In-distribution augmentation rules
