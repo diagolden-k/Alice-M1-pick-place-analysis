@@ -276,6 +276,28 @@ Nested best-subset(CV5)는 k=4..8에서 모두 **≈0.854**, k=9에서 0.875 —
 - **차점:** k7 (+ `prop_tilt_pitch_release`, `carry_right_track_err_std`) — 점수 거의 동일, 여유 있으면 해석용으로 추가 가능.
 - **비권장:** k=3~4(성능↓), k=8(LOO↓), 피처 수를 9로 늘리는 것(이득≈0).
 
+### 3.10 stable9 9피처 통계적 유의성
+
+스크립트: `ml/analyze_stable9_significance.py` → `ml/outputs/stable9_significance/`
+
+success(n=27) vs fail(n=21). Welch / Mann–Whitney / permutation + **BH-FDR·Holm (m=9)**.
+
+| feature | Cohen's d | Welch p | Welch FDR | MW FDR | FDR 유의 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| approach_track_err_std | -1.285 | 0.0002 | 0.0018 | 0.0021 | Yes |
+| carry_right_vy_mean | -1.037 | 0.0006 | 0.0027 | 0.0044 | Yes |
+| prop_retreat_burst_speed | +0.902 | 0.0018 | 0.0055 | 0.0044 | Yes |
+| lift_duration | -0.856 | 0.0068 | 0.0109 | 0.0080 | Yes |
+| carry_right_vz_mean | +0.850 | 0.0102 | 0.0127 | 0.0057 | Yes |
+| carry_right_track_err_std | +0.849 | 0.0037 | 0.0083 | 0.0044 | Yes |
+| approach_speed_maxabs | -0.824 | 0.0153 | 0.0153 | 0.0075 | Yes |
+| prop_tilt_pitch_release | +0.777 | 0.0113 | 0.0127 | 0.0159 | Yes |
+| lift_closure_std | +0.772 | 0.0073 | 0.0109 | 0.0159 | Yes |
+
+- **m=9 family 안에서는 9/9가 FDR·Holm 모두 α=0.05에서 유의.**
+- 다만 피처가 같은 48개로 고른 shortlist라 p는 **낙관적**; 전체 ~267 피처 FDR에서는 예전에 0개(@0.05)였음.
+- 효과크기 |d|≈0.77–1.28 (medium–large).
+
 ---
 
 ## 4. 과적합인가? — 판정
