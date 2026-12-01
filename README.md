@@ -124,6 +124,7 @@ python3 ml/validate_generalization.py
 ```bash
 python3 ml/run_leakage_safe_protocol.py
 python3 ml/run_leakage_safe_extra_stats.py         # 추가 추론 검정
+python3 ml/run_leakage_safe_augmentation.py        # 분포 안 증강 + 검증 확대
 python3 ml/predict_episode.py --episode 2          # locked 모델 우선
 python3 ml/predict_episode.py --episode 2 --legacy # 구 top-25 번들
 ```
@@ -132,6 +133,7 @@ python3 ml/predict_episode.py --episode 2 --legacy # 구 top-25 번들
 - 규칙: `ml/frozen_protocol/PROTOCOL.md`
 - 1차 지표: **confirm Acc 1회 + bootstrap CI** (`ml/outputs/leakage_safe_protocol/`)
 - 추가 검증: Wilson/binomial/McNemar/FDR/.632/반복 holdout (`ml/outputs/leakage_safe_extra_stats/`)
+- 증강: train-only + OOD gate, confirm은 원본만 (`ml/outputs/leakage_safe_augmentation/`)
 
 ## 좌표계 참고
 

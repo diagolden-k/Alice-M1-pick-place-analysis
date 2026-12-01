@@ -49,8 +49,17 @@ LOCKED_FEATURES.json ──► load X[:, locked]
 ```bash
 python ml/run_leakage_safe_protocol.py
 python ml/run_leakage_safe_extra_stats.py   # binomial/Wilson/FDR/.632/repeats/...
+python ml/run_leakage_safe_augmentation.py # in-distribution train-only aug + expanded val
 ```
 
 Artifacts:
 - `ml/outputs/leakage_safe_protocol/`
 - `ml/outputs/leakage_safe_extra_stats/`
+- `ml/outputs/leakage_safe_augmentation/`
+
+### In-distribution augmentation rules
+
+1. Generate/accept synthetics from **train/explore originals only**.
+2. **Confirm/test = original episodes only** (never synthetic).
+3. OOD gate: same-label Mahalanobis + feature box around train cloud.
+4. Prefer feature-space mild local Gaussian / mixup; raw trajectory-cache rows are often outside the locked-feature hull and get rejected (by design).
