@@ -1,0 +1,6 @@
+fold,n_train,n_test,features,test_acc
+0,38,10,"['approach_track_err_std', 'carry_right_vy_mean', 'prop_retreat_burst_speed', 'approach_speed_maxabs', 'lift_closure_std', 'prop_retreat_burst_jspeed', 'carry_right_vz_mean', 'retreat_vy_mean', 'carry_right_track_err_std']",0.9
+1,38,10,"['cand_post_open_joint_speed', 'prop_sparc_palm', 'approach_track_err_std', 'prop_tilt_pitch_release', 'cand_post_open_vy_mean', 'lift_duration', 'carry_right_vy_mean', 'prop_retreat_burst_jspeed', 'grasp_joint_acc_mean']",0.5
+2,38,10,"['approach_track_err_std', 'grasp_acc_mag_mean', 'prop_retreat_burst_jspeed', 'carry_right_vy_mean', 'place_dz', 'cand_open_duration_over_hold', 'retreat_vy_mean', 'lift_duration', 'prop_retreat_burst_speed']",0.9
+3,39,9,"['carry_right_vy_mean', 'approach_track_err_std', 'approach_speed_maxabs', 'carry_right_track_err_std', 'carry_right_vz_mean', 'prop_tilt_pitch_release', 'prop_retreat_burst_jspeed', 'retreat_vy_mean', 'prop_retreat_burst_speed']",0.6666666666666666
+4,39,9,"['approach_track_err_std', 'carry_right_vz_mean', 'carry_right_vy_mean', 'grasp_acc_mag_mean', 'approach_speed_maxabs', 'place_dz', 'lift_duration', 'cand_post_open_joint_speed', 'prop_retreat_burst_jspeed']",0.6666666666666666

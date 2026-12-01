@@ -155,6 +155,29 @@ SVM-RBF는 전 셋에서 LogReg보다 대체로 낮고 (TVT: stable9 0.85 / fixe
 
 상세 표·그림: `ml/outputs/feature_set_validation/feature_set_validation_report.md`
 
+### 3.6 stable9 추가 검증 (새 데이터 없이)
+
+스크립트: `ml/validate_stable9_extra.py` → `ml/outputs/stable9_extra_validation/`
+
+새 에피소드가 없을 때 쓸 수 있는 압박 테스트와 결과:
+
+| 방법 | 목적 | 결과 |
+| --- | --- | --- |
+| **Nested stability** | 리스트 soft leakage 제거 (train에서만 “stable” 재선택) | Fixed 5-fold **0.875** → nested **0.729** (Δ≈**0.15**); LOO 0.896→**0.750** |
+| **Bootstrap .632 / .632+** | Apparent Acc 낙관 보정 | Apparent 0.938 → .632/**.632+ ≈ 0.877** |
+| **LOFO** | 피처 의존성 | `lift_closure_std` 제거 시 LOO −0.083; `approach_track_err_std` −0.062 |
+| **Adversarial dissimilar split** | 분포 이동 스트레스 | random 0.867 vs adversarial **0.852** (min 0.67) — 큰 붕괴는 없음 |
+| **Feature noise** | 측정 노이즈 내성 | σ×0.5 → 0.82; σ×1.0 → **0.75**; σ×1.5 → 0.68 |
+| **Bootstrap vote 안정성** | 예측 흔들림 | mean agreement **0.91**, ≥0.8인 에피소드 77%, OOB maj Acc 0.90 |
+| **Episode-order split** | 시간/세션 대리 분할 | early→late 0.92; late→early **0.79** (성공률 분포도 다름) |
+
+**판정:** `stable9_signal_present_but_optimistic_list`
+
+- 고정 stable9 숫자(~0.88–0.90)는 **리스트를 전체 48로 고른 soft leakage**를 포함.
+- 같은 안정선택 절차를 fold 안에서만 하면 **~0.73–0.75**가 더 정직한 하한에 가깝다.
+- 그래도 majority(0.56)·permutation·adversarial·.632 모두에서 신호는 유지 → **폐기할 수준은 아님**.
+- 실무 인용: 고정 리스트 Acc를 쓰려면 soft leakage를 명시하거나, **nested 재선택 수치(~0.75)** 를 보수 보고.
+
 ---
 
 ## 4. 과적합인가? — 판정
@@ -164,7 +187,7 @@ SVM-RBF는 전 셋에서 LogReg보다 대체로 낮고 (TVT: stable9 0.85 / fixe
 | 원 94%가 과대평가인가? | **예** (selection leakage가 핵심) |
 | 신호가 전혀 없는 순수 과적합인가? | **아니요** (permutation p≪0.05; fixed17/stable9도 >majority) |
 | 공정 CV 기대치 (풀 재선택) | Honest top-25 full pool: **~0.65–0.71** |
-| 공정 CV 기대치 (고정 physics/stable) | **~0.79–0.91** (셋·프로토콜에 따라; dissimilar 시 fixed17↓) |
+| 공정 CV 기대치 (고정 physics/stable) | fixed17/TVT **~0.87**; stable9 고정 **~0.88–0.90**이지만 nested 재선택 시 **~0.73–0.75** |
 | 배포 가능 수준인가? | **아직 아님** — 외부/신규 에피소드 holdout 필요 |
 
 ### 보조 근거
@@ -209,6 +232,6 @@ fixed_physics_sets_ok_internally_but_no_external_holdout
 ```
 
 - **Optimistic 94%:** 신뢰 불가 (selection leakage).
-- **fixed17 / stable9:** 내부 공정 검증에서 **실신호 + 비교적 높은 Acc**; stable9가 가장 안정, fixed17은 dissimilar에서 약화.
+- **fixed17 / stable9:** 내부 공정 검증에서 **실신호**; stable9 고정 리스트는 높아 보이지만 nested 재선택 시 **~0.75**로 내려 soft leakage가 확인됨. fixed17은 dissimilar에서 약화.
 - **pool40:** 통째로 쓰면 손해; honest15도 fixed 소형 셋보다 불안정.
 - 외부 holdout 전에는 deploy-ready로 보지 말 것.
