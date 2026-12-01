@@ -1,0 +1,431 @@
+{
+  "held_out_test8": [
+    10,
+    15,
+    18,
+    26,
+    30,
+    34,
+    47,
+    48
+  ],
+  "n_held_in": 40,
+  "oneshot": {
+    "tier": "STRICT",
+    "shortlist": [
+      "approach_track_err_std",
+      "carry_right_vy_mean",
+      "novel_lift_closure_slope",
+      "novel_post_release_omega_max",
+      "cand_post_open_palm_speed"
+    ],
+    "n_pass_strict": 8,
+    "n_pass_strong": 12,
+    "orig_strict5_still_strict": [
+      "approach_track_err_std",
+      "novel_finger_sync_at_grasplift_mean",
+      "novel_lift_closure_slope",
+      "novel_post_release_omega_max",
+      "carry_right_vy_mean"
+    ],
+    "orig_strict5_gate": [
+      {
+        "feature": "approach_track_err_std",
+        "abs_d": 1.260137297188887,
+        "perm_p": 0.000999000999000999,
+        "perm_q": 0.04928404928404928,
+        "stab": 0.9666666666666667,
+        "pass_strict": true,
+        "pass_strong": true
+      },
+      {
+        "feature": "carry_right_vy_mean",
+        "abs_d": 1.2398282454808542,
+        "perm_p": 0.001998001998001998,
+        "perm_q": 0.04928404928404928,
+        "stab": 0.9166666666666666,
+        "pass_strict": true,
+        "pass_strong": true
+      },
+      {
+        "feature": "novel_lift_closure_slope",
+        "abs_d": 1.0500837565186885,
+        "perm_p": 0.001998001998001998,
+        "perm_q": 0.04928404928404928,
+        "stab": 0.6833333333333333,
+        "pass_strict": true,
+        "pass_strong": true
+      },
+      {
+        "feature": "novel_post_release_omega_max",
+        "abs_d": 1.2778570870270196,
+        "perm_p": 0.000999000999000999,
+        "perm_q": 0.04928404928404928,
+        "stab": 0.6,
+        "pass_strict": true,
+        "pass_strong": true
+      },
+      {
+        "feature": "novel_finger_sync_at_grasplift_mean",
+        "abs_d": 1.018081087441385,
+        "perm_p": 0.002997002997002997,
+        "perm_q": 0.04928404928404929,
+        "stab": 0.5,
+        "pass_strict": true,
+        "pass_strong": true
+      }
+    ]
+  },
+  "frequency": {
+    "n_seeds": 40,
+    "select_frac": 0.65,
+    "n_perm": 400,
+    "n_boot": 25,
+    "mean_shortlist_jaccard": 0.23536528286528285,
+    "mean_orig_strict5_coverage": 0.47000000000000003,
+    "tier_counts": {
+      "STRICT": 20,
+      "STRONG": 20
+    },
+    "top_shortlist_freq": [
+      {
+        "feature": "approach_track_err_std",
+        "shortlist_freq": 0.8,
+        "shortlist_count": 32,
+        "pass_strict_freq": 0.425,
+        "pass_strict_count": 17,
+        "pass_strong_freq": 0.925,
+        "in_orig_strict5": true,
+        "in_locked5": true,
+        "in_oneshot_shortlist": true,
+        "mechanism": "approach_stability"
+      },
+      {
+        "feature": "carry_right_vy_mean",
+        "shortlist_freq": 0.5,
+        "shortlist_count": 20,
+        "pass_strict_freq": 0.275,
+        "pass_strict_count": 11,
+        "pass_strong_freq": 0.625,
+        "in_orig_strict5": true,
+        "in_locked5": true,
+        "in_oneshot_shortlist": true,
+        "mechanism": "transport_lateral"
+      },
+      {
+        "feature": "novel_lift_closure_slope",
+        "shortlist_freq": 0.475,
+        "shortlist_count": 19,
+        "pass_strict_freq": 0.225,
+        "pass_strict_count": 9,
+        "pass_strong_freq": 0.6,
+        "in_orig_strict5": true,
+        "in_locked5": false,
+        "in_oneshot_shortlist": true,
+        "mechanism": "lift_grip_slip"
+      },
+      {
+        "feature": "novel_post_release_omega_max",
+        "shortlist_freq": 0.35,
+        "shortlist_count": 14,
+        "pass_strict_freq": 0.225,
+        "pass_strict_count": 9,
+        "pass_strong_freq": 0.525,
+        "in_orig_strict5": true,
+        "in_locked5": false,
+        "in_oneshot_shortlist": true,
+        "mechanism": "retreat_yank"
+      },
+      {
+        "feature": "lift_closure_std",
+        "shortlist_freq": 0.35,
+        "shortlist_count": 14,
+        "pass_strict_freq": 0.2,
+        "pass_strict_count": 8,
+        "pass_strong_freq": 0.375,
+        "in_orig_strict5": false,
+        "in_locked5": true,
+        "in_oneshot_shortlist": false,
+        "mechanism": "lift_grip_slip"
+      },
+      {
+        "feature": "novel_finger_sync_at_grasplift_mean",
+        "shortlist_freq": 0.225,
+        "shortlist_count": 9,
+        "pass_strict_freq": 0.175,
+        "pass_strict_count": 7,
+        "pass_strong_freq": 0.275,
+        "in_orig_strict5": true,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "grasp_closure"
+      },
+      {
+        "feature": "cand_post_open_palm_speed",
+        "shortlist_freq": 0.2,
+        "shortlist_count": 8,
+        "pass_strict_freq": 0.175,
+        "pass_strict_count": 7,
+        "pass_strong_freq": 0.225,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": true,
+        "mechanism": "retreat_yank"
+      },
+      {
+        "feature": "novel_post_release_speed_max",
+        "shortlist_freq": 0.175,
+        "shortlist_count": 7,
+        "pass_strict_freq": 0.225,
+        "pass_strict_count": 9,
+        "pass_strong_freq": 0.35,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "retreat_yank"
+      },
+      {
+        "feature": "approach_speed_maxabs",
+        "shortlist_freq": 0.125,
+        "shortlist_count": 5,
+        "pass_strict_freq": 0.1,
+        "pass_strict_count": 4,
+        "pass_strong_freq": 0.2,
+        "in_orig_strict5": false,
+        "in_locked5": true,
+        "in_oneshot_shortlist": false,
+        "mechanism": "approach_stability"
+      },
+      {
+        "feature": "cand_post_open_joint_speed",
+        "shortlist_freq": 0.1,
+        "shortlist_count": 4,
+        "pass_strict_freq": 0.15,
+        "pass_strict_count": 6,
+        "pass_strong_freq": 0.15,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "retreat_yank"
+      },
+      {
+        "feature": "carry_right_vz_mean",
+        "shortlist_freq": 0.1,
+        "shortlist_count": 4,
+        "pass_strict_freq": 0.025,
+        "pass_strict_count": 1,
+        "pass_strong_freq": 0.2,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "transport_vertical"
+      },
+      {
+        "feature": "novel_palm_roll_place_std",
+        "shortlist_freq": 0.075,
+        "shortlist_count": 3,
+        "pass_strict_freq": 0.05,
+        "pass_strict_count": 2,
+        "pass_strong_freq": 0.125,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "place_tilt"
+      },
+      {
+        "feature": "cand_post_open_vy_mean",
+        "shortlist_freq": 0.05,
+        "shortlist_count": 2,
+        "pass_strict_freq": 0.05,
+        "pass_strict_count": 2,
+        "pass_strong_freq": 0.1,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "retreat_yank"
+      },
+      {
+        "feature": "approach_joint_speed_rms",
+        "shortlist_freq": 0.05,
+        "shortlist_count": 2,
+        "pass_strict_freq": 0.025,
+        "pass_strict_count": 1,
+        "pass_strong_freq": 0.05,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "approach_stability"
+      },
+      {
+        "feature": "novel_approach_closure_std",
+        "shortlist_freq": 0.05,
+        "shortlist_count": 2,
+        "pass_strict_freq": 0.025,
+        "pass_strict_count": 1,
+        "pass_strong_freq": 0.05,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "regrasp_attempt"
+      },
+      {
+        "feature": "novel_finger_mean_mean",
+        "shortlist_freq": 0.05,
+        "shortlist_count": 2,
+        "pass_strict_freq": 0.025,
+        "pass_strict_count": 1,
+        "pass_strong_freq": 0.05,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "grasp_closure"
+      },
+      {
+        "feature": "carry_right_dy",
+        "shortlist_freq": 0.05,
+        "shortlist_count": 2,
+        "pass_strict_freq": 0.0,
+        "pass_strict_count": 0,
+        "pass_strong_freq": 0.05,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "transport_lateral"
+      },
+      {
+        "feature": "approach_joint_speed_std",
+        "shortlist_freq": 0.025,
+        "shortlist_count": 1,
+        "pass_strict_freq": 0.05,
+        "pass_strict_count": 2,
+        "pass_strong_freq": 0.1,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "approach_stability"
+      },
+      {
+        "feature": "grasp_closure_std",
+        "shortlist_freq": 0.025,
+        "shortlist_count": 1,
+        "pass_strict_freq": 0.025,
+        "pass_strict_count": 1,
+        "pass_strong_freq": 0.025,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "grasp_closure"
+      },
+      {
+        "feature": "lift_closure_mean",
+        "shortlist_freq": 0.025,
+        "shortlist_count": 1,
+        "pass_strict_freq": 0.025,
+        "pass_strict_count": 1,
+        "pass_strong_freq": 0.025,
+        "in_orig_strict5": false,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "lift_grip_slip"
+      }
+    ],
+    "orig_strict5_freq": [
+      {
+        "feature": "approach_track_err_std",
+        "shortlist_freq": 0.8,
+        "shortlist_count": 32,
+        "pass_strict_freq": 0.425,
+        "pass_strict_count": 17,
+        "pass_strong_freq": 0.925,
+        "in_orig_strict5": true,
+        "in_locked5": true,
+        "in_oneshot_shortlist": true,
+        "mechanism": "approach_stability"
+      },
+      {
+        "feature": "carry_right_vy_mean",
+        "shortlist_freq": 0.5,
+        "shortlist_count": 20,
+        "pass_strict_freq": 0.275,
+        "pass_strict_count": 11,
+        "pass_strong_freq": 0.625,
+        "in_orig_strict5": true,
+        "in_locked5": true,
+        "in_oneshot_shortlist": true,
+        "mechanism": "transport_lateral"
+      },
+      {
+        "feature": "novel_lift_closure_slope",
+        "shortlist_freq": 0.475,
+        "shortlist_count": 19,
+        "pass_strict_freq": 0.225,
+        "pass_strict_count": 9,
+        "pass_strong_freq": 0.6,
+        "in_orig_strict5": true,
+        "in_locked5": false,
+        "in_oneshot_shortlist": true,
+        "mechanism": "lift_grip_slip"
+      },
+      {
+        "feature": "novel_post_release_omega_max",
+        "shortlist_freq": 0.35,
+        "shortlist_count": 14,
+        "pass_strict_freq": 0.225,
+        "pass_strict_count": 9,
+        "pass_strong_freq": 0.525,
+        "in_orig_strict5": true,
+        "in_locked5": false,
+        "in_oneshot_shortlist": true,
+        "mechanism": "retreat_yank"
+      },
+      {
+        "feature": "novel_finger_sync_at_grasplift_mean",
+        "shortlist_freq": 0.225,
+        "shortlist_count": 9,
+        "pass_strict_freq": 0.175,
+        "pass_strict_count": 7,
+        "pass_strong_freq": 0.275,
+        "in_orig_strict5": true,
+        "in_locked5": false,
+        "in_oneshot_shortlist": false,
+        "mechanism": "grasp_closure"
+      }
+    ]
+  },
+  "test8_scores": [
+    {
+      "acc": 0.875,
+      "bal": 0.875,
+      "fail_recall": 0.75,
+      "C": 0.1,
+      "n_test": 8,
+      "set": "oneshot_shortlist",
+      "features": "approach_track_err_std,carry_right_vy_mean,novel_lift_closure_slope,novel_post_release_omega_max,cand_post_open_palm_speed"
+    },
+    {
+      "acc": 1.0,
+      "bal": 1.0,
+      "fail_recall": 1.0,
+      "C": 0.1,
+      "n_test": 8,
+      "set": "orig_strict5",
+      "features": "approach_track_err_std,novel_finger_sync_at_grasplift_mean,novel_lift_closure_slope,novel_post_release_omega_max,carry_right_vy_mean"
+    },
+    {
+      "acc": 0.75,
+      "bal": 0.75,
+      "fail_recall": 0.75,
+      "C": 0.1,
+      "n_test": 8,
+      "set": "locked5",
+      "features": "approach_track_err_std,approach_speed_maxabs,lift_closure_std,carry_right_vy_mean,prop_retreat_burst_speed"
+    }
+  ],
+  "leakage_notes": [
+    "Original Strict5 gates used explore labels from the same 48 (soft leakage).",
+    "G4 bootstrap in select_strict_feature_shortlist.py resampled ALL 48, including confirm/test-like episodes.",
+    "Univariate LOO diagnostics used all 48 (secondary, not hard gate).",
+    "Locked5 / novel bank were designed with knowledge of this batch.",
+    "This script holds Test8 out of selection entirely; remaining soft leakage is among the 40."
+  ]
+}

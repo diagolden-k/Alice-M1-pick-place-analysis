@@ -1,0 +1,62 @@
+{
+  "protocol": "select without Test8; score Test8 only",
+  "oneshot_train40": {
+    "acc": 0.875,
+    "bal": 0.875,
+    "f1": 0.8888888888888888,
+    "fail_recall": 0.75,
+    "C": 0.1,
+    "n_feat": 5
+  },
+  "oneshot_features": [
+    "approach_track_err_std",
+    "carry_right_vy_mean",
+    "novel_lift_closure_slope",
+    "novel_post_release_omega_max",
+    "cand_post_open_palm_speed"
+  ],
+  "repeated": {
+    "n_seeds": 40,
+    "train_on_select_set": {
+      "mean": 0.81875,
+      "std": 0.12322457089312534,
+      "q05": 0.625,
+      "q50": 0.75,
+      "q95": 1.0,
+      "min": 0.625,
+      "max": 1.0,
+      "n": 40
+    },
+    "train_on_all_40": {
+      "mean": 0.85,
+      "std": 0.10666866985298508,
+      "q05": 0.625,
+      "q50": 0.875,
+      "q95": 1.0,
+      "min": 0.625,
+      "max": 1.0,
+      "n": 40
+    },
+    "bal_train_on_all_40": {
+      "mean": 0.85,
+      "std": 0.10666866985298508,
+      "q05": 0.625,
+      "q50": 0.875,
+      "q95": 1.0,
+      "min": 0.625,
+      "max": 1.0,
+      "n": 40
+    },
+    "fail_rec_train_on_all_40": {
+      "mean": 0.84375,
+      "std": 0.16686686693904001,
+      "q05": 0.5,
+      "q50": 0.75,
+      "q95": 1.0,
+      "min": 0.5,
+      "max": 1.0,
+      "n": 40
+    },
+    "empty_shortlist": 0
+  }
+}

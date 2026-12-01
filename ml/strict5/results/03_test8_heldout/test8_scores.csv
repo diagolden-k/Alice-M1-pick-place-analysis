@@ -1,0 +1,4 @@
+acc,bal,fail_recall,C,n_test,set,features
+0.875,0.875,0.75,0.1,8,oneshot_shortlist,"approach_track_err_std,carry_right_vy_mean,novel_lift_closure_slope,novel_post_release_omega_max,cand_post_open_palm_speed"
+1.0,1.0,1.0,0.1,8,orig_strict5,"approach_track_err_std,novel_finger_sync_at_grasplift_mean,novel_lift_closure_slope,novel_post_release_omega_max,carry_right_vy_mean"
+0.75,0.75,0.75,0.1,8,locked5,"approach_track_err_std,approach_speed_maxabs,lift_closure_std,carry_right_vy_mean,prop_retreat_burst_speed"
