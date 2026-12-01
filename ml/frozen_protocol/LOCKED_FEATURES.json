@@ -1,0 +1,58 @@
+{
+  "protocol_id": "leakage_safe_v1",
+  "frozen_at": "2026-12-01",
+  "model": "logreg",
+  "status": "frozen",
+  "selection_rule": "mechanism_coverage_plus_prior_shortlist_freeze",
+  "soft_leakage_acknowledged": true,
+  "soft_leakage_note": "Feature identities were informed by earlier analyses on the same 48 episodes (stable/tiny shortlists). From this freeze forward they must not be re-chosen using labels on this dataset. New episodes are for evaluation / optional refit of coefficients only.",
+  "n_features": 5,
+  "features": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed"
+  ],
+  "mechanism_map": {
+    "approach_track_err_std": "approach_stability",
+    "approach_speed_maxabs": "approach_aggressiveness",
+    "lift_closure_std": "grasp_lift_closure_dynamics",
+    "carry_right_vy_mean": "transport_lateral_motion",
+    "prop_retreat_burst_speed": "retreat_release_yank"
+  },
+  "rejected_for_lock": {
+    "global_top25_cohens_d": "full-data selection leakage",
+    "stable9_unfrozen": "list chosen on all 48; keep as historical reference only",
+    "enum_best_loo_subsets": "optimistic subset search on full data",
+    "svm_rbf_default": "larger train-test gap than LogReg on this N"
+  },
+  "hyperparams": {
+    "C_grid": [0.1, 0.3, 1.0, 3.0, 10.0],
+    "class_weight": "balanced",
+    "tune_on": "explore_inner_cv_only"
+  },
+  "split": {
+    "explore_frac": 0.65,
+    "confirm_frac": 0.35,
+    "stratify": true,
+    "random_state": 42,
+    "rule": "Features are fixed before looking at confirm labels for scoring. Explore may tune C only. Confirm is scored once."
+  },
+  "reporting_policy": {
+    "primary_metric": "confirm_accuracy_once",
+    "also_report": [
+      "confirm_f1",
+      "confirm_bootstrap_ci",
+      "explore_inner_cv_acc",
+      "locked_loo_acc_secondary",
+      "permutation_p_locked_features",
+      "majority_baseline"
+    ],
+    "do_not_cite_as_generalization": [
+      "optimistic_top25_oof",
+      "in_sample_episode_results",
+      "quality_corr_with_insample_P_success"
+    ]
+  }
+}

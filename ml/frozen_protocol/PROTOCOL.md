@@ -1,0 +1,53 @@
+# Leakage-safe protocol (N=48)
+
+Goal: keep **statistical validity** without throwing away the usable kinematic signal.
+
+## Non-negotiables
+
+1. **Freeze features before confirm scoring.**  
+   Locked list: `LOCKED_FEATURES.json` (`leakage_safe_v1`, k=5).  
+   Do **not** re-rank by |Cohen's d|, stability, or LOO on the full 48 after this freeze.
+2. **Explore may tune coefficients only** (LogReg `C`). No feature / model-family search on confirm.
+3. **Confirm is scored once** for the primary accuracy claim.
+4. Report **intervals + baseline lift + permutation p**, not a lone Acc point.
+5. Quality score validation uses **explore-fit weights**, scored on **confirm**, with **no in-sample classifier probability blend**.
+
+## Why k=5 LogReg
+
+| Option | Problem / role |
+| --- | --- |
+| Global top-25 \|d\| | Selection leakage (original ~94%) |
+| Unfrozen stable9 | Soft leakage; 9 params is heavy for N=48 |
+| Nested full-pool search | Honest but noisy (~0.65–0.75) and unstable Jaccard |
+| **Frozen k=5 mechanism shortlist** | Small hypothesis space; matches prior tiny-set recommendation |
+
+Soft leakage remains historically (list informed by past work on these episodes). This protocol **stops further peeking** and makes the next external episodes decisive.
+
+## Workflow
+
+```text
+LOCKED_FEATURES.json ──► load X[:, locked]
+        │
+        ├─ stratified explore (65%) / confirm (35%)
+        │
+        ├─ explore: inner CV tune C → fit LogReg
+        ├─ confirm: score ONCE  → primary Acc / F1 / bootstrap CI
+        │
+        ├─ secondary: LOO on all with locked feats (uncertainty only)
+        ├─ secondary: permutation test (locked feats)
+        └─ quality: weights from explore only → corr on confirm
+```
+
+## How to cite numbers
+
+- **Primary:** confirm Acc (once) ± bootstrap CI, vs majority.
+- **Secondary:** locked LOO / permutation p.
+- **Not for generalization claims:** old optimistic 94%, in-sample `episode_results`, quality corr with in-sample `P_success`.
+
+## Commands
+
+```bash
+python ml/run_leakage_safe_protocol.py
+```
+
+Artifacts: `ml/outputs/leakage_safe_protocol/`

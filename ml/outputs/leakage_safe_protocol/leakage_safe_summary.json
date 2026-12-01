@@ -1,0 +1,109 @@
+{
+  "protocol_id": "leakage_safe_v1",
+  "n_episodes": 48,
+  "n_features_locked": 5,
+  "features": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed"
+  ],
+  "majority_baseline": 0.5625,
+  "explore": {
+    "n": 31,
+    "n_success": 17,
+    "n_fail": 14,
+    "best_C": 1.0,
+    "inner_cv_acc": 0.8761904761904763
+  },
+  "confirm_primary": {
+    "n": 17,
+    "n_success": 10,
+    "n_fail": 7,
+    "accuracy": 0.8235294117647058,
+    "f1": 0.8235294117647058,
+    "roc_auc": 0.9428571428571428,
+    "lift_vs_majority": 0.26102941176470584,
+    "bootstrap_ci": {
+      "accuracy": {
+        "mean": 0.8213529411764706,
+        "lo": 0.5882352941176471,
+        "hi": 1.0
+      },
+      "f1": {
+        "mean": 0.8114734087434704,
+        "lo": 0.5454545454545454,
+        "hi": 1.0
+      },
+      "n_boot_used": 2000
+    }
+  },
+  "secondary": {
+    "loo_acc": 0.8958333333333334,
+    "loo_f1": 0.9056603773584906,
+    "loo_auc": 0.9329805996472663,
+    "loo_C_mode": 0,
+    "permutation": {
+      "accuracy": 0.875,
+      "null_mean": 0.5013541666666668,
+      "null_std": 0.09296144053898547,
+      "pvalue": 0.0024937655860349127,
+      "n_permutations": 400
+    }
+  },
+  "quality_metric": {
+    "fit_on": "explore_only",
+    "eval_on": "confirm_only",
+    "blend_P_success": false,
+    "corr_with_label_confirm": 0.6950072114870838,
+    "terms": [
+      {
+        "feature": "approach_track_err_std",
+        "direction": "invert",
+        "cohens_d_explore": -1.1534573737913887,
+        "q05": 0.02664622518694076,
+        "q95": 0.04622316171256227,
+        "weight": 0.2243786569643602
+      },
+      {
+        "feature": "approach_speed_maxabs",
+        "direction": "invert",
+        "cohens_d_explore": -0.8182632086193943,
+        "q05": 0.10934835164322808,
+        "q95": 0.18585134131176245,
+        "weight": 0.15917432578360138
+      },
+      {
+        "feature": "lift_closure_std",
+        "direction": "as_is",
+        "cohens_d_explore": 0.8021758227153691,
+        "q05": 0.008594312963719016,
+        "q95": 0.04618904008363549,
+        "weight": 0.1560448941069477
+      },
+      {
+        "feature": "carry_right_vy_mean",
+        "direction": "invert",
+        "cohens_d_explore": -1.4915656481154909,
+        "q05": -0.09020288917593883,
+        "q95": -0.005925618975502478,
+        "weight": 0.2901498611936204
+      },
+      {
+        "feature": "prop_retreat_burst_speed",
+        "direction": "as_is",
+        "cohens_d_explore": 0.8752112594371161,
+        "q05": 0.03320570858544784,
+        "q95": 0.11403171292568977,
+        "weight": 0.17025226195147017
+      }
+    ]
+  },
+  "caveats": [
+    "Feature identities carry historical soft leakage from earlier shortlists on these 48 episodes.",
+    "Confirm Acc is the primary internal claim; still not an external holdout.",
+    "Deploy model refit on all data is for inference convenience only \u2014 do not cite its in-sample Acc."
+  ],
+  "verdict": "locked_signal_with_confirm_ci"
+}
