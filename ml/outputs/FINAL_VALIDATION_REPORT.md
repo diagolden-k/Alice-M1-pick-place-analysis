@@ -3,7 +3,8 @@
 대상: `ml/outputs/ml_pipeline_report.md` (원 파이프라인)  
 재현/교차확인: `ml/validate_generalization.py`, 후속 honest/TVT/similarity 실험, 독립 재계산(본 리포트)
 
-**한줄 결론:** 성공/실패 신호는 존재하지만, 원 보고서의 **OOF F1≈0.94 / Acc≈0.94는 feature-selection leakage로 과대평가**다. 공정한 기대치는 대략 **Acc ≈ 0.65–0.85** (프로토콜·피처 풀에 따라)이며, **외부 holdout 없이는 deploy-ready로 보기 어렵다.**
+**한줄 결론:** 성공/실패 신호는 존재하지만, 원 보고서의 **OOF F1≈0.94 / Acc≈0.94는 feature-selection leakage로 과대평가**다.  
+고정 피처셋 공정 검증에서는 **stable9 ≈ 0.90, fixed17 ≈ 0.87 (TVT LogReg)** 수준이고, pool40 통째 사용은 더 약하다. **외부 holdout 없이는 deploy-ready로 보기 어렵다.**
 
 ---
 
@@ -100,55 +101,114 @@ PCA로 분산 90% ≈ **8차원**, 95% ≈ **11차원**.
 
 ---
 
-## 3. 과적합인가? — 판정
+## 3. fixed17 / pool40 / stable9 — 공정 검증 (optimistic 제외)
+
+스크립트: `ml/validate_feature_sets.py`  
+산출물: `ml/outputs/feature_set_validation/`
+
+### 3.1 피처셋 정의
+
+| 셋 | n | 사용법 |
+| --- | ---: | --- |
+| **fixed17** | 17 | physics-17 전부 고정 (fold 재선택 없음) |
+| **pool40_fixed** | 40 | physics-40 전부 고정 |
+| **pool40_honest15** | ≤15 | pool40에서 **train fold만** top-|d| + \|r\|&lt;0.70 prune |
+| **stable9** | 9 | subset-stability min_freq≥0.6 고정 리스트 |
+
+Caveat: **stable9 리스트 자체**는 전체 48 에피소드 subset-stability로 골랐으므로 mild **soft leakage**. fixed17/pool40은 큐레이션된 사전 풀로 취급(fold 선택 누수는 없음).
+
+### 3.2 검증 절차 (모든 셋 동일)
+
+1. Stratified **5-fold OOF** (fold 안 validation으로 C 선택)
+2. **LOO** OOF
+3. Repeated **TVT 60/20/20 × 40** (C는 validation만; test는 최종 1회)
+4. **Permutation** null (5-fold Acc, n=200)
+5. **Dissimilar GroupKFold** (standardized pool40에서 KMeans k=4 → group split)
+
+Majority baseline ≈ **0.5625**. 모델: LogReg / SVM-RBF.
+
+### 3.3 결과 (LogReg 중심)
+
+| feature_set | 5-fold Acc | LOO Acc | TVT test Acc | TVT std | train−test gap | Dissimilar Acc | perm p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **stable9** | 0.896 | **0.896** | **0.908** | 0.089 | **0.023** | **0.896** | 0.005 |
+| **fixed17** | **0.938** | 0.875 | 0.870 | 0.097 | 0.065 | 0.750 | 0.005 |
+| **pool40_honest15** | 0.917 | 0.833 | 0.798 | 0.169 | 0.151 | 0.750 | 0.005 |
+| **pool40_fixed** | 0.833 | 0.812 | 0.785 | 0.133 | 0.176 | 0.792 | 0.005 |
+
+SVM-RBF는 전 셋에서 LogReg보다 대체로 낮고 (TVT: stable9 0.85 / fixed17 0.82 / pool40≈0.78), train−test gap도 더 큼.
+
+### 3.4 해석
+
+1. **stable9가 가장 안정적** — LOO·TVT·dissimilar가 모두 ~0.90 근처, gap≈0.02. 다만 soft leakage를 감안하면 **실제 신규 데이터에서는 약간 낮아질 여지**.
+2. **fixed17은 강하지만 분포 이동에 취약** — 5-fold 0.94는 좋아 보이나 dissimilar group에서 **0.75**로 하락. “비슷한 에피소드” CV 낙관 가능.
+3. **pool40_fixed는 N=48 대비 과다 차원** — TVT·gap이 최악 쪽 (Acc≈0.79, gap≈0.18). 40개를 통째로 쓰면 이득보다 분산/과적합 비용이 큼.
+4. **pool40_honest15** — 5-fold는 높지만 (0.92) TVT·LOO·분산이 흔들림 (TVT std 0.17, Jaccard≈0.61). 풀을 후보로 쓰는 공정법은 맞지만, **고정 소형 셋(stable9/fixed17)보다 불안정**.
+5. 네 셋 모두 permutation p≈0.005 → **majority/chance 대비 실신호**.
+
+### 3.5 실무 추천 (이 데이터 한정)
+
+1. 기본 모델: **LogReg + stable9 또는 fixed17** (SVM-RBF 비권장).
+2. pool40은 **전부 쓰지 말고**, 필요 시 honest 선택용 후보 풀로만.
+3. 보고 숫자: optimistic 94% 대신 **TVT mean±std / LOO / dissimilar**를 함께 제시.
+4. stable9를 인용할 때는 soft leakage 한 줄 명시.
+
+상세 표·그림: `ml/outputs/feature_set_validation/feature_set_validation_report.md`
+
+---
+
+## 4. 과적합인가? — 판정
 
 | 질문 | 답 |
 | --- | --- |
 | 원 94%가 과대평가인가? | **예** (selection leakage가 핵심) |
-| 신호가 전혀 없는 순수 과적합인가? | **아니요** (permutation p≪0.05, domain 고정 피처에서도 >majority) |
-| 공정 CV 기대치는? | Honest top-25: **~0.65–0.71** / 사전 지정 physics·stable 피처: **~0.81–0.88** |
+| 신호가 전혀 없는 순수 과적합인가? | **아니요** (permutation p≪0.05; fixed17/stable9도 >majority) |
+| 공정 CV 기대치 (풀 재선택) | Honest top-25 full pool: **~0.65–0.71** |
+| 공정 CV 기대치 (고정 physics/stable) | **~0.79–0.91** (셋·프로토콜에 따라; dissimilar 시 fixed17↓) |
 | 배포 가능 수준인가? | **아직 아님** — 외부/신규 에피소드 holdout 필요 |
 
 ### 보조 근거
 
 1. **Learning curve:** 소표본에서 train≈1.0, val 갭 큼; N↑에 따라 갭↓ (전형적 소표본 과적합 양상).
-2. **Similarity split:** 비슷한 episode끼리 학습하면 Acc↑, **dissimilar group**에서는 fixed17≈0.65 / honest≈0.63으로 급락 → 분포 이동에 취약.
+2. **Dissimilar / similarity split:** fixed17은 mixed CV에서 높고 dissimilar에서 **~0.75**로 하락 → 스타일 다른 episode에 취약.
 3. **Subset stability:** 데이터 절반만 써도 shortlist Jaccard≈0.52 → 선택 자체가 샘플에 민감.
 4. **TVT audit:** stable-9를 전 데이터로 고른 뒤 TVT하면 soft leakage ≈ **+0.12** (train-only reselect 대비).
 
 ---
 
-## 4. “그래도 쓸 만한” 신호
+## 5. “그래도 쓸 만한” 신호
 
 완전 폐기할 수준은 아니다.
 
 - Majority baseline ≈ **0.56**
-- 고정 domain-10 / physics-17 / stable-9는 **사전 지정**에 가깝게 쓰면 Acc≈**0.81–0.88** (여전히 내부 CV)
+- **stable9 / fixed17** LogReg는 공정 프로토콜에서도 대체로 **0.85–0.91**
 - 반복적으로 살아남는 피처 후보:  
   `approach_track_err_std`, `approach_speed_maxabs`, `carry_right_vy_mean`, `carry_right_vz_mean`, `lift_duration` (+ lift_closure / retreat burst 계열)
 - 단변량 LOO 최고도 `carry_right_vy_mean`≈0.75 수준 → 단일 피처만으로도 약한 분리 가능
 
-권장 운영 가정: **“약한–중간 운동학 신호 + 큰 추정 불확실성”**, 원 보고서 94%는 인용하지 말 것.
+권장 운영 가정: **“중간 운동학 신호 + 프로토콜·분포에 따른 큰 분산”**, 원 보고서 optimistic 94%는 인용하지 말 것.
 
 ---
 
-## 5. 권장 조치
+## 6. 권장 조치
 
-1. **피처 선택·모델 선택을 모두 fold 안(nested)에서** 수행한 수치만 1차 지표로 사용.
-2. Quality score는 **라벨로 만든 가중치/확률을 같은 셋에서 상관 검증하지 말 것**; 새 에피소드 또는 temporal/session split으로만 검증.
-3. top-|d| 25개 대신 **사전 지정 physics pool + 상관/패밀리 중복 제거** (또는 안정 피처 9개)를 기본으로.
-4. `episode_results`의 pred/P_success는 **OOF 또는 held-out**로 교체해 문서화.
-5. FDR·효과크기·선택 안정도를 보고서에 병기; “유의한 피처 0개 @ FDR0.05”를 숨기지 말 것.
+1. **피처 선택·모델 선택을 모두 fold 안(nested)에서** 수행한 수치만 1차 지표로 사용 (또는 사전 고정 셋 + TVT/LOO).
+2. Quality score는 **라벨로 만든 가중치/확률을 같은 셋에서 상관 검증하지 말 것**.
+3. 기본 피처: **stable9 또는 fixed17**; pool40은 후보 풀 + honest 선택만.
+4. `episode_results`의 pred/P_success는 **OOF 또는 held-out**로 교체.
+5. FDR·효과크기·선택 안정도·dissimilar Acc를 보고서에 병기.
 6. 신규 demo/test 에피소드 **외부 holdout** 전에는 성능 숫자를 확정하지 말 것.
 
 ---
 
-## 6. Verdict
+## 7. Verdict
 
 ```
 signal_present_but_reported_metrics_overfit_optimistic
+fixed_physics_sets_ok_internally_but_no_external_holdout
 ```
 
-- **의심할 점: 있음** — 특히 전역 top-25 누수, quality corr 순환, in-sample episode 표, 약한 군집.
-- **과적합: “선택/평가 낙관” 형태의 과적합이 명확** — 모델이 노이즈만 외운 수준은 아니나, **보고된 94%/0.90 corr는 신뢰할 수 없음.**
-- 실무 기대: 같은 셋업의 새 에피소드에서 **대략 70% 전후(정직한 선택 시)** 또는 **피처를 사전 고정하면 80%대** 가능성. 확정은 외부 데이터로만.
+- **Optimistic 94%:** 신뢰 불가 (selection leakage).
+- **fixed17 / stable9:** 내부 공정 검증에서 **실신호 + 비교적 높은 Acc**; stable9가 가장 안정, fixed17은 dissimilar에서 약화.
+- **pool40:** 통째로 쓰면 손해; honest15도 fixed 소형 셋보다 불안정.
+- 외부 holdout 전에는 deploy-ready로 보지 말 것.
