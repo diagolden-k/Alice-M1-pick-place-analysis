@@ -4,7 +4,8 @@
 데이터: 에피소드 **48개** (success/fail 라벨)  
 최종 후보 모델: **locked5 + strict novel-3 (= plus3)**, Logistic Regression
 
-이 문서는 지금까지의 leakage-safe 프로토콜, 신규 물리 피처, 엄격 선별, plus3 검증·강건성·설정 스윕 결과를 **한 번에** 이해할 수 있게 정리합니다.
+이 문서는 지금까지의 leakage-safe 프로토콜, 신규 물리 피처, 엄격 선별, plus3 검증·강건성·설정 스윕 결과를 **한 번에** 이해할 수 있게 정리합니다.  
+더 자세한 기술 종합(검증 전수 열거·신뢰/비신뢰)은 `PLUS3_COMPREHENSIVE_REPORT.md`를 보세요.
 
 ---
 

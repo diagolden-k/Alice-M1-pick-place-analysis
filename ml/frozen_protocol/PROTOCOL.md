@@ -89,7 +89,8 @@ Stress with `validate_locked_plus_strict3_robustness.py` (models × splits/noise
 Artifacts: `ml/outputs/locked_plus_strict3_validation/`, `ml/outputs/locked_plus_strict3_robustness/`,
 `ml/outputs/plus3_no_new_data_suite/`, `ml/outputs/plus3_settings_sweep/`,
 `ml/outputs/plus3_remaining_stress/`,
-`ml/outputs/FINAL_PLAIN_LANGUAGE_REPORT.md` (plain-language synthesis).
+`ml/outputs/PLUS3_COMPREHENSIVE_REPORT.md` (full synthesis: features/selection/validation/trust),
+`ml/outputs/FINAL_PLAIN_LANGUAGE_REPORT.md` (plain-language summary).
 
 ### In-distribution augmentation rules
 
