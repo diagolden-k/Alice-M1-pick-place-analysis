@@ -51,6 +51,8 @@ python ml/run_leakage_safe_protocol.py
 python ml/run_leakage_safe_extra_stats.py   # binomial/Wilson/FDR/.632/repeats/...
 python ml/run_leakage_safe_augmentation.py # in-distribution train-only aug + expanded val
 python ml/validate_augmentation_ok.py      # is recommended aug statistically OK?
+python ml/build_novel_physics_features.py  # CSV/FK tip-over / regrasp / sync / slip / impact
+python ml/validate_novel_physics_features.py
 ```
 
 Artifacts:
@@ -58,6 +60,12 @@ Artifacts:
 - `ml/outputs/leakage_safe_extra_stats/`
 - `ml/outputs/leakage_safe_augmentation/`
 - `ml/outputs/augmentation_ok_validation/`
+- `ml/outputs/novel_physics_features/`
+- `ml/outputs/novel_physics_validation/`
+
+### Novel physics features (candidates only)
+
+Locked k=5 is unchanged. Novel features may be **pre-registered** as a future ≤5 add-on after external confirmation; do not re-fish on these 48. See `ml/outputs/novel_physics_validation/novel_validation_report.md`.
 
 ### In-distribution augmentation rules
 

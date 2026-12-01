@@ -123,6 +123,22 @@ def forward_kinematics(
     return np.vstack(points)
 
 
+def forward_kinematics_palm_pose(
+    chain: Sequence[JointSpec],
+    joint_angles: Sequence[float],
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return palm position (3,) and rotation matrix (3,3) in torso frame."""
+    q_iter = iter(joint_angles)
+    t = np.eye(4)
+    for spec in chain:
+        q = 0.0 if spec.fixed else next(q_iter)
+        t = t @ joint_transform(spec, q)
+    exhausted = object()
+    if next(q_iter, exhausted) is not exhausted:
+        raise ValueError("Too many joint angles for chain")
+    return t[:3, 3].copy(), t[:3, :3].copy()
+
+
 def arm_chain(side: str) -> tuple[JointSpec, ...]:
     side = side.lower()
     if side in ("l", "left"):
