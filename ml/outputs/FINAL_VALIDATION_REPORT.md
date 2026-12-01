@@ -216,6 +216,34 @@ stable9를 3~5개로 줄여 LogReg로 동일 계열 검증.
 3. **k=3**: fixed도 ~0.75–0.81, nested는 **0.60–0.73** → 과도한 축소. 해석용 프로토타입만.
 4. 전체 데이터에서 LOO로 고른 enum best(k4 LOO 0.917)는 **선택 낙관** — 인용 시 nested 0.85와 함께.
 
+### 3.8 k4 / k5 추가 검증 (stable9과 동일 스위트)
+
+스크립트: `ml/validate_k4_k5_extra.py` → `ml/outputs/k4_k5_extra_validation/`
+
+| metric | k4_uni_lofo | k5_stable_top | stable9 |
+| --- | ---: | ---: | ---: |
+| Fixed 5-fold | 0.875 | 0.875 | 0.875 |
+| Fixed LOO | 0.812 | **0.896** | 0.896 |
+| Nested stability 5-fold | 0.688 | 0.708 | **0.729** |
+| Nested stability LOO | 0.604 | 0.604 | **0.750** |
+| Soft Δ (fixed−stab) 5-fold | 0.188 | 0.167 | **0.146** |
+| Apparent / .632 | 0.896 / 0.842 | 0.917 / **0.870** | 0.938 / 0.877 |
+| Adversarial / random | 0.810 / 0.850 | **0.854** / 0.892 | 0.852 / 0.867 |
+| Noise σ×1.0 | **0.742** | 0.717 | 0.750 |
+| Vote agree / OOB | 0.929 / 0.833 | **0.941** / **0.896** | 0.909 / 0.896 |
+| early→late / late→early | 0.833 / **0.875** | 0.833 / 0.792 | 0.917 / 0.792 |
+
+LOFO 요약:
+- **k4**: `approach_track_err_std`, `lift_closure_std` 제거 시 LOO −0.042
+- **k5**: `lift_closure_std` −0.104, `prop_retreat_burst_speed` −0.083
+
+**판정:** 둘 다 `*_signal_present_but_shortlist_optimistic`
+
+- 고정 shortlist 숫자는 soft leakage를 포함 (k4 Δ≈0.19, k5 Δ≈0.17 @5-fold).
+- **k5가 k4보다 전반적으로 우세** (.632, adversarial, fixed LOO, OOB).
+- nested stability LOO는 k4/k5 모두 **~0.60**으로 보수 하한이 낮음 — 새 데이터 없이 “5개면 끝”이라고 확정하긴 이름.
+- 실무: 고정 보고는 **k5 + .632≈0.87** 를 쓰고, 보수 구간은 nested **~0.70 (5-fold) / ~0.60 (LOO)**.
+
 ---
 
 ## 4. 과적합인가? — 판정

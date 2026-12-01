@@ -1,0 +1,6 @@
+fold,features
+0,"carry_right_vy_mean,approach_track_err_std,prop_retreat_burst_speed,prop_retreat_burst_jspeed,grasp_acc_mag_mean"
+1,"approach_track_err_std,cand_post_open_joint_speed,prop_retreat_burst_jspeed,cand_post_open_vy_mean,prop_sparc_palm"
+2,"approach_track_err_std,retreat_vy_mean,grasp_acc_mag_mean,lift_duration,prop_retreat_burst_jspeed"
+3,"approach_track_err_std,carry_right_vy_mean,carry_right_track_err_std,carry_right_vz_mean,approach_speed_maxabs"
+4,"approach_track_err_std,grasp_acc_mag_mean,carry_right_vy_mean,carry_right_vz_mean,lift_duration"

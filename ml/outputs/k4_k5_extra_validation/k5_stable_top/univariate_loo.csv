@@ -1,0 +1,6 @@
+feature,loo_acc,loo_f1
+carry_right_vy_mean,0.75,0.7692307692307693
+approach_speed_maxabs,0.7291666666666666,0.7547169811320755
+approach_track_err_std,0.6875,0.7368421052631579
+lift_closure_std,0.7083333333333334,0.7083333333333334
+prop_retreat_burst_speed,0.6875,0.6938775510204082
