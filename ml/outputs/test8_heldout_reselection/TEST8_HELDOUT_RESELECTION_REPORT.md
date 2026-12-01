@@ -64,15 +64,25 @@ Orig Strict5 게이트 (40 one-shot):
 | novel_lift_closure_slope | 1.05 | 0.049 | 0.683 | yes |
 | novel_finger_sync_at_grasplift_mean | 1.02 | 0.049 | 0.500 | yes |
 
-Test8 Acc (40으로 학습, Test8만 평가 — 선택에 Test8 미사용):
+### 2.1b Test Acc (누수 제외 선별 → Test8만 평가)
 
-| Feature set | Acc | Fail recall |
+선택에 Test8을 **전혀 쓰지 않은** 피처로만 볼 때의 정확도:
+
+| 설정 | Acc | Bal | Fail recall | 비고 |
+| --- | ---: | ---: | ---: | --- |
+| **One-shot shortlist → train 40 → Test8** | **0.875** | 0.875 | 0.75 | 누수 제외 선별의 primary |
+| 40 seeds: select on 65% of 40, **train on that select**, Test8 | mean **0.819** ±0.123 | — | — | q05 0.625 · med 0.75 · max 1.0 |
+| 40 seeds: same selected feats, **train on all 40**, Test8 | mean **0.850** ±0.107 | 0.850 | 0.844 | q05 0.625 · med 0.875 · max 1.0 |
+
+참고(선택에 과거 누수가 있는 동결 셋 — 비교용):
+
+| Feature set (train 40 → Test8) | Acc | Fail recall |
 | --- | ---: | ---: |
-| One-shot shortlist | **0.875** | 0.75 |
-| Orig Strict5 | **1.000** | 1.00 |
+| Orig Strict5 (역사적 soft leakage) | 1.000 | 1.00 |
 | Locked5 | 0.750 | 0.75 |
 
-→ Test8을 선택에서 빼도 Orig Strict5는 이 holdout에서 여전히 1.0. 다만 n=8이라 과신 금지. One-shot 대체 숏리스트는 0.875.
+→ **누수 제외로 고른 피처의 Test8 Acc는 one-shot 0.875, 반복 선택 평균 약 0.82–0.85.**  
+Orig Strict5의 1.0은 이 holdout에서 높지만, 그 목록 자체는 Test8 제외 없이 예전에 뽑힌 것이라 “누수 없는 선별 Acc”로 치면 안 된다.
 
 ### 2.2 선택 빈도 (40 seeds × 65% of 40)
 
