@@ -1,0 +1,86 @@
+{
+  "min_sel_freq": 0.6,
+  "n_features": 9,
+  "features": [
+    "approach_speed_maxabs",
+    "approach_track_err_std",
+    "lift_closure_std",
+    "prop_tilt_pitch_release",
+    "carry_right_vy_mean",
+    "carry_right_track_err_std",
+    "prop_retreat_burst_speed",
+    "carry_right_vz_mean",
+    "lift_duration"
+  ],
+  "feature_stats": [
+    {
+      "feature": "approach_speed_maxabs",
+      "full_abs_d": 0.8241098589642164,
+      "full_rank": 15,
+      "mean_sel_freq": 0.9550000000000001,
+      "min_sel_freq": 0.85
+    },
+    {
+      "feature": "approach_track_err_std",
+      "full_abs_d": 1.2847340787933652,
+      "full_rank": 1,
+      "mean_sel_freq": 0.95,
+      "min_sel_freq": 0.85
+    },
+    {
+      "feature": "lift_closure_std",
+      "full_abs_d": 0.771865881509693,
+      "full_rank": 18,
+      "mean_sel_freq": 0.905,
+      "min_sel_freq": 0.825
+    },
+    {
+      "feature": "prop_tilt_pitch_release",
+      "full_abs_d": 0.7772250294595262,
+      "full_rank": 17,
+      "mean_sel_freq": 0.8899999999999999,
+      "min_sel_freq": 0.825
+    },
+    {
+      "feature": "carry_right_vy_mean",
+      "full_abs_d": 1.037297813312265,
+      "full_rank": 2,
+      "mean_sel_freq": 0.8699999999999999,
+      "min_sel_freq": 0.7
+    },
+    {
+      "feature": "carry_right_track_err_std",
+      "full_abs_d": 0.8487433969812593,
+      "full_rank": 14,
+      "mean_sel_freq": 0.85,
+      "min_sel_freq": 0.75
+    },
+    {
+      "feature": "prop_retreat_burst_speed",
+      "full_abs_d": 0.9016980310222674,
+      "full_rank": 6,
+      "mean_sel_freq": 0.835,
+      "min_sel_freq": 0.725
+    },
+    {
+      "feature": "carry_right_vz_mean",
+      "full_abs_d": 0.8501015680210741,
+      "full_rank": 13,
+      "mean_sel_freq": 0.7999999999999999,
+      "min_sel_freq": 0.7
+    },
+    {
+      "feature": "lift_duration",
+      "full_abs_d": 0.8560392419283419,
+      "full_rank": 12,
+      "mean_sel_freq": 0.76,
+      "min_sel_freq": 0.625
+    }
+  ],
+  "split": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "n_splits": 40
+}
