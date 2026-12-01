@@ -1,0 +1,261 @@
+{
+  "protocol": "plus3_no_new_data_suite_v1",
+  "n": 48,
+  "features_locked": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed"
+  ],
+  "features_plus": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_speed",
+    "novel_finger_sync_at_grasplift_mean",
+    "novel_lift_closure_slope",
+    "novel_post_release_omega_max"
+  ],
+  "locked5": {
+    "C": 3.0,
+    "confirm_acc": 0.7647058823529411,
+    "loo_acc": 0.8958333333333334,
+    "nested_acc": 0.875,
+    "acc_632": 0.8612349100476049,
+    "acc_632plus": 0.8556766276354841,
+    "optimism": 0.02083333333333326,
+    "brier": 0.11578553556215561,
+    "calibration": {
+      "intercept": 0.5318150079117894,
+      "slope": 0.09949785028206296
+    },
+    "bayes_confirm": {
+      "a": 14.0,
+      "b": 5.0,
+      "mean": 0.7368421052631579,
+      "ci95_lo": 0.5236272342635198,
+      "ci95_hi": 0.9030507874744406,
+      "p_gt_majority": 0.9215560424343608
+    },
+    "cond_number": 2.238383559238618,
+    "kfold": [
+      {
+        "k": 3,
+        "acc": 0.8333333333333334,
+        "f1": 0.8461538461538461,
+        "auc": 0.9012345679012346,
+        "logloss": 0.45266252960251485
+      },
+      {
+        "k": 4,
+        "acc": 0.8333333333333334,
+        "f1": 0.8571428571428571,
+        "auc": 0.9029982363315696,
+        "logloss": 0.4459122513783202
+      },
+      {
+        "k": 5,
+        "acc": 0.875,
+        "f1": 0.8888888888888888,
+        "auc": 0.9100529100529101,
+        "logloss": 0.37313695381516765
+      },
+      {
+        "k": 6,
+        "acc": 0.8125,
+        "f1": 0.8363636363636363,
+        "auc": 0.8888888888888888,
+        "logloss": 0.46329164208646495
+      },
+      {
+        "k": 8,
+        "acc": 0.875,
+        "f1": 0.8888888888888888,
+        "auc": 0.8959435626102293,
+        "logloss": 0.45853072393943656
+      }
+    ]
+  },
+  "plus3": {
+    "C": 0.1,
+    "confirm_acc": 0.9411764705882353,
+    "loo_acc": 0.8958333333333334,
+    "loo_auc": 0.9223985890652557,
+    "nested_acc": 0.8958333333333334,
+    "acc_632": 0.901379174467451,
+    "acc_632plus": 0.899232913443708,
+    "optimism": 0.04166666666666663,
+    "brier": 0.11808633584170543,
+    "calibration": {
+      "intercept": 0.5329459459432645,
+      "slope": 0.24068291370595082
+    },
+    "bayes_confirm": {
+      "a": 17.0,
+      "b": 2.0,
+      "mean": 0.8947368421052632,
+      "ci95_lo": 0.7270564003266314,
+      "ci95_hi": 0.9862487843356355,
+      "p_gt_majority": 0.9990329290813581
+    },
+    "cond_number": 3.736952381194884,
+    "kfold": [
+      {
+        "k": 3,
+        "acc": 0.9166666666666666,
+        "f1": 0.9259259259259259,
+        "auc": 0.9206349206349207,
+        "logloss": 0.4111276096579601
+      },
+      {
+        "k": 4,
+        "acc": 0.9166666666666666,
+        "f1": 0.9259259259259259,
+        "auc": 0.9276895943562611,
+        "logloss": 0.39920317337596917
+      },
+      {
+        "k": 5,
+        "acc": 0.8958333333333334,
+        "f1": 0.9090909090909091,
+        "auc": 0.9365079365079365,
+        "logloss": 0.3967699715767313
+      },
+      {
+        "k": 6,
+        "acc": 0.8958333333333334,
+        "f1": 0.9090909090909091,
+        "auc": 0.9118165784832452,
+        "logloss": 0.4106625438466302
+      },
+      {
+        "k": 8,
+        "acc": 0.8958333333333334,
+        "f1": 0.9090909090909091,
+        "auc": 0.91005291005291,
+        "logloss": 0.40957568196887745
+      }
+    ],
+    "stable_coef_features": [
+      "approach_track_err_std",
+      "approach_speed_maxabs",
+      "lift_closure_std",
+      "carry_right_vy_mean",
+      "prop_retreat_burst_speed",
+      "novel_finger_sync_at_grasplift_mean",
+      "novel_lift_closure_slope",
+      "novel_post_release_omega_max"
+    ],
+    "ablation_worst_removal": {
+      "removed": "approach_track_err_std",
+      "loo_acc": 0.8541666666666666,
+      "delta": -0.04166666666666674
+    }
+  },
+  "deltas_plus_minus_locked": {
+    "confirm": 0.17647058823529416,
+    "loo": 0.0,
+    "nested": 0.02083333333333337,
+    "acc_632": 0.04014426441984609,
+    "brier": 0.0023008002795498195
+  },
+  "mcnemar_loo": {
+    "b": 1,
+    "c": 1,
+    "n_discordant": 2,
+    "p_mid": 0.9999999999999998
+  },
+  "checklist": [
+    {
+      "method": "explore/confirm once (C tuned)",
+      "status": "done",
+      "plus": 0.9411764705882353,
+      "locked": 0.7647058823529411
+    },
+    {
+      "method": "Wilson/Bayes posterior on confirm",
+      "status": "done",
+      "plus_mean": 0.8947368421052632
+    },
+    {
+      "method": "LOO accuracy/AUC/Brier/logloss",
+      "status": "done",
+      "plus_loo": 0.8958333333333334
+    },
+    {
+      "method": "Nested CV (outer5, inner C)",
+      "status": "done",
+      "plus": 0.8958333333333334,
+      "locked": 0.875
+    },
+    {
+      "method": ".632 / .632+ bootstrap",
+      "status": "done",
+      "plus_632": 0.901379174467451,
+      "locked_632": 0.8612349100476049
+    },
+    {
+      "method": "Apparent vs LOO optimism",
+      "status": "done",
+      "plus": 0.04166666666666663
+    },
+    {
+      "method": "Multi-k stratified CV (3\u20138)",
+      "status": "done"
+    },
+    {
+      "method": "Calibration slope/intercept",
+      "status": "done",
+      "plus": {
+        "intercept": 0.5329459459432645,
+        "slope": 0.24068291370595082
+      }
+    },
+    {
+      "method": "LOFO feature ablation",
+      "status": "done"
+    },
+    {
+      "method": "Bootstrap coefficient sign stability",
+      "status": "done"
+    },
+    {
+      "method": "VIF / condition number",
+      "status": "done",
+      "plus_cond": 3.736952381194884
+    },
+    {
+      "method": "Learning curve (train-size)",
+      "status": "done"
+    },
+    {
+      "method": "Train label-noise robustness",
+      "status": "done"
+    },
+    {
+      "method": "Permutation feature importance",
+      "status": "done"
+    },
+    {
+      "method": "McNemar LOO paired locked vs plus",
+      "status": "done",
+      "p_mid": 0.9999999999999998
+    },
+    {
+      "method": "Multi-model / split / noise / aug stress",
+      "status": "prior",
+      "ref": "locked_plus_strict3_robustness"
+    },
+    {
+      "method": "External/new episodes",
+      "status": "impossible_without_new_data"
+    }
+  ],
+  "prior_artifacts": [
+    "robustness",
+    "primary_validation"
+  ],
+  "verdict": "plus3_passes_no_new_data_suite_with_caveats"
+}

@@ -57,6 +57,7 @@ python ml/validate_combined_feature_bank.py  # existing 299 + novel 90 pooled
 python ml/select_strict_feature_shortlist.py  # multi-gate shortlist on full pool
 python ml/validate_locked_plus_strict3.py     # validate locked5 + strict novel-3
 python ml/validate_locked_plus_strict3_robustness.py  # multi-model / data-variant stress
+python ml/validate_plus3_no_new_data_suite.py         # exhaustive no-new-data validation menu
 ```
 
 Artifacts:
@@ -83,7 +84,8 @@ Frozen identity: `LOCKED_PLUS_STRICT3.json` (locked5 +
 `novel_finger_sync_at_grasplift_mean`, `novel_lift_closure_slope`, `novel_post_release_omega_max`).  
 Validate with `validate_locked_plus_strict3.py` (same explore/confirm split; no reselection).  
 Stress with `validate_locked_plus_strict3_robustness.py` (models × splits/noise/aug).  
-Artifacts: `ml/outputs/locked_plus_strict3_validation/`, `ml/outputs/locked_plus_strict3_robustness/`.
+Artifacts: `ml/outputs/locked_plus_strict3_validation/`, `ml/outputs/locked_plus_strict3_robustness/`,
+`ml/outputs/plus3_no_new_data_suite/`.
 
 ### In-distribution augmentation rules
 
