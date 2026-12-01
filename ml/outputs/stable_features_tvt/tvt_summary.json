@@ -1,0 +1,164 @@
+{
+  "stable_features": [
+    "approach_speed_maxabs",
+    "approach_track_err_std",
+    "lift_closure_std",
+    "prop_tilt_pitch_release",
+    "carry_right_vy_mean",
+    "carry_right_track_err_std",
+    "prop_retreat_burst_speed",
+    "carry_right_vz_mean",
+    "lift_duration"
+  ],
+  "split_ratio": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "n_splits": 40,
+  "by_model": [
+    {
+      "model": "logreg",
+      "test_acc_mean": 0.86,
+      "test_acc_std": 0.11502508087703843,
+      "test_acc_median": 0.9,
+      "val_acc_mean": 0.8950000000000001,
+      "train_acc_mean": 0.9339285714285716,
+      "gap_train_test_mean": 0.07392857142857144,
+      "gap_val_test_mean": 0.03500000000000001,
+      "test_f1_mean": 0.8664144189144188,
+      "n": 40
+    },
+    {
+      "model": "svm_linear",
+      "test_acc_mean": 0.8574999999999999,
+      "test_acc_std": 0.09841695705465311,
+      "test_acc_median": 0.9,
+      "val_acc_mean": 0.9175000000000001,
+      "train_acc_mean": 0.9428571428571428,
+      "gap_train_test_mean": 0.08535714285714287,
+      "gap_val_test_mean": 0.06,
+      "test_f1_mean": 0.8654370629370629,
+      "n": 40
+    },
+    {
+      "model": "knn",
+      "test_acc_mean": 0.8150000000000001,
+      "test_acc_std": 0.12100010595460503,
+      "test_acc_median": 0.8,
+      "val_acc_mean": 0.835,
+      "train_acc_mean": 1.0,
+      "gap_train_test_mean": 0.185,
+      "gap_val_test_mean": 0.02000000000000001,
+      "test_f1_mean": 0.8421170496170497,
+      "n": 40
+    },
+    {
+      "model": "svm_rbf",
+      "test_acc_mean": 0.78,
+      "test_acc_std": 0.1304823398994708,
+      "test_acc_median": 0.8,
+      "val_acc_mean": 0.8975,
+      "train_acc_mean": 0.9544642857142858,
+      "gap_train_test_mean": 0.1744642857142857,
+      "gap_val_test_mean": 0.11750000000000001,
+      "test_f1_mean": 0.8131410256410257,
+      "n": 40
+    }
+  ],
+  "baselines_logreg": {
+    "stable_only": {
+      "n_features": 9,
+      "test_acc_mean": 0.86,
+      "test_acc_std": 0.11357816691600547,
+      "features": [
+        "approach_speed_maxabs",
+        "approach_track_err_std",
+        "lift_closure_std",
+        "prop_tilt_pitch_release",
+        "carry_right_vy_mean",
+        "carry_right_track_err_std",
+        "prop_retreat_burst_speed",
+        "carry_right_vz_mean",
+        "lift_duration"
+      ]
+    },
+    "physics17": {
+      "n_features": 17,
+      "test_acc_mean": 0.8550000000000001,
+      "test_acc_std": 0.10476163419878483,
+      "features": [
+        "approach_track_err_std",
+        "approach_joint_speed_std",
+        "approach_speed_maxabs",
+        "grasp_acc_mag_mean",
+        "lift_duration",
+        "carry_right_vy_mean",
+        "carry_right_vz_mean",
+        "retreat_vy_mean",
+        "cand_open_duration",
+        "cand_open_duration_over_hold",
+        "prop_retreat_burst_jspeed",
+        "prop_retreat_burst_speed",
+        "prop_tilt_pitch_release",
+        "prop_z_release",
+        "prop_sparc_palm",
+        "prop_open_dur_ratio",
+        "prop_grasp_tight_std"
+      ]
+    },
+    "pool40": {
+      "n_features": 40,
+      "test_acc_mean": 0.825,
+      "test_acc_std": 0.09420721840708389,
+      "features": [
+        "approach_track_err_std",
+        "approach_joint_speed_std",
+        "approach_speed_maxabs",
+        "grasp_acc_mag_mean",
+        "lift_duration",
+        "carry_right_vy_mean",
+        "carry_right_vz_mean",
+        "retreat_vy_mean",
+        "cand_open_duration",
+        "cand_open_duration_over_hold",
+        "prop_retreat_burst_jspeed",
+        "prop_retreat_burst_speed",
+        "prop_tilt_pitch_release",
+        "prop_z_release",
+        "prop_sparc_palm",
+        "prop_open_dur_ratio",
+        "prop_grasp_tight_std",
+        "approach_track_err_rms",
+        "approach_joint_speed_maxabs",
+        "approach_acc_mag_mean",
+        "approach_jerk_mag_rms",
+        "grasp_acc_mag_rms",
+        "grasp_closure_std",
+        "grasp_joint_acc_mean",
+        "prop_grasp_tight_mean",
+        "lift_vz_mean",
+        "lift_closure_std",
+        "carry_right_track_err_std",
+        "carry_right_speed_mean",
+        "place_dz",
+        "place_vz_mean",
+        "prop_tilt_roll_release",
+        "prop_vz_descent",
+        "retreat_speed_maxabs",
+        "prop_retreat_burst_vy",
+        "prop_open_duration",
+        "cand_post_open_joint_speed",
+        "cand_post_open_vy_mean",
+        "cand_release_slope",
+        "cand_approach_last_track_std"
+      ]
+    }
+  },
+  "protocol": [
+    "Features fixed a priori from subset-stability filter (no reselection on TVT splits).",
+    "Stratified Train:Val:Test = 60:20:20.",
+    "Hyperparameter C chosen on Validation only; Test scored once per split.",
+    "Repeated over many seeds because n=48 makes a single split noisy."
+  ]
+}
