@@ -298,6 +298,23 @@ success(n=27) vs fail(n=21). Welch / Mann–Whitney / permutation + **BH-FDR·Ho
 - 다만 피처가 같은 48개로 고른 shortlist라 p는 **낙관적**; 전체 ~267 피처 FDR에서는 예전에 0개(@0.05)였음.
 - 효과크기 |d|≈0.77–1.28 (medium–large).
 
+### 3.11 pool40 (m=40)에서 다시 보정하면
+
+스크립트: `ml/analyze_pool40_significance.py` → `ml/outputs/pool40_significance/`
+
+후보 pool을 **40개**로 두고 BH-FDR / Holm 적용.
+
+| 기준 | pool40 전체 | stable9 생존 | k5 생존 |
+| --- | ---: | --- | --- |
+| Welch raw p<.05 | 24/40 | 9/9 | 5/5 |
+| **Welch FDR m=40** | **23/40** | **9/9 전부** | **5/5 전부** |
+| Welch Holm m=40 | 3/40 | **2/9** (`approach_track_err_std`, `carry_right_vy_mean`) | **2/5** (동일 2개) |
+| MW FDR m=40 | 26/40 | 9/9 | 5/5 |
+
+- **FDR(m=40)**: stable9·k5 모두 유의하게 남음 (다만 FDR 값이 m=9때보다 커짐).
+- **Holm(m=40)**: 훨씬 보수적 → 사실상 **2개만** 강건 (`approach_track_err_std`, `carry_right_vy_mean`).
+- 해석: pool40을 후보군으로 인정하면 FDR 기준으로는 shortlist가 버팀. “강한 확증”은 Holm 통과 2개에 가깝다.
+
 ---
 
 ## 4. 과적합인가? — 판정
