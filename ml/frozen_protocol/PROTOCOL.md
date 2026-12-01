@@ -50,12 +50,14 @@ LOCKED_FEATURES.json ──► load X[:, locked]
 python ml/run_leakage_safe_protocol.py
 python ml/run_leakage_safe_extra_stats.py   # binomial/Wilson/FDR/.632/repeats/...
 python ml/run_leakage_safe_augmentation.py # in-distribution train-only aug + expanded val
+python ml/validate_augmentation_ok.py      # is recommended aug statistically OK?
 ```
 
 Artifacts:
 - `ml/outputs/leakage_safe_protocol/`
 - `ml/outputs/leakage_safe_extra_stats/`
 - `ml/outputs/leakage_safe_augmentation/`
+- `ml/outputs/augmentation_ok_validation/`
 
 ### In-distribution augmentation rules
 
