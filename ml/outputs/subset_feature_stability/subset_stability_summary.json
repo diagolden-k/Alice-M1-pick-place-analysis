@@ -1,0 +1,125 @@
+{
+  "n_episodes": 48,
+  "n_features": 40,
+  "fractions": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "n_repeats": 40,
+  "top_k": 15,
+  "full_selected15": [
+    "approach_track_err_std",
+    "carry_right_vy_mean",
+    "prop_retreat_burst_jspeed",
+    "cand_post_open_joint_speed",
+    "prop_retreat_burst_speed",
+    "grasp_acc_mag_mean",
+    "retreat_vy_mean",
+    "lift_duration",
+    "carry_right_vz_mean",
+    "carry_right_track_err_std",
+    "approach_speed_maxabs",
+    "prop_tilt_pitch_release",
+    "lift_closure_std",
+    "prop_open_dur_ratio",
+    "prop_grasp_tight_std"
+  ],
+  "jaccard_vs_fraction": [
+    {
+      "fraction": 0.5,
+      "jaccard_mean": 0.5243416543859065,
+      "jaccard_std": 0.12863027699481938
+    },
+    {
+      "fraction": 0.6,
+      "jaccard_mean": 0.5323191363085695,
+      "jaccard_std": 0.10903465539640823
+    },
+    {
+      "fraction": 0.7,
+      "jaccard_mean": 0.5956862410035784,
+      "jaccard_std": 0.09977671870590264
+    },
+    {
+      "fraction": 0.8,
+      "jaccard_mean": 0.7145303516143299,
+      "jaccard_std": 0.13012287805661416
+    },
+    {
+      "fraction": 0.9,
+      "jaccard_mean": 0.811484133126935,
+      "jaccard_std": 0.11066344792137356
+    }
+  ],
+  "holdout_acc_vs_fraction": [
+    {
+      "fraction": 0.5,
+      "test_acc_mean": 0.8083333333333336,
+      "test_acc_std": 0.09796723098862369,
+      "n": 40
+    },
+    {
+      "fraction": 0.6,
+      "test_acc_mean": 0.8074999999999999,
+      "test_acc_std": 0.09776345077631164,
+      "n": 40
+    },
+    {
+      "fraction": 0.7,
+      "test_acc_mean": 0.8216666666666667,
+      "test_acc_std": 0.08591720655239196,
+      "n": 40
+    },
+    {
+      "fraction": 0.8,
+      "test_acc_mean": 0.8499999999999999,
+      "test_acc_std": 0.13774744634423888,
+      "n": 40
+    },
+    {
+      "fraction": 0.9,
+      "test_acc_mean": 0.8500000000000002,
+      "test_acc_std": 0.1414213562373095,
+      "n": 40
+    }
+  ],
+  "stable_features_min_freq>=0.60": [
+    "approach_speed_maxabs",
+    "approach_track_err_std",
+    "lift_closure_std",
+    "prop_tilt_pitch_release",
+    "carry_right_vy_mean",
+    "carry_right_track_err_std",
+    "prop_retreat_burst_speed",
+    "carry_right_vz_mean",
+    "lift_duration"
+  ],
+  "unstable_among_full15_min_freq<0.40": [
+    "grasp_acc_mag_mean"
+  ],
+  "rarely_selected": [
+    "grasp_acc_mag_rms",
+    "retreat_speed_maxabs",
+    "grasp_closure_std",
+    "lift_vz_mean",
+    "place_vz_mean",
+    "approach_joint_speed_maxabs",
+    "cand_open_duration_over_hold",
+    "cand_approach_last_track_std",
+    "approach_acc_mag_mean",
+    "prop_tilt_roll_release",
+    "carry_right_speed_mean",
+    "prop_open_duration",
+    "cand_open_duration",
+    "approach_track_err_rms",
+    "prop_z_release"
+  ],
+  "interpretation": [
+    "If a feature stays selected across 50\u201390% subsets, it is less likely a full-data fluke.",
+    "If Jaccard to the full-data shortlist collapses at smaller fractions, selection overfits the 48-sample set.",
+    "Holdout accuracy from subset-trained models shows how much performance depends on seeing most episodes."
+  ]
+}
