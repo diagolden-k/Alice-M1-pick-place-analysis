@@ -1,0 +1,19 @@
+{
+  "name": "Strict5",
+  "protocol": "strict_multi_gate_v1",
+  "features": [
+    "approach_track_err_std",
+    "novel_finger_sync_at_grasplift_mean",
+    "novel_lift_closure_slope",
+    "novel_post_release_omega_max",
+    "carry_right_vy_mean"
+  ],
+  "n_features": 5,
+  "source_artifacts": {
+    "shortlist": "results/01_selection/STRICT_SHORTLIST.json",
+    "selection_report": "results/01_selection/STRICT5_SELECTION_PROCESS_REPORT.md",
+    "stress_report": "results/02_split_stress/STRICT5_SPLIT_STRESS_REPORT.md",
+    "heldout_report": "results/03_test8_heldout/TEST8_HELDOUT_RESELECTION_REPORT.md"
+  },
+  "note": "Gate-honest shortlist from explore-only multi-gate on N=48. Soft leakage remains historically; see heldout/stress reports."
+}

@@ -1,0 +1,152 @@
+{
+  "protocol": "strict_multi_gate_v1",
+  "tier_used": "STRICT",
+  "gates": {
+    "D_MIN": 0.55,
+    "Q_MAX_physics_family": 0.1,
+    "P_MAX_RAW": 0.01,
+    "N_PERM": 2000,
+    "N_BOOT": 80,
+    "BOOT_TOPK": 10,
+    "STAB_MIN_strict": 0.35,
+    "STAB_MIN_strong": 0.25,
+    "CORR_THR": 0.7,
+    "CORR_VS_LOCKED_MAX": 0.8,
+    "fdr_family": "g1_and_physics_ok_label_blind_prefilter",
+    "selection_split": "explore_only_for_gates",
+    "confirm_role": "eval_only_no_rerank"
+  },
+  "pool_size": 389,
+  "fail_counts": {
+    "n_pool": 389,
+    "n_physics_ok": 149,
+    "fail_g1": 6,
+    "g2_effect": 125,
+    "g3_fdr_physics_family": 9,
+    "g3_fdr_fullpool_diag": 0,
+    "g3_raw_p_le_0.01": 11,
+    "pass_strict": 5,
+    "pass_strong": 5,
+    "shortlist_tier": "STRICT",
+    "shortlist_n": 5
+  },
+  "shortlist": [
+    {
+      "feature": "approach_track_err_std",
+      "source": "existing",
+      "mechanism": "approach_stability",
+      "abs_d_explore": 1.1534573737913887,
+      "perm_p": 0.0034982508745627187,
+      "perm_q_physics": 0.08320839580209895,
+      "perm_q_fullpool": 0.19440279860069964,
+      "stab_freq": 0.975,
+      "pass_strict": true,
+      "pass_strong": true,
+      "univ_loo_acc": 0.6875,
+      "in_locked": true
+    },
+    {
+      "feature": "novel_finger_sync_at_grasplift_mean",
+      "source": "novel",
+      "mechanism": "grasp_closure",
+      "abs_d_explore": 1.329619430606474,
+      "perm_p": 0.001999000499750125,
+      "perm_q_physics": 0.07396301849075462,
+      "perm_q_fullpool": 0.19440279860069964,
+      "stab_freq": 0.8375,
+      "pass_strict": true,
+      "pass_strong": true,
+      "univ_loo_acc": 0.7708333333333334,
+      "in_locked": false
+    },
+    {
+      "feature": "novel_lift_closure_slope",
+      "source": "novel",
+      "mechanism": "lift_grip_slip",
+      "abs_d_explore": 1.0749238521545077,
+      "perm_p": 0.0029985007496251873,
+      "perm_q_physics": 0.08320839580209895,
+      "perm_q_fullpool": 0.19440279860069964,
+      "stab_freq": 0.8,
+      "pass_strict": true,
+      "pass_strong": true,
+      "univ_loo_acc": 0.7083333333333334,
+      "in_locked": false
+    },
+    {
+      "feature": "novel_post_release_omega_max",
+      "source": "novel",
+      "mechanism": "retreat_yank",
+      "abs_d_explore": 1.2423488995004968,
+      "perm_p": 0.0004997501249375312,
+      "perm_q_physics": 0.07396301849075462,
+      "perm_q_fullpool": 0.19440279860069964,
+      "stab_freq": 0.7625,
+      "pass_strict": true,
+      "pass_strong": true,
+      "univ_loo_acc": 0.7083333333333334,
+      "in_locked": false
+    },
+    {
+      "feature": "carry_right_vy_mean",
+      "source": "existing",
+      "mechanism": "transport_lateral",
+      "abs_d_explore": 1.4915656481154909,
+      "perm_p": 0.0009995002498750624,
+      "perm_q_physics": 0.07396301849075462,
+      "perm_q_fullpool": 0.19440279860069964,
+      "stab_freq": 0.7125,
+      "pass_strict": true,
+      "pass_strong": true,
+      "univ_loo_acc": 0.75,
+      "in_locked": true
+    }
+  ],
+  "evals": [
+    {
+      "set": "locked5_frozen",
+      "C": 3.0,
+      "confirm_acc": 0.7647058823529411,
+      "confirm_f1": 0.75,
+      "loo_acc": 0.8958333333333334,
+      "rep_acc_mean": 0.8823529411764707,
+      "rep_acc_std": 0.07781621503131148,
+      "rep_acc_q05": 0.7058823529411765,
+      "features": "approach_track_err_std,approach_speed_maxabs,lift_closure_std,carry_right_vy_mean,prop_retreat_burst_speed"
+    },
+    {
+      "set": "strict_shortlist",
+      "C": 1.0,
+      "confirm_acc": 0.7058823529411765,
+      "confirm_f1": 0.7058823529411765,
+      "loo_acc": 0.875,
+      "rep_acc_mean": 0.8985294117647058,
+      "rep_acc_std": 0.06575026148855342,
+      "rep_acc_q05": 0.8205882352941176,
+      "features": "approach_track_err_std,novel_finger_sync_at_grasplift_mean,novel_lift_closure_slope,novel_post_release_omega_max,carry_right_vy_mean"
+    },
+    {
+      "set": "locked5_plus_strict_adds",
+      "C": 0.1,
+      "confirm_acc": 0.9411764705882353,
+      "confirm_f1": 0.9473684210526315,
+      "loo_acc": 0.875,
+      "rep_acc_mean": 0.9058823529411765,
+      "rep_acc_std": 0.06809315825170721,
+      "rep_acc_q05": 0.8235294117647058,
+      "features": "approach_track_err_std,approach_speed_maxabs,lift_closure_std,carry_right_vy_mean,prop_retreat_burst_speed,novel_finger_sync_at_grasplift_mean,novel_lift_closure_slope,novel_post_release_omega_max"
+    },
+    {
+      "set": "strict_top5",
+      "C": 1.0,
+      "confirm_acc": 0.7058823529411765,
+      "confirm_f1": 0.7058823529411765,
+      "loo_acc": 0.875,
+      "rep_acc_mean": 0.8985294117647058,
+      "rep_acc_std": 0.06575026148855342,
+      "rep_acc_q05": 0.8205882352941176,
+      "features": "approach_track_err_std,novel_finger_sync_at_grasplift_mean,novel_lift_closure_slope,novel_post_release_omega_max,carry_right_vy_mean"
+    }
+  ],
+  "note": "Locked k=5 remains the frozen primary protocol. FDR is within the label-blind physics-ok family (full-pool FDR is diagnostic only; empty at N\u224831). Shortlist is for external confirmation / optional locked add-on."
+}
