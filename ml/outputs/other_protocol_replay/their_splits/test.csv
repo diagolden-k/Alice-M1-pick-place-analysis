@@ -1,0 +1,9 @@
+episode_id,path,label
+fail/episode_000010.csv,data/raw/fail/episode_000010.csv,0
+fail/episode_000015.csv,data/raw/fail/episode_000015.csv,0
+fail/episode_000018.csv,data/raw/fail/episode_000018.csv,0
+fail/episode_000048.csv,data/raw/fail/episode_000048.csv,0
+success/episode_000026.csv,data/raw/success/episode_000026.csv,1
+success/episode_000030.csv,data/raw/success/episode_000030.csv,1
+success/episode_000034.csv,data/raw/success/episode_000034.csv,1
+success/episode_000047.csv,data/raw/success/episode_000047.csv,1
