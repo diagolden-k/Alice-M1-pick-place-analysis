@@ -1,0 +1,16 @@
+protocol,n_test,FN,FP
+fixed_locked5,4,22,9
+fixed_locked5,8,53,29
+fixed_locked5,12,81,33
+fixed_locked5,16,107,57
+fixed_locked5,20,114,87
+fixed_strict5,4,18,10
+fixed_strict5,8,44,36
+fixed_strict5,12,71,54
+fixed_strict5,16,91,68
+fixed_strict5,20,115,86
+free_select,4,5,10
+free_select,8,24,23
+free_select,12,43,37
+free_select,16,60,52
+free_select,20,76,66
