@@ -26,11 +26,13 @@ ml/strict5/
 ├── code/
 │   ├── select_strict_feature_shortlist.py   # ① 게이트 선별
 │   ├── strict5_split_stress.py              # ② 크기·특성 스트레스
-│   └── test8_heldout_reselection.py         # ③ Test8 제외 재선별·Acc
+│   ├── test8_heldout_reselection.py         # ③ Test8 제외 재선별·Acc
+│   └── leakfree_k_sweep.py                  # ⑤ 누수 제외 × k
 └── results/
     ├── 01_selection/                  # 선별 리포트·게이트 CSV·숏리스트
     ├── 02_split_stress/               # size/character 스트레스
-    └── 03_test8_heldout/              # 누수 제외 빈도 + Test8 Acc
+    ├── 03_test8_heldout/              # 누수 제외 빈도 + Test8 Acc
+    └── 05_leakfree_k_sweep/           # 누수 제외 선별 × 피처 개수 k
 ```
 
 ## 결과 읽는 순서
@@ -41,6 +43,7 @@ ml/strict5/
 | 1b | `results/01_selection/strict_shortlist_report.md` | 원 숏리스트 요약 |
 | 2 | `results/02_split_stress/STRICT5_SPLIT_STRESS_REPORT.md` | test 크기·분포 스트레스 |
 | 3 | `results/03_test8_heldout/TEST8_HELDOUT_RESELECTION_REPORT.md` | 누수 지점 + Test8 제외 빈도·Acc |
+| 5 | `results/05_leakfree_k_sweep/LEAKFREE_K_SWEEP_REPORT.md` | 누수 제외 선별 × 피처 수 k |
 
 ### 핵심 숫자 (이미 계산된 결과)
 
@@ -48,6 +51,7 @@ ml/strict5/
 - 층화 랜덤 stress Acc: **~0.87–0.90** (adversarial ~0.73–0.78)
 - Test8 제외 one-shot 선별 → Test8 Acc: **0.875**
 - Test8 제외 반복 선별 → Test8 Acc mean: **~0.82–0.85**
+- 누수 제외 × k 스윕 (n_test=8): k=1→5→12 Acc **0.64 → 0.82 → 0.84** (k≥5에서 정체)
 
 ## 재실행
 
@@ -62,6 +66,9 @@ python ml/strict5/code/strict5_split_stress.py
 
 # ③ Test8 holdout 재선별 → results/03_test8_heldout
 python ml/strict5/code/test8_heldout_reselection.py
+
+# ⑤ 누수 제외 선별 × k → results/05_leakfree_k_sweep
+python ml/strict5/code/leakfree_k_sweep.py
 ```
 
 ## 이 번들에 안 넣은 것 (관련만 있고 Strict5 전용 아님)
