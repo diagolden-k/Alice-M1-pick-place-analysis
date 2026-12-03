@@ -1,15 +1,15 @@
 {
-  "name": "LOCKED_SIMRIGHT_PHYSICS5",
+  "name": "LOCKED_SIMRIGHT_CUBE5",
   "dataset": "2nd",
   "side": "right",
   "protocol": "explore_rank_freeze_v1",
   "features": [
-    "descend_joint_speed_mean",
-    "lift_speed_maxabs",
-    "novel_approach_frac_midclose",
-    "approach_speed_maxabs",
-    "descend_joint_speed_rms"
+    "cube_tip_delta_carry",
+    "cube_omega_carry_mean",
+    "cube_omega_carry_rms",
+    "cube_omega_carry_max",
+    "cube_speed_release"
   ],
   "n_features": 5,
-  "note": "Primary freeze excludes *_frac/*_duration. Raw top-5 kept for comparison."
+  "note": "Primary = cube-landing proxies when present (upright/tip/\u03c9/release impact). No full retreat phase."
 }

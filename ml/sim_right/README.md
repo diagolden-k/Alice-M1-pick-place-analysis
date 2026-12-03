@@ -12,14 +12,19 @@
 
 ```bash
 python3 ml/build_sim_right_feature_bank.py
+python3 ml/build_cube_landing_features.py   # cube upright-landing proxies (no object pose in CSV)
 python3 ml/run_sim_right_baseline.py
 ```
+
+라벨이 “큐브가 바닥면으로 착지했는가”에 가깝다면, primary freeze는 `cube_*` 피처를 우선한다.
+(손 FK만으로: carry tip/ω 안정성 + release 충격 + 짧은 release_tail)
 
 ## 산출물
 
 | 경로 | 내용 |
 | --- | --- |
 | `ml/outputs/sim_right/dataset_profile.json` | 데이터 프로파일 |
-| `ml/outputs/sim_right/combined_feature_bank.csv` | phase + novel 피처 |
+| `ml/outputs/sim_right/combined_feature_bank.csv` | phase + novel + cube 피처 |
+| `ml/outputs/sim_right/cube_landing_features.csv` | 착지/전복 프록시 |
 | `ml/outputs/sim_right/baseline/SIMRIGHT_BASELINE_REPORT.md` | 베이스라인 리포트 |
-| `ml/outputs/sim_right/baseline/LOCKED_SIMRIGHT_FEATURES.json` | 고정 피처 (physics5) |
+| `ml/outputs/sim_right/baseline/LOCKED_SIMRIGHT_FEATURES.json` | 고정 피처 (cube5 우선) |

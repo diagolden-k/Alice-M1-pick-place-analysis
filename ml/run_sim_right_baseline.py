@@ -34,6 +34,8 @@ TOP_K = 5
 N_PERM = 500
 # Duration/fraction features often proxy episode length; keep a physics-focused freeze too.
 EXCLUDE_SUFFIXES = ("_frac", "_duration", "n_frames", "duration")
+# Prefer cube-landing proxies when present (see build_cube_landing_features.py).
+CUBE_PREFIX = "cube_"
 
 
 def cohens_d(x: np.ndarray, y: np.ndarray) -> float:
@@ -216,6 +218,9 @@ def main() -> None:
     if len(selected_phys) < TOP_K:
         selected_phys = rank[rank["feature"].map(is_physicsish)].head(TOP_K)["feature"].tolist()
 
+    cand_cube = cand[cand["feature"].str.startswith(CUBE_PREFIX)].copy()
+    selected_cube = cand_cube.head(TOP_K)["feature"].tolist()
+
     raw = eval_locked(
         X_all, y, episodes, feat_cols, selected_raw, explore_idx, confirm_idx, "LOCKED_SIMRIGHT_TOP5"
     )
@@ -229,14 +234,30 @@ def main() -> None:
         confirm_idx,
         "LOCKED_SIMRIGHT_PHYSICS5",
     )
+    cube = None
+    if len(selected_cube) >= 3:
+        cube = eval_locked(
+            X_all,
+            y,
+            episodes,
+            feat_cols,
+            selected_cube,
+            explore_idx,
+            confirm_idx,
+            "LOCKED_SIMRIGHT_CUBE5",
+        )
 
-    # Prefer physics freeze as the primary locked list.
-    primary = phys
+    # Prefer cube-landing freeze when available; else physics.
+    primary = cube if cube is not None else phys
+    primary_tag = "LOCKED_SIMRIGHT_CUBE5" if cube is not None else "LOCKED_SIMRIGHT_PHYSICS5"
     (OUT / "LOCKED_SIMRIGHT_FEATURES.json").write_text(
         json.dumps(
             {
-                **json.loads((OUT / "LOCKED_SIMRIGHT_PHYSICS5.json").read_text(encoding="utf-8")),
-                "note": "Primary freeze excludes *_frac/*_duration. Raw top-5 kept for comparison.",
+                **json.loads((OUT / f"{primary_tag}.json").read_text(encoding="utf-8")),
+                "note": (
+                    "Primary = cube-landing proxies when present "
+                    "(upright/tip/ω/release impact). No full retreat phase."
+                ),
             },
             indent=2,
         ),
@@ -250,15 +271,19 @@ def main() -> None:
         "primary": primary,
         "raw_top5": raw,
         "physics_top5": phys,
+        "cube_top5": cube,
         "top10_explore": cand.head(10)[["feature", "d", "abs_d"]].to_dict(orient="records"),
         "top10_explore_physics": cand_phys.head(10)[["feature", "d", "abs_d"]].to_dict(
             orient="records"
         ),
+        "top10_explore_cube": cand_cube.head(10)[["feature", "d", "abs_d"]].to_dict(
+            orient="records"
+        ),
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    pd.read_csv(OUT / "LOCKED_SIMRIGHT_PHYSICS5_predictions.csv").assign(
-        split=split_df["split"]
-    ).to_csv(OUT / "predictions.csv", index=False)
+    pd.read_csv(OUT / f"{primary_tag}_predictions.csv").assign(split=split_df["split"]).to_csv(
+        OUT / "predictions.csv", index=False
+    )
 
     top = cand.head(15)
     fig, ax = plt.subplots(figsize=(8, 5))
@@ -288,42 +313,43 @@ def main() -> None:
             ]
         )
 
+    cube_blk = _blk("Primary — cube-landing top-5", cube) if cube is not None else "_no cube_ features in bank_"
     report = f"""# Sim-right (2nd dataset) baseline
 
-Simulation / **right-hand** pick-and-place. Motion:
-approach(→right) → descend → grasp → lift → carry_left → place (release only; no retreat).
+Simulation / **right-hand** cube drop. Task label ≈ whether the cube landed on its **bottom face**.
+Motion: approach(→right) → descend → grasp → lift → carry_left → place (release).
+Post-release hand frames are not a retreat phase; cube_* uses a short release_tail window only.
+
+CSV has **no cube pose** — upright landing is inferred from palm tip/ω + release impact
+(rigid-grasp proxy). See `cube_landing_features.csv`.
 
 ## Protocol
 
 - Explore/confirm stratified split ({EXPLORE_FRAC:.0%}/{1 - EXPLORE_FRAC:.0%}), seed={RANDOM_STATE}
 - Rank features on **explore only** by |Cohen's d|
-- Freeze top-{TOP_K} (raw + physics-filtered), tune LogReg `C` on explore LOO
-- Score **confirm once**; secondary LOO + permutation on frozen set
-- Primary locked list = physics-filtered (drops `*_frac` / `*_duration`)
+- Freeze top-{TOP_K} (cube / physics / raw), tune LogReg `C` on explore LOO
+- Primary = cube-landing freeze when available
 
 ## Results
 
 N={len(y)} (success {int(y.sum())} / fail {int(len(y) - y.sum())}), majority={primary['majority_baseline']:.3f}
 
-{_blk("Primary — physics top-5", phys)}
+{cube_blk}
+
+{_blk("Comparison — physics top-5", phys)}
 
 {_blk("Comparison — raw top-5", raw)}
 
 ## Why not Strict5?
 
-Strict5 was selected on **real left-hand** 1st data (`carry_right_vy_mean`, …).
-This 2nd bank uses **right-hand** phases (`carry_left`, `descend`) at ~9.3 fps with a
-different CSV schema — features must be re-selected (done here from scratch).
+Strict5 targets real left-hand tumbler pick-and-place. This bank targets sim cube upright landing.
 
 ## Artifacts
 
-- `LOCKED_SIMRIGHT_FEATURES.json` (primary = physics5)
-- `LOCKED_SIMRIGHT_PHYSICS5.json` / `LOCKED_SIMRIGHT_TOP5.json`
-- `explore_feature_ranking.csv`
-- `explore_confirm_split.csv`
-- `predictions.csv`
-- `summary.json`
-- `explore_top_effects.png`
+- `LOCKED_SIMRIGHT_FEATURES.json` (primary)
+- `LOCKED_SIMRIGHT_CUBE5.json` / `LOCKED_SIMRIGHT_PHYSICS5.json` / `LOCKED_SIMRIGHT_TOP5.json`
+- `../cube_landing_features.csv`
+- `explore_feature_ranking.csv`, `summary.json`, `predictions.csv`
 """
     (OUT / "SIMRIGHT_BASELINE_REPORT.md").write_text(report, encoding="utf-8")
     print(json.dumps(summary, indent=2))
