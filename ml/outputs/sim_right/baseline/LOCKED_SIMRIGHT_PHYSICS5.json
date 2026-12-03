@@ -1,0 +1,14 @@
+{
+  "name": "LOCKED_SIMRIGHT_PHYSICS5",
+  "dataset": "2nd",
+  "side": "right",
+  "protocol": "explore_rank_freeze_v1",
+  "features": [
+    "descend_joint_speed_mean",
+    "lift_speed_maxabs",
+    "cube_tip_delta_carry",
+    "novel_approach_frac_midclose",
+    "approach_speed_maxabs"
+  ],
+  "n_features": 5
+}

@@ -12,11 +12,19 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "viz"))
 
-from alice_arm_fk import ARM_JOINT_NAMES, HAND_JOINT_NAMES, arm_chain, forward_kinematics, hand_closure, stick_points
-from phases import PHASE_NAMES, estimate_phases
-from visualize_arm_motion import DATA_ROOT, find_episode_csv, hand_cols, joint_cols, load_episode
+from alice_arm_fk import arm_chain, forward_kinematics, hand_closure, stick_points
+from dataset_io import (  # noqa: E402
+    DEFAULT_SIDE,
+    hand_cols,
+    joint_cols,
+    list_episodes,
+    load_episode,
+)
+from phases import PHASE_NAMES, PHASE_NAMES_RIGHT, estimate_phases_for_side
 
-ACTIVE_PHASES = [p for p in PHASE_NAMES if p != "other"]
+ACTIVE_PHASES_LEFT = [p for p in PHASE_NAMES if p != "other"]
+ACTIVE_PHASES_RIGHT = [p for p in PHASE_NAMES_RIGHT if p != "other"]
+ACTIVE_PHASES = ACTIVE_PHASES_LEFT  # backward-compatible default
 
 
 def derivatives(x: np.ndarray, t: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -78,7 +86,7 @@ def episode_kinematics(df: pd.DataFrame, source: str = "state", side: str = "lef
     except Exception:
         track = np.full(len(df), np.nan)
 
-    phases = estimate_phases(palm, closure, t)
+    phases = estimate_phases_for_side(palm, closure, t, side=side)
     return {
         "t": t,
         "palm": palm,
@@ -98,7 +106,14 @@ def episode_kinematics(df: pd.DataFrame, source: str = "state", side: str = "lef
     }
 
 
-def aggregate_episode_features(kin: dict[str, np.ndarray], label: int, episode: int) -> dict[str, float]:
+def aggregate_episode_features(
+    kin: dict[str, np.ndarray],
+    label: int,
+    episode: int,
+    *,
+    active_phases: list[str] | None = None,
+) -> dict[str, float]:
+    phases_list = active_phases if active_phases is not None else ACTIVE_PHASES
     feats: dict[str, float] = {
         "episode": episode,
         "label": label,  # 1=success, 0=fail
@@ -118,9 +133,14 @@ def aggregate_episode_features(kin: dict[str, np.ndarray], label: int, episode: 
     feats["global_y_range"] = float(palm[:, 1].max() - palm[:, 1].min())
 
     phases = kin["phases"]
-    for ph in ACTIVE_PHASES:
+    # Duration from actual timestamps (1st≈30fps, 2nd≈9.3fps).
+    if len(kin["t"]) >= 2:
+        dt = float(np.median(np.diff(kin["t"])))
+    else:
+        dt = 1.0 / 30.0
+    for ph in phases_list:
         mask = phases == ph
-        feats[f"{ph}_duration"] = float(np.sum(mask) / 30.0)  # approx seconds at 30fps
+        feats[f"{ph}_duration"] = float(np.sum(mask) * dt)
         feats[f"{ph}_frac"] = float(np.mean(mask)) if len(mask) else np.nan
         if not np.any(mask):
             for key in (
@@ -195,36 +215,38 @@ def frame_table(kin: dict[str, np.ndarray], label: int, episode: int) -> pd.Data
     )
 
 
-def list_all_episodes() -> list[tuple[int, int, Path]]:
-    rows = []
-    for split, label in (("success", 1), ("fail", 0)):
-        for path in sorted((DATA_ROOT / split).glob("episode_*.csv")):
-            ep = int(path.stem.split("_")[1])
-            rows.append((ep, label, path))
-    return sorted(rows, key=lambda x: x[0])
+def list_all_episodes(dataset: str = "1st") -> list[tuple[int, int, Path]]:
+    return list_episodes(dataset)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", choices=("1st", "2nd"), default="1st")
+    ap.add_argument("--side", choices=("left", "right"), default=None)
     ap.add_argument("--source", choices=("state", "action"), default="state")
-    ap.add_argument("--out-dir", type=Path, default=ROOT / "viz" / "outputs")
+    ap.add_argument("--out-dir", type=Path, default=None)
     args = ap.parse_args()
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    side = args.side or DEFAULT_SIDE[args.dataset]
+    active = ACTIVE_PHASES_RIGHT if side == "right" else ACTIVE_PHASES_LEFT
+    out_dir = args.out_dir
+    if out_dir is None:
+        out_dir = ROOT / "viz" / ("outputs_2nd" if args.dataset == "2nd" else "outputs")
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     ep_rows = []
     frame_rows = []
     phase_counts = []
 
-    for ep, label, path in list_all_episodes():
+    for ep, label, path in list_all_episodes(args.dataset):
         df = load_episode(path, args.source, stride=1)
-        kin = episode_kinematics(df, source=args.source, side="left")
-        ep_rows.append(aggregate_episode_features(kin, label, ep))
+        kin = episode_kinematics(df, source=args.source, side=side)
+        ep_rows.append(aggregate_episode_features(kin, label, ep, active_phases=active))
         frame_rows.append(frame_table(kin, label, ep))
         vc = pd.Series(kin["phases"]).value_counts()
         phase_counts.append(
-            {"episode": ep, "label": label, **{p: int(vc.get(p, 0)) for p in ACTIVE_PHASES}}
+            {"episode": ep, "label": label, **{p: int(vc.get(p, 0)) for p in active}}
         )
-        print(f"ep {ep:03d} label={label} phases={dict(vc)}")
+        print(f"[{args.dataset}/{side}] ep {ep:03d} label={label} phases={dict(vc)}")
 
     feat_df = pd.DataFrame(ep_rows)
     frame_df = pd.concat(frame_rows, ignore_index=True)

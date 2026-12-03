@@ -1,0 +1,75 @@
+{
+  "n_episodes": 43,
+  "n_features": 28,
+  "features": [
+    "cube_upright_release",
+    "cube_upright_angle_release",
+    "cube_tip_release",
+    "cube_pitch_release",
+    "cube_roll_release",
+    "cube_tip_carry_mean",
+    "cube_tip_carry_std",
+    "cube_tip_carry_max",
+    "cube_tip_delta_carry",
+    "cube_omega_carry_mean",
+    "cube_omega_carry_max",
+    "cube_omega_carry_rms",
+    "cube_omega_release",
+    "cube_speed_release",
+    "cube_vxy_release",
+    "cube_vz_release",
+    "cube_az_release",
+    "cube_drop_height",
+    "cube_z_release",
+    "cube_finger_std_release",
+    "cube_finger_mean_release",
+    "cube_closure_release",
+    "cube_omega_tail_mean",
+    "cube_omega_tail_max",
+    "cube_speed_tail_mean",
+    "cube_speed_tail_max",
+    "cube_tip_tail_mean",
+    "cube_release_index_frac"
+  ],
+  "assumption": "No cube pose in CSV. Proxies assume rigid grasp: cube uprightness \u2248 palm normal vs world-up at release; tumble risk \u2248 carry tip/\u03c9 + release speed/\u03c9.",
+  "families": {
+    "upright_at_release": [
+      "cube_upright_release",
+      "cube_upright_angle_release",
+      "cube_tip_release",
+      "cube_pitch_release",
+      "cube_roll_release"
+    ],
+    "carry_stability": [
+      "cube_tip_carry_mean",
+      "cube_tip_carry_std",
+      "cube_tip_carry_max",
+      "cube_tip_delta_carry",
+      "cube_omega_carry_mean",
+      "cube_omega_carry_max",
+      "cube_omega_carry_rms"
+    ],
+    "release_impact": [
+      "cube_omega_release",
+      "cube_speed_release",
+      "cube_vxy_release",
+      "cube_vz_release",
+      "cube_az_release",
+      "cube_drop_height",
+      "cube_z_release"
+    ],
+    "grip": [
+      "cube_finger_std_release",
+      "cube_finger_mean_release",
+      "cube_closure_release"
+    ],
+    "release_tail": [
+      "cube_omega_tail_mean",
+      "cube_omega_tail_max",
+      "cube_speed_tail_mean",
+      "cube_speed_tail_max",
+      "cube_tip_tail_mean"
+    ]
+  },
+  "tail_seconds": 0.5
+}
