@@ -1,0 +1,14 @@
+{
+  "name": "LOCKED_SIMRIGHT_TOP5",
+  "dataset": "2nd",
+  "side": "right",
+  "protocol": "explore_rank_freeze_v1",
+  "features": [
+    "place_frac",
+    "descend_joint_speed_mean",
+    "lift_speed_maxabs",
+    "retreat_frac",
+    "novel_approach_frac_midclose"
+  ],
+  "n_features": 5
+}

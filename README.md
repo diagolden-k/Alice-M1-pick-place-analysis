@@ -18,22 +18,28 @@ Alice/
 ├── IC-PBL Project Description.pdf   # 과제 설명
 ├── ALICE_M1_ROBOT_INFO.md           # URDF 기반 로봇 특성 정리
 ├── alice_m1_urdf/                   # Alice M1 URDF + meshes
-├── 26_2_machinelearning_1st_data/   # episode CSV (success/fail)
+├── 26_2_machinelearning_1st_data/   # 1차: 실로봇 · 왼손 episode CSV
+├── 26_2_machinelearning_2nd_data/   # 2차: 시뮬레이션 · 오른손 episode CSV
 ├── 26_2_machinelearning_1st_video/  # 참고용 left_view mp4
+├── ml/                              # 분류/검증 · Strict5 · sim-right
 └── viz/                             # FK · 위상 · 피처 · 분석 · 시각화
     ├── alice_arm_fk.py
-    ├── phases.py
+    ├── dataset_io.py                # 1st/2nd 스키마 정규화
+    ├── phases.py                    # left + right phase 분할
     ├── visualize_arm_motion.py
     ├── plot_palm_path.py
     ├── build_phase_features.py
     ├── analyze_feature_influence.py
     ├── visualize_analysis.py
-    └── outputs/                     # CSV 결과 + PNG 그림
+    ├── outputs/                     # 1st CSV 결과 + PNG
+    └── outputs_2nd/                 # 2nd 위상/피처 미러
 ```
 
 ## 동작 단계 (phase)
 
-왼팔 기준 torso frame (`+X` 앞, `+Y` 왼쪽, `+Z` 위):
+### 1st — 왼팔 (실로봇)
+
+torso frame (`+X` 앞, `+Y` 왼쪽, `+Z` 위):
 
 1. **approach** — 왼쪽에서 병으로 접근  
 2. **grasp** — 손 닫음  
@@ -41,6 +47,26 @@ Alice/
 4. **carry_right** — 오른쪽으로 이동  
 5. **place** — 하강하며 놓음  
 6. **retreat** — 손 펴고 왼쪽으로 치움  
+
+### 2nd — 오른팔 (시뮬레이션)
+
+스키마·손·시퀀스가 1st와 다름 (`observation.state.*`, ~9.3 fps, N=43).
+
+1. **approach** — 오른쪽으로 이동 (−Y)  
+2. **descend** — 아래로 내림 (−Z)  
+3. **grasp** — 잡음  
+4. **lift** — 위로 올림  
+5. **carry_left** — 왼쪽으로 이동 (+Y)  
+6. **place** — 놓음  
+7. **retreat** — 잔여 복귀  
+
+```bash
+python3 ml/build_sim_right_feature_bank.py
+python3 ml/run_sim_right_baseline.py
+python3 viz/visualize_arm_motion.py --dataset 2nd --episode 3 --no-show
+```
+
+Strict5(1st) 피처는 2nd에 그대로 재사용하지 말고, `ml/outputs/sim_right/`에서 재선별합니다.
 
 ## 빠른 실행
 
