@@ -6,17 +6,16 @@
   "n_fail": 26,
   "fps_median": 9.309999999999997,
   "fps_mean": 9.35744186046511,
-  "n_phase_features": 305,
+  "n_phase_features": 267,
   "n_novel_features": 90,
-  "n_combined_features": 395,
+  "n_combined_features": 357,
   "phases": [
     "approach",
     "descend",
     "grasp",
     "lift",
     "carry_left",
-    "place",
-    "retreat"
+    "place"
   ],
   "motion_sequence": [
     "approach (right / -Y)",
@@ -24,13 +23,13 @@
     "grasp",
     "lift (+Z)",
     "carry_left (+Y)",
-    "place / release",
-    "retreat"
+    "place / release only"
   ],
   "schema": "observation.state.* / action.* \u2192 normalized to state.*/action.*",
   "notes": [
     "Simulation trajectories (not real robot logs).",
     "Right hand is the active manipulator.",
+    "Place is open-hand drop only; no meaningful retreat phase (post-release \u2192 other).",
     "Column names and hand joint naming differ from 1st dataset; normalized in dataset_io.",
     "Do not reuse Strict5 / locked features from 1st data without re-selection."
   ]

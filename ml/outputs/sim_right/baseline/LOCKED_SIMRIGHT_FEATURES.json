@@ -7,8 +7,8 @@
     "descend_joint_speed_mean",
     "lift_speed_maxabs",
     "novel_approach_frac_midclose",
-    "novel_omega_carryplace_mean",
-    "place_track_err_mean"
+    "approach_speed_maxabs",
+    "descend_joint_speed_rms"
   ],
   "n_features": 5,
   "note": "Primary freeze excludes *_frac/*_duration. Raw top-5 kept for comparison."

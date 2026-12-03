@@ -57,8 +57,7 @@ torso frame (`+X` 앞, `+Y` 왼쪽, `+Z` 위):
 3. **grasp** — 잡음  
 4. **lift** — 위로 올림  
 5. **carry_left** — 왼쪽으로 이동 (+Y)  
-6. **place** — 놓음  
-7. **retreat** — 잔여 복귀  
+6. **place** — 손 펴서 놓기만 (이후 잔여 프레임은 `other`, retreat 없음)  
 
 ```bash
 python3 ml/build_sim_right_feature_bank.py

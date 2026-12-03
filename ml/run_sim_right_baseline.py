@@ -291,7 +291,7 @@ def main() -> None:
     report = f"""# Sim-right (2nd dataset) baseline
 
 Simulation / **right-hand** pick-and-place. Motion:
-approach(→right) → descend → grasp → lift → carry_left → place → retreat.
+approach(→right) → descend → grasp → lift → carry_left → place (release only; no retreat).
 
 ## Protocol
 

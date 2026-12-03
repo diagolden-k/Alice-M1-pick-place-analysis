@@ -4,9 +4,9 @@
 
 ## 한줄 요약
 
-- N=43 (success 17 / fail 26), ~9.3 fps, right-hand phases (`descend`, `carry_left`)
+- N=43 (success 17 / fail 26), ~9.3 fps, right-hand phases (`descend`, `carry_left`; **no retreat**)
 - Strict5 피처 재사용 금지 → explore-only 재선별
-- Primary freeze confirm Acc ≈ **0.69** (physics top-5); LOO ≈ majority (신호는 있으나 약함)
+- Place = 손 펴서 놓기만; 이후 프레임은 phase 피처에서 제외 (`other`)
 
 ## 실행
 

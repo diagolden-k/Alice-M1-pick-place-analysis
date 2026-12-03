@@ -3,7 +3,8 @@
 - ``estimate_phases`` / ``PHASE_NAMES``: 1st dataset, **left** arm
   approach → grasp → lift → carry_right → place → retreat
 - ``estimate_phases_right`` / ``PHASE_NAMES_RIGHT``: 2nd sim dataset, **right** arm
-  approach (→right/−Y) → descend → grasp → lift → carry_left (→left/+Y) → place → retreat
+  approach (→right/−Y) → descend → grasp → lift → carry_left (→left/+Y) → place
+  (no retreat: place is just release; leftover frames → ``other``)
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ PHASE_NAMES = (
     "other",
 )
 
+# 2nd sim task ends at place/release; post-place motion is not a task phase.
 PHASE_NAMES_RIGHT = (
     "approach",
     "descend",
@@ -27,7 +29,6 @@ PHASE_NAMES_RIGHT = (
     "lift",
     "carry_left",
     "place",
-    "retreat",
     "other",
 )
 
@@ -190,7 +191,8 @@ def estimate_phases_right(
 
     Axes: +X forward, +Y left, +Z up.
     Sequence (2nd dataset): move right (−Y) → lower (−Z) → grasp → lift
-    → move left (+Y) → place/release → residual retreat.
+    → move left (+Y) → place/release. Frames after release are ``other``
+    (not a retreat phase — sim place is open-hand drop only).
     """
     t = len(palm)
     if t < 12:
@@ -214,20 +216,24 @@ def estimate_phases_right(
 
     cl_min, cl_max = float(np.min(cl)), float(np.max(cl))
     span = cl_max - cl_min
-    names = ["approach", "descend", "grasp", "lift", "carry_left", "place", "retreat"]
+    names = ["approach", "descend", "grasp", "lift", "carry_left", "place"]
     if span < 1e-3:
         z_peak = int(np.argmax(pz))
-        cuts_raw = [t // 8, t // 5, t // 3, z_peak, (z_peak + t) // 2, int(t * 0.85)]
+        cuts_raw = [t // 8, t // 5, t // 3, z_peak, (z_peak + t) // 2, int(t * 0.90)]
         cuts = [int(np.clip(c, 1, t - 1)) for c in cuts_raw]
         for i in range(1, len(cuts)):
             cuts[i] = max(cuts[i], cuts[i - 1] + 1)
         phases: list[str] = []
         bounds = [0, *cuts, t]
         for i in range(t):
+            assigned = False
             for k in range(len(names)):
                 if bounds[k] <= i < bounds[k + 1]:
                     phases.append(names[k])
+                    assigned = True
                     break
+            if not assigned:
+                phases.append("other")
         return phases
 
     hi = cl_min + 0.55 * span
@@ -236,7 +242,6 @@ def estimate_phases_right(
 
     # Prefer last secure closure onset (sim often has an early partial spike).
     grasp_i = _rising_edge(cl, hi, persist=persist)
-    # If a stronger closure happens later before mid-episode, take the last rise to hi.
     for i in range(grasp_i + persist, int(t * 0.85) - persist):
         if cl[i] < hi and np.all(cl[i + 1 : i + 1 + persist] >= hi):
             grasp_i = i + 1
@@ -254,16 +259,19 @@ def estimate_phases_right(
     lift_h = float(pz[z_peak_i] - pz[grasp_i])
     drop_thr = pz[z_peak_i] - max(0.015, 0.20 * abs(lift_h))
 
-    descent_i = release_i
+    # Place = short release window only (open hand), not a long descend+retreat.
+    place_start = release_i
     for i in range(z_peak_i, release_i + 1):
         if pz[i] <= drop_thr and vz[i] < 0:
-            descent_i = i
+            place_start = i
             break
-    place_i = int(np.clip(min(descent_i, release_i), z_peak_i, release_i))
+    place_start = int(np.clip(min(place_start, release_i), z_peak_i, release_i))
+    # End place shortly after opening; remainder is non-task ``other``.
+    dt = float(np.median(np.diff(ts))) if len(ts) > 1 else 1.0 / 9.31
+    place_end = min(t, release_i + max(2, int(round(0.35 / max(dt, 1e-6)))))
 
     grasp_end = int(np.clip(grasp_i + max(3, int(0.03 * t)), grasp_i + 1, z_peak_i))
 
-    # Pre-grasp: approach (−Y) then descend (−Z).
     spd_thr = max(0.01, 0.15 * float(np.nanpercentile(speed, 75)))
     motion_i = 0
     for i in range(0, max(1, grasp_i - 2)):
@@ -273,14 +281,11 @@ def estimate_phases_right(
 
     pre = slice(motion_i, max(motion_i + 1, grasp_i))
     if grasp_i - motion_i >= 4:
-        # Rightmost palm during approach (−Y): end of "move right".
         y_min_rel = int(np.argmin(py[pre]))
         y_min_i = motion_i + y_min_rel
     else:
         y_min_i = max(motion_i, grasp_i - 1)
 
-    # Descend starts after lateral approach finishes (at/near y_min), with a
-    # z-drop fallback when the Y extremum collapses onto the grasp frame.
     z_start = float(pz[motion_i])
     z_grasp = float(pz[grasp_i])
     z_drop = z_start - z_grasp
@@ -300,31 +305,16 @@ def estimate_phases_right(
     if descend_i <= motion_i and grasp_i > motion_i + 1:
         descend_i = motion_i + max(1, int(0.70 * (grasp_i - motion_i)))
 
-    # Retreat: after release, residual motion (often +Y then settle).
-    retreat_i = release_i
-    for i in range(release_i, t - 1):
-        if cl[i] <= hi and (abs(vy[i]) > 0.01 or abs(vz[i]) > 0.01):
-            retreat_i = i
-            break
-    else:
-        retreat_i = min(t - 1, release_i + max(2, (t - release_i) // 3))
-
-    if retreat_i <= place_i:
-        retreat_i = min(t - 1, place_i + max(2, (t - place_i) // 4))
-    if retreat_i <= release_i and release_i < t - 1:
-        retreat_i = max(retreat_i, min(t - 1, release_i + max(2, (t - release_i) // 5)))
-
-    # Enforce ordering with enough room for 7 phases when possible.
-    grasp_i = int(np.clip(grasp_i, 2, t - 7))
+    grasp_i = int(np.clip(grasp_i, 2, t - 6))
     descend_i = int(np.clip(descend_i, 1, grasp_i))
     if descend_i >= grasp_i:
         descend_i = max(1, grasp_i - 1)
-    grasp_end = int(np.clip(grasp_end, grasp_i + 1, t - 5))
-    z_peak_i = int(np.clip(z_peak_i, grasp_end + 1, t - 4))
-    place_i = int(np.clip(place_i, z_peak_i, t - 3))
-    retreat_i = int(np.clip(retreat_i, place_i + 1, t - 1))
-    if place_i == z_peak_i and place_i < t - 3:
-        place_i = min(place_i + 1, retreat_i - 1)
+    grasp_end = int(np.clip(grasp_end, grasp_i + 1, t - 4))
+    z_peak_i = int(np.clip(z_peak_i, grasp_end + 1, t - 3))
+    place_start = int(np.clip(place_start, z_peak_i, t - 2))
+    place_end = int(np.clip(max(place_end, place_start + 1), place_start + 1, t))
+    if place_start == z_peak_i and place_start < t - 2:
+        place_start = min(place_start + 1, place_end - 1)
 
     phases = []
     for i in range(t):
@@ -336,12 +326,12 @@ def estimate_phases_right(
             phases.append("grasp")
         elif i < z_peak_i:
             phases.append("lift")
-        elif i < place_i:
+        elif i < place_start:
             phases.append("carry_left")
-        elif i < retreat_i:
+        elif i < place_end:
             phases.append("place")
         else:
-            phases.append("retreat")
+            phases.append("other")
     return phases
 
 

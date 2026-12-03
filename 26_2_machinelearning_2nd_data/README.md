@@ -13,7 +13,7 @@
 3. Grasp
 4. Lift (+Z)
 5. Move left (+Y)
-6. Place / release
+6. Place / release only (no retreat phase)
 
 Normalized loading + phase segmentation live in `viz/dataset_io.py` and `viz/phases.py` (`estimate_phases_right`).
 Feature bank / baseline: `ml/outputs/sim_right/`.

@@ -1,7 +1,7 @@
 # Sim-right (2nd dataset) baseline
 
 Simulation / **right-hand** pick-and-place. Motion:
-approach(→right) → descend → grasp → lift → carry_left → place → retreat.
+approach(→right) → descend → grasp → lift → carry_left → place (release only; no retreat).
 
 ## Protocol
 
@@ -21,31 +21,31 @@ N=43 (success 17 / fail 26), majority=0.605
 descend_joint_speed_mean
 lift_speed_maxabs
 novel_approach_frac_midclose
-novel_omega_carryplace_mean
-place_track_err_mean
+approach_speed_maxabs
+descend_joint_speed_rms
 ```
 
-- Confirm Acc: **0.688** [0.438, 0.875]
-- Confirm F1: 0.444
-- LOO Acc: 0.605
-- Permutation p: 0.1858
-- Lift vs majority: +0.083
+- Confirm Acc: **0.562** [0.312, 0.812]
+- Confirm F1: 0.222
+- LOO Acc: 0.558
+- Permutation p: 0.3633
+- Lift vs majority: -0.042
 
 ### Comparison — raw top-5
 
 ```
-place_frac
 descend_joint_speed_mean
 lift_speed_maxabs
-retreat_frac
 novel_approach_frac_midclose
+approach_speed_maxabs
+descend_joint_speed_rms
 ```
 
-- Confirm Acc: **0.500** [0.250, 0.750]
-- Confirm F1: 0.200
-- LOO Acc: 0.581
-- Permutation p: 0.2727
-- Lift vs majority: -0.105
+- Confirm Acc: **0.562** [0.312, 0.812]
+- Confirm F1: 0.222
+- LOO Acc: 0.558
+- Permutation p: 0.3633
+- Lift vs majority: -0.042
 
 ## Why not Strict5?
 

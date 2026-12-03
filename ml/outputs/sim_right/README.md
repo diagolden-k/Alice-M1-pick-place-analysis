@@ -8,7 +8,7 @@ Alice M1 **simulation** pick-and-place with the **right** hand.
 | --- | --- | --- |
 | Source | Real robot logs | Simulation |
 | Active hand | Left | Right |
-| Motion | approach → grasp → lift → **carry_right** → place → retreat | approach(→right) → **descend** → grasp → lift → **carry_left** → place → retreat |
+| Motion | approach → grasp → lift → **carry_right** → place → retreat | approach(→right) → **descend** → grasp → lift → **carry_left** → place (no retreat) |
 | FPS | ~30 | ~9.31 |
 | N | 48 (27/21) | 43 (17/26) |
 | CSV schema | `state.*` / `action.*`, `l_hand_*` | `observation.state.*` / `action.*`, `right_index` / `right_thumb(_aux)` |
