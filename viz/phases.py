@@ -1,4 +1,11 @@
-"""Pick-and-place phase segmentation for Alice M1 left-arm trajectories."""
+"""Pick-and-place phase segmentation for Alice M1 arm trajectories.
+
+- ``estimate_phases`` / ``PHASE_NAMES``: 1st dataset, **left** arm
+  approach → grasp → lift → carry_right → place → retreat
+- ``estimate_phases_right`` / ``PHASE_NAMES_RIGHT``: 2nd sim dataset, **right** arm
+  approach (→right/−Y) → descend → grasp → lift → carry_left (→left/+Y) → place
+  (no retreat: place is just release; leftover frames → ``other``)
+"""
 
 from __future__ import annotations
 
@@ -14,11 +21,24 @@ PHASE_NAMES = (
     "other",
 )
 
+# 2nd sim task ends at place/release; post-place motion is not a task phase.
+PHASE_NAMES_RIGHT = (
+    "approach",
+    "descend",
+    "grasp",
+    "lift",
+    "carry_left",
+    "place",
+    "other",
+)
+
 PHASE_COLORS = {
     "approach": "#4C78A8",
+    "descend": "#9D755D",
     "grasp": "#F58518",
     "lift": "#54A24B",
     "carry_right": "#B279A2",
+    "carry_left": "#B279A2",
     "place": "#E45756",
     "retreat": "#72B7B2",
     "other": "#9E9E9E",
@@ -160,3 +180,168 @@ def estimate_phases(palm: np.ndarray, closure: np.ndarray, timestamps: np.ndarra
         else:
             phases.append("retreat")
     return phases
+
+
+def estimate_phases_right(
+    palm: np.ndarray,
+    closure: np.ndarray,
+    timestamps: np.ndarray,
+) -> list[str]:
+    """Segment right-arm sim pick-and-place in torso frame.
+
+    Axes: +X forward, +Y left, +Z up.
+    Sequence (2nd dataset): move right (−Y) → lower (−Z) → grasp → lift
+    → move left (+Y) → place/release. Frames after release are ``other``
+    (not a retreat phase — sim place is open-hand drop only).
+    """
+    t = len(palm)
+    if t < 12:
+        return ["other"] * t
+
+    # Slightly shorter smooth window for ~9 Hz sim streams.
+    win = 5 if t < 220 else 7
+    py = _smooth(palm[:, 1], win=win)
+    pz = _smooth(palm[:, 2], win=win)
+    cl = _smooth(closure, win=win)
+
+    ts = np.asarray(timestamps, dtype=float)
+    if len(ts) != t or np.any(np.diff(ts) <= 0):
+        ts = np.arange(t, dtype=float) / 9.31
+
+    px = _smooth(palm[:, 0], win=win)
+    vx = np.gradient(px, ts)
+    vy = np.gradient(py, ts)
+    vz = np.gradient(pz, ts)
+    speed = np.sqrt(vx**2 + vy**2 + vz**2)
+
+    cl_min, cl_max = float(np.min(cl)), float(np.max(cl))
+    span = cl_max - cl_min
+    names = ["approach", "descend", "grasp", "lift", "carry_left", "place"]
+    if span < 1e-3:
+        z_peak = int(np.argmax(pz))
+        cuts_raw = [t // 8, t // 5, t // 3, z_peak, (z_peak + t) // 2, int(t * 0.90)]
+        cuts = [int(np.clip(c, 1, t - 1)) for c in cuts_raw]
+        for i in range(1, len(cuts)):
+            cuts[i] = max(cuts[i], cuts[i - 1] + 1)
+        phases: list[str] = []
+        bounds = [0, *cuts, t]
+        for i in range(t):
+            assigned = False
+            for k in range(len(names)):
+                if bounds[k] <= i < bounds[k + 1]:
+                    phases.append(names[k])
+                    assigned = True
+                    break
+            if not assigned:
+                phases.append("other")
+        return phases
+
+    hi = cl_min + 0.55 * span
+    lo = cl_min + 0.25 * span
+    persist = max(2, t // 80)
+
+    # Prefer last secure closure onset (sim often has an early partial spike).
+    grasp_i = _rising_edge(cl, hi, persist=persist)
+    for i in range(grasp_i + persist, int(t * 0.85) - persist):
+        if cl[i] < hi and np.all(cl[i + 1 : i + 1 + persist] >= hi):
+            grasp_i = i + 1
+
+    release_i = _falling_edge(
+        cl, lo, start=min(t - 2, grasp_i + max(6, t // 25)), persist=persist
+    )
+    if release_i <= grasp_i + 4:
+        release_i = min(t - 1, int(grasp_i + 0.55 * (t - grasp_i)))
+
+    grasp_window = slice(grasp_i, max(grasp_i + 1, release_i))
+    z_peak_i = grasp_i + int(np.argmax(pz[grasp_window]))
+    z_peak_i = int(np.clip(z_peak_i, grasp_i + 1, release_i))
+
+    lift_h = float(pz[z_peak_i] - pz[grasp_i])
+    drop_thr = pz[z_peak_i] - max(0.015, 0.20 * abs(lift_h))
+
+    # Place = short release window only (open hand), not a long descend+retreat.
+    place_start = release_i
+    for i in range(z_peak_i, release_i + 1):
+        if pz[i] <= drop_thr and vz[i] < 0:
+            place_start = i
+            break
+    place_start = int(np.clip(min(place_start, release_i), z_peak_i, release_i))
+    # End place shortly after opening; remainder is non-task ``other``.
+    dt = float(np.median(np.diff(ts))) if len(ts) > 1 else 1.0 / 9.31
+    place_end = min(t, release_i + max(2, int(round(0.35 / max(dt, 1e-6)))))
+
+    grasp_end = int(np.clip(grasp_i + max(3, int(0.03 * t)), grasp_i + 1, z_peak_i))
+
+    spd_thr = max(0.01, 0.15 * float(np.nanpercentile(speed, 75)))
+    motion_i = 0
+    for i in range(0, max(1, grasp_i - 2)):
+        if speed[i] >= spd_thr:
+            motion_i = i
+            break
+
+    pre = slice(motion_i, max(motion_i + 1, grasp_i))
+    if grasp_i - motion_i >= 4:
+        y_min_rel = int(np.argmin(py[pre]))
+        y_min_i = motion_i + y_min_rel
+    else:
+        y_min_i = max(motion_i, grasp_i - 1)
+
+    z_start = float(pz[motion_i])
+    z_grasp = float(pz[grasp_i])
+    z_drop = z_start - z_grasp
+    if y_min_i + 3 < grasp_i:
+        descend_i = y_min_i
+    elif z_drop > 0.02:
+        late_z = z_start - 0.65 * z_drop
+        descend_i = grasp_i
+        for i in range(motion_i, grasp_i):
+            if pz[i] <= late_z:
+                descend_i = i
+                break
+    else:
+        descend_i = int(motion_i + 0.70 * (grasp_i - motion_i))
+
+    descend_i = int(np.clip(descend_i, motion_i + 1 if motion_i + 1 < grasp_i else motion_i, grasp_i))
+    if descend_i <= motion_i and grasp_i > motion_i + 1:
+        descend_i = motion_i + max(1, int(0.70 * (grasp_i - motion_i)))
+
+    grasp_i = int(np.clip(grasp_i, 2, t - 6))
+    descend_i = int(np.clip(descend_i, 1, grasp_i))
+    if descend_i >= grasp_i:
+        descend_i = max(1, grasp_i - 1)
+    grasp_end = int(np.clip(grasp_end, grasp_i + 1, t - 4))
+    z_peak_i = int(np.clip(z_peak_i, grasp_end + 1, t - 3))
+    place_start = int(np.clip(place_start, z_peak_i, t - 2))
+    place_end = int(np.clip(max(place_end, place_start + 1), place_start + 1, t))
+    if place_start == z_peak_i and place_start < t - 2:
+        place_start = min(place_start + 1, place_end - 1)
+
+    phases = []
+    for i in range(t):
+        if i < descend_i:
+            phases.append("approach")
+        elif i < grasp_i:
+            phases.append("descend")
+        elif i < grasp_end:
+            phases.append("grasp")
+        elif i < z_peak_i:
+            phases.append("lift")
+        elif i < place_start:
+            phases.append("carry_left")
+        elif i < place_end:
+            phases.append("place")
+        else:
+            phases.append("other")
+    return phases
+
+
+def estimate_phases_for_side(
+    palm: np.ndarray,
+    closure: np.ndarray,
+    timestamps: np.ndarray,
+    side: str = "left",
+) -> list[str]:
+    side = side.lower()
+    if side in ("r", "right"):
+        return estimate_phases_right(palm, closure, timestamps)
+    return estimate_phases(palm, closure, timestamps)

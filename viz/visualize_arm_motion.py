@@ -24,48 +24,30 @@ if str(ROOT / "viz") not in sys.path:
     sys.path.insert(0, str(ROOT / "viz"))
 
 from alice_arm_fk import (  # noqa: E402
-    ARM_JOINT_NAMES,
-    HAND_JOINT_NAMES,
     arm_chain,
     forward_kinematics,
     hand_closure,
     stick_points,
 )
-from phases import PHASE_COLORS, PHASE_NAMES, estimate_phases  # noqa: E402
+from dataset_io import (  # noqa: E402
+    DEFAULT_SIDE,
+    find_episode_csv as _find_episode_csv,
+    hand_cols,
+    joint_cols,
+    load_episode as _load_episode_norm,
+)
+from phases import PHASE_COLORS, PHASE_NAMES, estimate_phases_for_side  # noqa: E402
 
 DATA_ROOT = ROOT / "26_2_machinelearning_1st_data" / "26_2_machinelearning_1st_data"
 
 
-def find_episode_csv(episode: int) -> Path:
-    name = f"episode_{episode:06d}.csv"
-    for split in ("success", "fail"):
-        path = DATA_ROOT / split / name
-        if path.exists():
-            return path
-    raise FileNotFoundError(f"Episode CSV not found: {name} under {DATA_ROOT}")
-
-
-def joint_cols(prefix: str, side: str) -> list[str]:
-    # prefix: state / action, side: l / r
-    return [f"{prefix}.{side}_{name}" for name in ARM_JOINT_NAMES]
-
-
-def hand_cols(prefix: str, side: str) -> list[str]:
-    return [f"{prefix}.{side}_{name}" for name in HAND_JOINT_NAMES]
+def find_episode_csv(episode: int, dataset: str = "1st") -> Path:
+    return _find_episode_csv(episode, dataset=dataset)
 
 
 def load_episode(path: Path, source: str, stride: int) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    if stride > 1:
-        df = df.iloc[::stride].reset_index(drop=True)
-    needed = []
-    for side in ("l", "r"):
-        needed.extend(joint_cols(source, side))
-        needed.extend(hand_cols(source, side))
-    missing = [c for c in needed if c not in df.columns]
-    if missing:
-        raise KeyError(f"Missing columns in {path.name}: {missing[:5]}...")
-    return df
+    """Load episode CSV and normalize 2nd-schema columns to state.*/action.*."""
+    return _load_episode_norm(path, source=source, stride=stride, normalize=True)
 
 
 def fk_trajectory(df: pd.DataFrame, source: str, side: str) -> dict[str, np.ndarray]:
@@ -229,8 +211,14 @@ def export_trajectory_csv(
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Visualize Alice M1 arm motion from CSV via FK")
     p.add_argument("--episode", type=int, required=True, help="Episode index, e.g. 2")
+    p.add_argument("--dataset", choices=("1st", "2nd"), default="1st")
     p.add_argument("--source", choices=("state", "action"), default="state")
-    p.add_argument("--side", choices=("left", "right", "both"), default="left")
+    p.add_argument(
+        "--side",
+        choices=("left", "right", "both"),
+        default=None,
+        help="Default: left for 1st data, right for 2nd data",
+    )
     p.add_argument("--stride", type=int, default=2, help="Use every Nth frame (default 2)")
     p.add_argument("--speed", type=float, default=1.0, help="Playback speed multiplier")
     p.add_argument("--save", type=Path, default=None, help="Save animation (.gif/.mp4)")
@@ -241,18 +229,22 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    csv_path = find_episode_csv(args.episode)
+    side_arg = args.side or DEFAULT_SIDE[args.dataset]
+    csv_path = find_episode_csv(args.episode, dataset=args.dataset)
     split = csv_path.parent.name
     df = load_episode(csv_path, args.source, args.stride)
 
-    sides = ["left", "right"] if args.side == "both" else [args.side]
+    sides = ["left", "right"] if side_arg == "both" else [side_arg]
     trajs = {s: fk_trajectory(df, args.source, s) for s in sides}
 
-    focus = "left" if "left" in trajs else sides[0]
-    phases = estimate_phases(
+    focus = side_arg if side_arg != "both" else ("right" if args.dataset == "2nd" else "left")
+    if focus not in trajs:
+        focus = sides[0]
+    phases = estimate_phases_for_side(
         trajs[focus]["palm"],
         trajs[focus]["closure"],
         trajs[focus]["timestamp"],
+        side=focus,
     )
 
     if args.export_csv is not None:
@@ -264,11 +256,14 @@ def main() -> None:
             phases,
         )
 
-    # ~30fps source; stride reduces frames; interval for playback
-    base_dt_ms = 1000.0 / 30.0 * args.stride
+    ts = trajs[focus]["timestamp"]
+    if len(ts) > 1 and np.all(np.diff(ts) > 0):
+        base_dt_ms = float(np.median(np.diff(ts))) * 1000.0 * args.stride
+    else:
+        base_dt_ms = (1000.0 / 30.0) * args.stride
     interval_ms = max(1.0, base_dt_ms / max(args.speed, 1e-6))
 
-    title = f"Episode {args.episode:06d} ({split}) | {args.source} | torso frame"
+    title = f"Ep {args.episode:06d} ({split}/{args.dataset}) | {args.source} | {focus}"
     animate(
         trajs,
         phases,
@@ -285,7 +280,8 @@ def main() -> None:
     total = sum(counts.values())
     print(f"Loaded {csv_path}")
     print("Phase fractions:")
-    for name in PHASE_NAMES:
+    phase_order = list(dict.fromkeys([*PHASE_NAMES[:-1], *counts.keys(), "other"]))
+    for name in phase_order:
         if name in counts:
             print(f"  {name:12s} {counts[name]:4d}  ({100 * counts[name] / total:.1f}%)")
 
