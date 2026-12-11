@@ -15,11 +15,21 @@ carry_right_vy_mean
 
 정의 파일: `frozen/STRICT5_FEATURES.json`
 
+## 이해관계자용 PDF 보고서
+
+제작 방식 · 검증 · 기대 정확도를 한 문서로 정리한 PDF:
+
+- **`report/Strict5_Stakeholders_Report.pdf`**
+- 재생성: `python ml/strict5/report/build_strict5_pdf_report.py`
+
 ## 폴더 구조
 
 ```text
 ml/strict5/
 ├── README.md                          ← 이 파일
+├── report/
+│   ├── Strict5_Stakeholders_Report.pdf  ← 대외 설명용 PDF
+│   └── build_strict5_pdf_report.py
 ├── frozen/
 │   ├── STRICT5_FEATURES.json          ← Strict5 정체
 │   └── LOCKED_PLUS_STRICT3.json       ← 참고: locked5 + strict novel3
@@ -39,6 +49,7 @@ ml/strict5/
 
 | 단계 | 보고서 | 한줄 |
 | ---: | --- | --- |
+| 0 | `report/Strict5_Stakeholders_Report.pdf` | 이해관계자용 종합 (방법·검증·기대 Acc) |
 | 1 | `results/01_selection/STRICT5_SELECTION_PROCESS_REPORT.md` | 389→5 게이트 선별 과정 |
 | 1b | `results/01_selection/strict_shortlist_report.md` | 원 숏리스트 요약 |
 | 2 | `results/02_split_stress/STRICT5_SPLIT_STRESS_REPORT.md` | test 크기·분포 스트레스 |
