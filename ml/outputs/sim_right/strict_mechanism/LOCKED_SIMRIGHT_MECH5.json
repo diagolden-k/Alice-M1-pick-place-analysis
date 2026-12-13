@@ -1,0 +1,29 @@
+{
+  "name": "LOCKED_SIMRIGHT_MECH5",
+  "dataset": "2nd",
+  "side": "right",
+  "protocol": "strict_mechanism_v1",
+  "tier": "strong_fill",
+  "features": [
+    "descend_joint_speed_mean",
+    "cube_tip_delta_carry",
+    "novel_approach_frac_midclose",
+    "approach_speed_maxabs"
+  ],
+  "mechanisms": [
+    "descend_contact",
+    "transport_orientation",
+    "regrasp",
+    "approach_speed"
+  ],
+  "n_features": 4,
+  "gates": {
+    "d_min": 0.55,
+    "q_max": 0.1,
+    "stab_min": 0.35,
+    "corr_thr": 0.7,
+    "max_per_mechanism": 1,
+    "clone_keep_ratio": 0.9
+  },
+  "note": "Explore |d| shortlist after clone collapse. Diagnostic only: members can flip sign on confirm, and this set does not beat cube5."
+}

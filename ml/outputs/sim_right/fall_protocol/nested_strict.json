@@ -1,0 +1,122 @@
+{
+  "n_outer": 200,
+  "test_fail": 13,
+  "test_success": 9,
+  "nested": {
+    "accuracy": {
+      "mean": 0.6613636363636364,
+      "p10": 0.5454545454545454,
+      "p50": 0.6818181818181818,
+      "p90": 0.7727272727272727
+    },
+    "fail_recall": {
+      "mean": 0.7103846153846155,
+      "p10": 0.5307692307692309,
+      "p50": 0.7692307692307693,
+      "p90": 0.9230769230769231
+    },
+    "success_recall": {
+      "mean": 0.5905555555555556,
+      "p10": 0.3333333333333333,
+      "p50": 0.5555555555555556,
+      "p90": 0.7888888888888883
+    },
+    "correct": {
+      "mean": 14.55,
+      "p10": 12.0,
+      "p50": 15.0,
+      "p90": 17.0
+    },
+    "fail_correct": {
+      "mean": 9.235,
+      "p10": 6.900000000000002,
+      "p50": 10.0,
+      "p90": 12.0
+    },
+    "success_correct": {
+      "mean": 5.315,
+      "p10": 3.0,
+      "p50": 5.0,
+      "p90": 7.099999999999994
+    }
+  },
+  "frozen": {
+    "accuracy": {
+      "mean": 0.7570454545454546,
+      "p10": 0.6818181818181818,
+      "p50": 0.7727272727272727,
+      "p90": 0.8181818181818182
+    },
+    "fail_recall": {
+      "mean": 0.7946153846153847,
+      "p10": 0.6153846153846154,
+      "p50": 0.7692307692307693,
+      "p90": 0.9230769230769231
+    },
+    "success_recall": {
+      "mean": 0.7027777777777777,
+      "p10": 0.4444444444444444,
+      "p50": 0.7777777777777778,
+      "p90": 0.8888888888888888
+    },
+    "correct": {
+      "mean": 16.655,
+      "p10": 15.0,
+      "p50": 17.0,
+      "p90": 18.0
+    },
+    "fail_correct": {
+      "mean": 10.33,
+      "p10": 8.0,
+      "p50": 10.0,
+      "p90": 12.0
+    },
+    "success_correct": {
+      "mean": 6.325,
+      "p10": 4.0,
+      "p50": 7.0,
+      "p90": 8.0
+    }
+  },
+  "chosen_k": {
+    "mean": 2.86,
+    "p10": 2.0,
+    "p50": 3.0,
+    "p90": 4.0
+  },
+  "top_combos": [
+    {
+      "combo": "approach_speed_maxabs+novel_omega_place_maxabs",
+      "count": 15
+    },
+    {
+      "combo": "novel_fall_speed_max+approach_speed_maxabs",
+      "count": 12
+    },
+    {
+      "combo": "novel_pre_speed_max+approach_speed_maxabs+novel_omega_place_maxabs",
+      "count": 8
+    },
+    {
+      "combo": "approach_speed_maxabs+novel_pre_omega_max",
+      "count": 7
+    },
+    {
+      "combo": "novel_pre_speed_max+approach_speed_maxabs+cube_pitch_release",
+      "count": 6
+    },
+    {
+      "combo": "novel_pre_vz_min+approach_speed_maxabs",
+      "count": 5
+    },
+    {
+      "combo": "approach_speed_maxabs+novel_pre_pitch_delta",
+      "count": 5
+    },
+    {
+      "combo": "novel_pre_pitch_delta",
+      "count": 5
+    }
+  ],
+  "frozen_selected_count": 15
+}

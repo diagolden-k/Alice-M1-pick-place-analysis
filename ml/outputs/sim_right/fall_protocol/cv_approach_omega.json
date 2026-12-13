@@ -1,0 +1,83 @@
+{
+  "features": [
+    "approach_speed_maxabs",
+    "novel_omega_place_maxabs"
+  ],
+  "loo": {
+    "accuracy": 0.7906976744186046,
+    "correct": 34,
+    "n": 43,
+    "fail_correct": 21,
+    "fail_n": 26,
+    "success_correct": 13,
+    "success_n": 17
+  },
+  "loo_wrong": [
+    {
+      "episode": 18,
+      "label": 0,
+      "pred": 1
+    },
+    {
+      "episode": 22,
+      "label": 0,
+      "pred": 1
+    },
+    {
+      "episode": 25,
+      "label": 0,
+      "pred": 1
+    },
+    {
+      "episode": 26,
+      "label": 0,
+      "pred": 1
+    },
+    {
+      "episode": 30,
+      "label": 1,
+      "pred": 0
+    },
+    {
+      "episode": 33,
+      "label": 1,
+      "pred": 0
+    },
+    {
+      "episode": 37,
+      "label": 0,
+      "pred": 1
+    },
+    {
+      "episode": 48,
+      "label": 1,
+      "pred": 0
+    },
+    {
+      "episode": 52,
+      "label": 1,
+      "pred": 0
+    }
+  ],
+  "repeated_5fold": {
+    "n_repeats": 200,
+    "accuracy": {
+      "mean": 0.7743023255813952,
+      "p10": 0.7441860465116279,
+      "p50": 0.7674418604651163,
+      "p90": 0.7906976744186046
+    },
+    "fail_correct": {
+      "mean": 20.595,
+      "p10": 20.0,
+      "p50": 21.0,
+      "p90": 21.0
+    },
+    "success_correct": {
+      "mean": 12.7,
+      "p10": 12.0,
+      "p50": 13.0,
+      "p90": 13.0
+    }
+  }
+}

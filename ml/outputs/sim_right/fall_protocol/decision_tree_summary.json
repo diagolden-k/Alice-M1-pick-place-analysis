@@ -1,0 +1,7 @@
+{
+  "min_samples_leaf": 4,
+  "majority_fail_rate": 0.6046511627906976,
+  "n_explore": 27,
+  "n_confirm": 16,
+  "note": "full_sample fits the labels it scores. confirm fits explore only. loo refits leaving one episode out."
+}

@@ -1,0 +1,95 @@
+## fall_motion_depth1_explore
+|--- novel_fall_omega_max <= 0.1759
+|   |--- class: 1
+|--- novel_fall_omega_max >  0.1759
+|   |--- class: 0
+
+
+## fall_motion_depth2_full
+|--- novel_fall_vz_min <= -0.0234
+|   |--- novel_fall_vz_min <= -0.0246
+|   |   |--- class: 0
+|   |--- novel_fall_vz_min >  -0.0246
+|   |   |--- class: 0
+|--- novel_fall_vz_min >  -0.0234
+|   |--- novel_fall_vz_min <= -0.0096
+|   |   |--- class: 1
+|   |--- novel_fall_vz_min >  -0.0096
+|   |   |--- class: 0
+
+
+## fall_motion_depth2_explore
+|--- novel_fall_omega_max <= 0.1759
+|   |--- novel_fall_vz_min <= -0.0174
+|   |   |--- class: 1
+|   |--- novel_fall_vz_min >  -0.0174
+|   |   |--- class: 1
+|--- novel_fall_omega_max >  0.1759
+|   |--- novel_fall_omega_max <= 0.2976
+|   |   |--- class: 0
+|   |--- novel_fall_omega_max >  0.2976
+|   |   |--- class: 1
+
+
+## fall_motion_depth3_full
+|--- novel_fall_vz_min <= -0.0234
+|   |--- novel_fall_vz_min <= -0.0246
+|   |   |--- class: 0
+|   |--- novel_fall_vz_min >  -0.0246
+|   |   |--- class: 0
+|--- novel_fall_vz_min >  -0.0234
+|   |--- novel_fall_vz_min <= -0.0096
+|   |   |--- novel_fall_speed_max <= 0.0221
+|   |   |   |--- class: 1
+|   |   |--- novel_fall_speed_max >  0.0221
+|   |   |   |--- class: 1
+|   |--- novel_fall_vz_min >  -0.0096
+|   |   |--- class: 0
+
+
+## fall_motion_depth3_explore
+|--- novel_fall_omega_max <= 0.1759
+|   |--- novel_fall_vz_min <= -0.0174
+|   |   |--- class: 1
+|   |--- novel_fall_vz_min >  -0.0174
+|   |   |--- class: 1
+|--- novel_fall_omega_max >  0.1759
+|   |--- novel_fall_omega_max <= 0.2976
+|   |   |--- novel_fall_vz_min <= -0.0163
+|   |   |   |--- class: 0
+|   |   |--- novel_fall_vz_min >  -0.0163
+|   |   |   |--- class: 0
+|   |--- novel_fall_omega_max >  0.2976
+|   |   |--- class: 1
+
+
+## fall_speed_vz_depth3_full
+|--- novel_fall_vz_min <= -0.0234
+|   |--- novel_fall_vz_min <= -0.0246
+|   |   |--- class: 0
+|   |--- novel_fall_vz_min >  -0.0246
+|   |   |--- class: 0
+|--- novel_fall_vz_min >  -0.0234
+|   |--- novel_fall_vz_min <= -0.0096
+|   |   |--- novel_fall_speed_max <= 0.0221
+|   |   |   |--- class: 1
+|   |   |--- novel_fall_speed_max >  0.0221
+|   |   |   |--- class: 1
+|   |--- novel_fall_vz_min >  -0.0096
+|   |   |--- class: 0
+
+
+## wider_depth3_full
+|--- approach_speed_maxabs <= 0.0782
+|   |--- novel_fall_omega_max <= 0.1838
+|   |   |--- class: 1
+|   |--- novel_fall_omega_max >  0.1838
+|   |   |--- class: 1
+|--- approach_speed_maxabs >  0.0782
+|   |--- novel_fall_speed_max <= 0.0233
+|   |   |--- novel_fall_speed_max <= 0.0149
+|   |   |   |--- class: 0
+|   |   |--- novel_fall_speed_max >  0.0149
+|   |   |   |--- class: 1
+|   |--- novel_fall_speed_max >  0.0233
+|   |   |--- class: 0

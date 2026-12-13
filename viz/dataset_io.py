@@ -67,13 +67,15 @@ def _hand_src_name(side_long: str, hand_joint: str) -> str:
     """Map canonical hand joint → 2nd-data column suffix."""
     # 1st: l_hand_index / l_hand_thumb_y / l_hand_thumb_p
     # 2nd: left_index / left_thumb / left_thumb_aux
+    # Thumb names are not in the metadata. Course note: thumb_y (rotation) lines up
+    # with thumb_aux, thumb_p (bend) lines up with thumb. Arm joints keep their names.
     mapping = {
         "hand_index": f"{side_long}_index",
         "hand_middle": f"{side_long}_middle",
         "hand_pinky": f"{side_long}_pinky",
         "hand_ring": f"{side_long}_ring",
-        "hand_thumb_y": f"{side_long}_thumb",
-        "hand_thumb_p": f"{side_long}_thumb_aux",
+        "hand_thumb_y": f"{side_long}_thumb_aux",
+        "hand_thumb_p": f"{side_long}_thumb",
     }
     return mapping[hand_joint]
 
@@ -170,6 +172,83 @@ def episode_timestamps(df: pd.DataFrame, nominal_fps: float | None = None) -> np
             return t
     fps = float(nominal_fps) if nominal_fps and nominal_fps > 0 else 30.0
     return np.arange(len(df), dtype=float) / fps
+
+
+# Command style, not the sample clock.
+# Real teleop writes a new arm target every frame and the measured joints
+# stay close to it (max state-action RMSE 0.042–0.069 rad).
+# Sim holds the same target for long stretches (17–47% of steps) and the
+# measured joints sit far from that target (RMSE 0.151–0.285 rad).
+# Both gaps remain if real logs are kept only every 3rd frame, so this is
+# not a restatement of 30 Hz vs 9.3 Hz. Either hand can be the moving one.
+ACTION_HOLD_EPS = 1e-4
+SIM_ACTION_HOLD_MIN = 0.05
+SIM_TRACK_RMSE_MIN = 0.10
+
+
+def median_sample_dt(df: pd.DataFrame) -> float:
+    """Median positive timestamp step, in seconds."""
+    if "timestamp" not in df.columns:
+        raise KeyError("timestamp column required")
+    t = np.asarray(df["timestamp"], dtype=float)
+    if t.size < 2:
+        raise ValueError("need at least two timestamps")
+    dt = np.diff(t)
+    dt = dt[np.isfinite(dt) & (dt > 0)]
+    if dt.size == 0:
+        raise ValueError("need a positive timestamp step")
+    return float(np.median(dt))
+
+
+def command_profile(df: pd.DataFrame) -> dict[str, float | str]:
+    """Per-hand finger activity and arm command style.
+
+    ``action_hold`` is the larger fraction of steps whose 7 arm targets
+    repeat the previous step. ``track_rmse`` is the larger arm state-action
+    RMSE. ``grasp_hand`` is the hand whose finger joints vary more.
+    """
+    norm = normalize_episode_df(df)
+    hold: dict[str, float] = {}
+    track: dict[str, float] = {}
+    finger_std: dict[str, float] = {}
+    for side, letter in (("left", "l"), ("right", "r")):
+        q = norm[joint_cols("state", letter)].to_numpy(dtype=float)
+        qa = norm[joint_cols("action", letter)].to_numpy(dtype=float)
+        hand = norm[hand_cols("state", letter)].to_numpy(dtype=float)
+        step = np.linalg.norm(np.diff(qa, axis=0), axis=1)
+        hold[side] = float(np.mean(step < ACTION_HOLD_EPS)) if step.size else 0.0
+        track[side] = float(np.sqrt(np.mean((q - qa) ** 2)))
+        finger_std[side] = float(np.mean(np.std(hand, axis=0)))
+    grasp = "left" if finger_std["left"] >= finger_std["right"] else "right"
+    return {
+        "action_hold": max(hold.values()),
+        "track_rmse": max(track.values()),
+        "left_finger_std": finger_std["left"],
+        "right_finger_std": finger_std["right"],
+        "left_action_hold": hold["left"],
+        "right_action_hold": hold["right"],
+        "left_track_rmse": track["left"],
+        "right_track_rmse": track["right"],
+        "grasp_hand": grasp,
+    }
+
+
+def detect_domain(df: pd.DataFrame) -> Literal["real", "sim"]:
+    """Real vs sim from command style: held waypoints and loose tracking.
+
+    Sim requires both signs. A single repeated target frame does not flip a
+    real log, and a brief tracking spike does not flip one either.
+    """
+    profile = command_profile(df)
+    held = float(profile["action_hold"]) >= SIM_ACTION_HOLD_MIN
+    loose = float(profile["track_rmse"]) >= SIM_TRACK_RMSE_MIN
+    return "sim" if held and loose else "real"
+
+
+def detect_grasp_hand(df: pd.DataFrame) -> Literal["left", "right"]:
+    """Hand that opens and closes. The other hand's fingers stay nearly still."""
+    hand = command_profile(df)["grasp_hand"]
+    return "left" if hand == "left" else "right"
 
 
 def estimate_fps(df: pd.DataFrame, dataset: DatasetId | str | None = None) -> float:

@@ -202,10 +202,91 @@ def extract_novel_right(episode: int, label: int, path: Path) -> dict[str, float
     row["novel_post_release_vy_mean"] = float(np.mean(v_p[post, 1]))
     row["novel_post_release_vz_mean"] = float(np.mean(v_p[post, 2]))
     row["novel_release_index_frac"] = float(release_i / max(len(df) - 1, 1))
+
+    # Sim-only fall window: 0.5 s after the hand opens, including the drop.
+    # This is the 2nd failure definition (tilt/spin after release), not a retreat.
+    n_fall = max(4, int(round(0.50 / max(dt, 1e-6))))
+    fall_end = min(len(df) - 1, release_i + n_fall - 1)
+    fall = slice(release_i, fall_end + 1)
+    row["novel_fall_omega_max"] = float(np.max(wmag[fall]))
+    row["novel_fall_speed_max"] = float(np.max(speed[fall]))
+    row["novel_fall_vz_min"] = float(np.min(vz[fall]))
+    row["novel_fall_tip_delta"] = float(tip[fall_end] - tip[release_i])
+    row["novel_fall_pitch_delta"] = float(pitch[fall_end] - pitch[release_i])
+    row["novel_fall_roll_delta"] = float(roll[fall_end] - roll[release_i])
+
+    # 0.5 s strictly before the hand opens. Same signals, earlier window.
+    n_pre = max(4, int(round(0.50 / max(dt, 1e-6))))
+    pre_start = max(0, release_i - n_pre)
+    pre = slice(pre_start, release_i)
+    if pre.stop <= pre.start:
+        pre = slice(pre_start, release_i + 1)
+        pre_start = int(pre.start)
+    row["novel_pre_omega_max"] = float(np.max(wmag[pre]))
+    row["novel_pre_speed_max"] = float(np.max(speed[pre]))
+    row["novel_pre_vz_min"] = float(np.min(vz[pre]))
+    row["novel_pre_tip_delta"] = float(tip[release_i] - tip[pre_start])
+    row["novel_pre_pitch_delta"] = float(pitch[release_i] - pitch[pre_start])
+    row["novel_pre_roll_delta"] = float(roll[release_i] - roll[pre_start])
+
+    # Event shapes used on the 1st dataset (instant / slope / delta), retargeted
+    # to the right-hand sim sequence. These are not mean/rms/max clones.
+    m_descend = phase_mask(phases, "descend")
+    if m_descend.any():
+        didx = np.flatnonzero(m_descend)
+        contact = int(didx[int(np.argmin(palms[didx, 2]))])
+        row["novel_descend_speed_at_contact"] = float(speed[contact])
+    else:
+        row["novel_descend_speed_at_contact"] = np.nan
+
+    open_i = None
+    open_j = None
+    seen_closed = False
+    for i in range(len(closure)):
+        if closure[i] >= thr_hi:
+            seen_closed = True
+        elif seen_closed and open_i is None and closure[i] < thr_hi:
+            open_i = i
+        if open_i is not None and closure[i] <= thr_lo:
+            open_j = i
+            break
+    if open_i is not None and open_j is not None and open_j > open_i:
+        row["novel_open_duration_s"] = float(t[open_j] - t[open_i])
+        cl_open = closure[open_i : open_j + 1]
+        row["novel_open_closure_slope"] = float(np.polyfit(np.arange(len(cl_open)), cl_open, 1)[0])
+    else:
+        row["novel_open_duration_s"] = np.nan
+        row["novel_open_closure_slope"] = np.nan
+
+    if m_carry.any() and int(m_carry.sum()) >= 2:
+        cl_c = closure[m_carry]
+        row["novel_carry_closure_drop"] = float(cl_c[0] - cl_c[-1])
+    else:
+        row["novel_carry_closure_drop"] = np.nan
     return row
 
 
+def refresh_novel_only() -> None:
+    """Recompute novel/event columns and merge them into the existing bank."""
+    eps = list_episodes(DATASET)
+    rows = [extract_novel_right(ep, label, path) for ep, label, path in eps]
+    novel_df = pd.DataFrame(rows).sort_values("episode").reset_index(drop=True)
+    novel_df.to_csv(OUT / "novel_physics_features.csv", index=False)
+    novel_cols = [c for c in novel_df.columns if c.startswith("novel_")]
+    bank_path = OUT / "combined_feature_bank.csv"
+    if not bank_path.exists():
+        raise FileNotFoundError(bank_path)
+    bank = pd.read_csv(bank_path)
+    keep = [c for c in bank.columns if not c.startswith("novel_")]
+    bank = bank[keep].merge(novel_df[["episode", "label"] + novel_cols], on=["episode", "label"], how="inner")
+    bank.to_csv(bank_path, index=False)
+    print(f"refreshed novel features → {bank_path} ({len(novel_cols)} novel cols)")
+
+
 def main() -> None:
+    if "--novel-only" in sys.argv:
+        refresh_novel_only()
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     VIZ_OUT.mkdir(parents=True, exist_ok=True)
 

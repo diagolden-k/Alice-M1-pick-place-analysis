@@ -14,6 +14,9 @@
 python3 ml/build_sim_right_feature_bank.py
 python3 ml/build_cube_landing_features.py   # cube upright-landing proxies (no object pose in CSV)
 python3 ml/run_sim_right_baseline.py
+python3 ml/build_sim_right_feature_bank.py --novel-only
+python3 ml/select_sim_right_strict.py       # 1st-style mechanism gates
+python3 ml/run_sim_right_fall_protocol.py   # 2nd-only fall window + abstain
 ```
 
 라벨이 “큐브가 바닥면으로 착지했는가”에 가깝다면, primary freeze는 `cube_*` 피처를 우선한다.

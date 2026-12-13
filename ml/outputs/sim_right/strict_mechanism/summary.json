@@ -1,0 +1,86 @@
+{
+  "funnel": {
+    "physics_ok": 73,
+    "g2_effect": 14,
+    "g3_fdr": 0,
+    "strict": 0,
+    "strict_after_prune": 0,
+    "strong": 4,
+    "selected_tier": "strong_fill",
+    "selected": [
+      "descend_joint_speed_mean",
+      "cube_tip_delta_carry",
+      "novel_approach_frac_midclose",
+      "approach_speed_maxabs"
+    ]
+  },
+  "mech": {
+    "features": [
+      "descend_joint_speed_mean",
+      "cube_tip_delta_carry",
+      "novel_approach_frac_midclose",
+      "approach_speed_maxabs"
+    ],
+    "C": 10.0,
+    "confirm_acc": 0.5625,
+    "confirm_f1": 0.0,
+    "confirm_acc_ci95": [
+      0.3125,
+      0.8125
+    ],
+    "loo_acc": 0.5116279069767442,
+    "majority_baseline": 0.6046511627906976,
+    "confirm_lift_vs_majority": -0.04215116279069764,
+    "permutation_p_confirm": 0.42157842157842157
+  },
+  "cube5": {
+    "features": [
+      "cube_tip_delta_carry",
+      "cube_omega_carry_mean",
+      "cube_omega_carry_rms",
+      "cube_omega_carry_max",
+      "cube_speed_release"
+    ],
+    "C": 0.1,
+    "confirm_acc": 0.625,
+    "confirm_f1": 0.5714285714285714,
+    "confirm_acc_ci95": [
+      0.375,
+      0.875
+    ],
+    "loo_acc": 0.6511627906976745,
+    "majority_baseline": 0.6046511627906976,
+    "confirm_lift_vs_majority": 0.02034883720930236,
+    "permutation_p_confirm": 0.2547452547452547
+  },
+  "repeated_holdout": {
+    "cube5": {
+      "mean": 0.6125,
+      "std": 0.0840851502942107,
+      "features": [
+        "cube_tip_delta_carry",
+        "cube_omega_carry_mean",
+        "cube_omega_carry_rms",
+        "cube_omega_carry_max",
+        "cube_speed_release"
+      ]
+    },
+    "release_only": {
+      "mean": 0.6328125,
+      "std": 0.08748604799480887,
+      "features": [
+        "cube_speed_release"
+      ]
+    },
+    "same_sign_mech": {
+      "mean": 0.5953125,
+      "std": 0.09781549516180962,
+      "features": [
+        "cube_tip_delta_carry",
+        "approach_speed_maxabs",
+        "place_vz_mean",
+        "lift_closure_maxabs"
+      ]
+    }
+  }
+}
