@@ -1,0 +1,207 @@
+{
+  "n_episodes": 48,
+  "top_k": 15,
+  "corr_thr": 0.7,
+  "protocols": [
+    {
+      "protocol": "fine_kfold_6",
+      "regime": "fine",
+      "n_folds_ok": 6,
+      "mean_n_train": 40.0,
+      "mean_n_test": 8.0,
+      "test_acc_mean": 0.9375,
+      "test_acc_std": 0.09547032697824667,
+      "selection_jaccard_mean": 0.5887124227681503,
+      "selection_jaccard_std": 0.1236183393531774
+    },
+    {
+      "protocol": "fine_kfold_8",
+      "regime": "fine",
+      "n_folds_ok": 8,
+      "mean_n_train": 42.0,
+      "mean_n_test": 6.0,
+      "test_acc_mean": 0.9166666666666667,
+      "test_acc_std": 0.11785113019775792,
+      "selection_jaccard_mean": 0.704186937933068,
+      "selection_jaccard_std": 0.10966308261101859
+    },
+    {
+      "protocol": "fine_kfold_12",
+      "regime": "fine",
+      "n_folds_ok": 12,
+      "mean_n_train": 44.0,
+      "mean_n_test": 4.0,
+      "test_acc_mean": 0.875,
+      "test_acc_std": 0.1613743060919757,
+      "selection_jaccard_mean": 0.7627357162960878,
+      "selection_jaccard_std": 0.12476530375564349
+    },
+    {
+      "protocol": "fine_kfold_16",
+      "regime": "fine",
+      "n_folds_ok": 16,
+      "mean_n_train": 45.0,
+      "mean_n_test": 3.0,
+      "test_acc_mean": 0.8958333333333333,
+      "test_acc_std": 0.19432039693935033,
+      "selection_jaccard_mean": 0.7382051943584451,
+      "selection_jaccard_std": 0.09307054988394305
+    },
+    {
+      "protocol": "fine_train_25pct",
+      "regime": "fine",
+      "n_folds_ok": 50,
+      "mean_n_train": 12.0,
+      "mean_n_test": 36.0,
+      "test_acc_mean": 0.7355555555555555,
+      "test_acc_std": 0.05753152651555388,
+      "selection_jaccard_mean": 0.28091607263315715,
+      "selection_jaccard_std": 0.08756723744316486
+    },
+    {
+      "protocol": "fine_train_30pct",
+      "regime": "fine",
+      "n_folds_ok": 50,
+      "mean_n_train": 14.0,
+      "mean_n_test": 34.0,
+      "test_acc_mean": 0.7376470588235294,
+      "test_acc_std": 0.07054900870854092,
+      "selection_jaccard_mean": 0.29655355856439314,
+      "selection_jaccard_std": 0.08735774156584315
+    },
+    {
+      "protocol": "fine_train_40pct",
+      "regime": "fine",
+      "n_folds_ok": 50,
+      "mean_n_train": 19.0,
+      "mean_n_test": 29.0,
+      "test_acc_mean": 0.7717241379310346,
+      "test_acc_std": 0.08127696662161096,
+      "selection_jaccard_mean": 0.3254952050079529,
+      "selection_jaccard_std": 0.10096268763700586
+    },
+    {
+      "protocol": "fine_loo",
+      "regime": "fine",
+      "n_folds_ok": 48,
+      "mean_n_train": 47.0,
+      "mean_n_test": 1.0,
+      "test_acc_mean": NaN,
+      "test_acc_std": NaN,
+      "selection_jaccard_mean": 0.8724338582950911,
+      "selection_jaccard_std": 0.0821634270248668
+    },
+    {
+      "protocol": "hetero_groupk_4",
+      "regime": "hetero",
+      "n_folds_ok": 4,
+      "mean_n_train": 36.0,
+      "mean_n_test": 12.0,
+      "test_acc_mean": 0.6614583333333334,
+      "test_acc_std": 0.12532509807829129,
+      "selection_jaccard_mean": 0.44497607655502397,
+      "selection_jaccard_std": 0.08549075782395042
+    },
+    {
+      "protocol": "hetero_groupk_6",
+      "regime": "hetero",
+      "n_folds_ok": 6,
+      "mean_n_train": 40.0,
+      "mean_n_test": 8.0,
+      "test_acc_mean": 0.7233630952380953,
+      "test_acc_std": 0.14004889550975905,
+      "selection_jaccard_mean": 0.5556846662109821,
+      "selection_jaccard_std": 0.11718158234322937
+    },
+    {
+      "protocol": "hetero_far_nn_k16",
+      "regime": "hetero",
+      "n_folds_ok": 48,
+      "mean_n_train": 16.0,
+      "mean_n_test": 1.0,
+      "test_acc_mean": NaN,
+      "test_acc_std": NaN,
+      "selection_jaccard_mean": 0.3081688512832957,
+      "selection_jaccard_std": 0.10460383896046674
+    },
+    {
+      "protocol": "hetero_far_nn_k24",
+      "regime": "hetero",
+      "n_folds_ok": 48,
+      "mean_n_train": 24.0,
+      "mean_n_test": 1.0,
+      "test_acc_mean": NaN,
+      "test_acc_std": NaN,
+      "selection_jaccard_mean": 0.3851575043315631,
+      "selection_jaccard_std": 0.11204730017829513
+    },
+    {
+      "protocol": "hetero_highdist_test30",
+      "regime": "hetero",
+      "n_folds_ok": 40,
+      "mean_n_train": 33.0,
+      "mean_n_test": 15.0,
+      "test_acc_mean": 0.8066666666666666,
+      "test_acc_std": 0.08537498983243799,
+      "selection_jaccard_mean": 0.5137749845688331,
+      "selection_jaccard_std": 0.11729461673546075
+    },
+    {
+      "protocol": "hetero_highdist_test40",
+      "regime": "hetero",
+      "n_folds_ok": 40,
+      "mean_n_train": 28.0,
+      "mean_n_test": 20.0,
+      "test_acc_mean": 0.78625,
+      "test_acc_std": 0.08440045912197398,
+      "selection_jaccard_mean": 0.4417657973977155,
+      "selection_jaccard_std": 0.10164383043526742
+    }
+  ],
+  "consensus_min50_both_regimes": [
+    "approach_track_err_std",
+    "approach_speed_maxabs",
+    "lift_closure_std",
+    "prop_retreat_burst_speed"
+  ],
+  "strong_consensus_min60_both_regimes": [
+    "approach_track_err_std",
+    "approach_speed_maxabs"
+  ],
+  "fine_stable_but_hetero_fragile": [],
+  "hetero_stable_but_fine_fragile": [
+    "carry_right_vy_mean",
+    "carry_right_vz_mean"
+  ],
+  "prior_stable9": [
+    "approach_speed_maxabs",
+    "approach_track_err_std",
+    "lift_closure_std",
+    "prop_tilt_pitch_release",
+    "carry_right_vy_mean",
+    "carry_right_track_err_std",
+    "prop_retreat_burst_speed",
+    "carry_right_vz_mean",
+    "lift_duration"
+  ],
+  "prior_stable9_in_consensus": [
+    "approach_speed_maxabs",
+    "approach_track_err_std",
+    "lift_closure_std",
+    "prop_retreat_burst_speed"
+  ],
+  "prior_stable9_missing_from_consensus": [
+    "carry_right_track_err_std",
+    "carry_right_vy_mean",
+    "carry_right_vz_mean",
+    "lift_duration",
+    "prop_tilt_pitch_release"
+  ],
+  "new_in_consensus_not_prior_stable9": [],
+  "interpretation": [
+    "Fine protocols stress selection with thin/small trains (high-K, 25\u201340% train, LOO).",
+    "Hetero protocols stress selection when train and test live in different neighborhoods.",
+    "Features with high min_freq in BOTH regimes are the most trustworthy mechanism candidates.",
+    "Features that only survive fine/random splits but drop under hetero may be neighborhood-specific."
+  ]
+}
