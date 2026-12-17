@@ -1,0 +1,41 @@
+{
+  "features": [
+    "novel_fall_omega_max",
+    "novel_fall_speed_max",
+    "novel_fall_vz_min"
+  ],
+  "rule": {
+    "fail_if_any_violent_pct_ge": 0.75,
+    "else": "abstain",
+    "success_call": "not emitted; calm hand motion is not a reliable success",
+    "thresholds": "explore empirical distribution only; labels not used to set cuts"
+  },
+  "explore": {
+    "n": 27,
+    "n_decided": 14,
+    "coverage": 0.5185185185185185,
+    "accuracy_on_decided": 0.7142857142857143,
+    "n_success_call": 0,
+    "n_fail_call": 14,
+    "n_abstain": 13
+  },
+  "confirm": {
+    "n": 16,
+    "n_decided": 8,
+    "coverage": 0.5,
+    "accuracy_on_decided": 0.875,
+    "n_success_call": 0,
+    "n_fail_call": 8,
+    "n_abstain": 8
+  },
+  "all": {
+    "n": 43,
+    "n_decided": 22,
+    "coverage": 0.5116279069767442,
+    "accuracy_on_decided": 0.7727272727272727,
+    "n_success_call": 0,
+    "n_fail_call": 22,
+    "n_abstain": 21
+  },
+  "majority_all": 0.6046511627906976
+}

@@ -1,0 +1,93 @@
+{
+  "metric_name": "Q2_Plus_8feat",
+  "fit_split": "dev35",
+  "dev35_episodes": [
+    3,
+    4,
+    6,
+    7,
+    9,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    22,
+    23,
+    24,
+    27,
+    29,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    40,
+    41,
+    42,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    55
+  ],
+  "formula": "100 * (0.20*u_approach + 0.35*u_K + 0.25*(0.65*u_E + 0.35*u_omega_place) + 0.20*u_gc) * (0.45 + 0.55*u_onset)",
+  "uses_classifier_probability": false,
+  "dev35_norm_params": {
+    "palm_motion_onset_detected": {
+      "direction": "invert",
+      "q05": 0.0,
+      "q50": 0.0,
+      "q95": 1.0
+    },
+    "palm_motion_onset_relative_to_opening_complete_s": {
+      "direction": "as_is",
+      "q05": -0.883972335616818,
+      "q50": 0.0,
+      "q95": 0.0
+    },
+    "rep_hold_cancel": {
+      "direction": "as_is",
+      "q05": 0.4913813754734563,
+      "q50": 0.6366286819031969,
+      "q95": 0.7145544913048224
+    },
+    "log_release_trans_energy": {
+      "direction": "invert",
+      "q05": 0.11996403983279433,
+      "q50": 0.22870007571461273,
+      "q95": 0.607813241605626
+    },
+    "grasp_max_hand_closure": {
+      "direction": "invert",
+      "q05": 0.6615033333333333,
+      "q50": 0.70695,
+      "q95": 0.9050066666666666
+    },
+    "rep_hold_elbow_wrist": {
+      "direction": "as_is",
+      "q05": -0.2551762630805513,
+      "q50": 0.7109856319044877,
+      "q95": 0.9398657910640035
+    },
+    "approach_speed_maxabs": {
+      "direction": "invert",
+      "q05": 0.06653934652484056,
+      "q50": 0.09004922078536795,
+      "q95": 0.3044413455883797
+    },
+    "novel_omega_place_maxabs": {
+      "direction": "invert",
+      "q05": 0.0991779582170325,
+      "q50": 0.1895044062842824,
+      "q95": 0.4367233675817621
+    }
+  }
+}

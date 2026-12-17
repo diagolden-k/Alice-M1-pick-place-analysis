@@ -1,0 +1,22 @@
+{
+  "joint_best": {
+    "method": "ward",
+    "k": 3,
+    "silhouette": 0.23904555093933472,
+    "boot_ari": 0.6037256521416827,
+    "ari_vs_label": 0.02288517751435832,
+    "nmi_vs_label": 0.1564188446666637
+  },
+  "split_fail_best": {
+    "method": "ward",
+    "k": 2,
+    "silhouette": 0.24347852473811762,
+    "boot_ari": 0.8972683017958571
+  },
+  "split_succ_best": {
+    "method": "kmeans",
+    "k": 2,
+    "silhouette": 0.17244166687174253,
+    "boot_ari": 0.24760289359635218
+  }
+}

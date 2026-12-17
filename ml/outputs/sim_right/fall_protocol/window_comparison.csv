@@ -1,0 +1,13 @@
+set,features,explore_decided,explore_acc,confirm_decided,confirm_n,confirm_acc,confirm_wrong
+fall_motion,novel_fall_omega_max novel_fall_speed_max novel_fall_vz_min,14,0.7142857142857143,8,16,0.875,1
+pre_motion,novel_pre_omega_max novel_pre_speed_max novel_pre_vz_min,15,0.6666666666666666,10,16,0.7,3
+fall_angle,novel_fall_tip_delta novel_fall_pitch_delta novel_fall_roll_delta,11,0.6363636363636364,10,16,0.7,3
+pre_angle,novel_pre_tip_delta novel_pre_pitch_delta novel_pre_roll_delta,12,0.6666666666666666,8,16,0.625,3
+release_pose,cube_upright_angle_release cube_tip_release cube_pitch_release cube_roll_release,13,0.7692307692307693,9,16,0.6666666666666666,3
+fall_omega_only,novel_fall_omega_max,7,0.5714285714285714,7,16,0.8571428571428571,1
+fall_speed_only,novel_fall_speed_max,7,0.8571428571428571,4,16,1.0,0
+fall_vz_only,novel_fall_vz_min,6,1.0,5,16,1.0,0
+pre_omega_only,novel_pre_omega_max,7,0.5714285714285714,5,16,0.8,1
+pre_speed_only,novel_pre_speed_max,7,0.7142857142857143,5,16,0.8,1
+place_omega_only,novel_omega_place_maxabs,7,0.5714285714285714,7,16,0.8571428571428571,1
+carry_omega_only,novel_omega_carry_maxabs,7,0.5714285714285714,5,16,0.8,1

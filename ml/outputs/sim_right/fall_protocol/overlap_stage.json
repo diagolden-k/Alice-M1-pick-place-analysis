@@ -1,0 +1,71 @@
+{
+  "stage1_outside": {
+    "n": 29,
+    "correct": 24,
+    "accuracy": 0.8275862068965517,
+    "fail_correct": 17,
+    "fail_n": 19,
+    "success_correct": 7,
+    "success_n": 10
+  },
+  "stage2_search_inside": {
+    "n": 14,
+    "correct": 6,
+    "accuracy": 0.42857142857142855,
+    "fail_correct": 3,
+    "fail_n": 7,
+    "success_correct": 3,
+    "success_n": 7
+  },
+  "stage2_frozen_lift_speed": {
+    "n": 14,
+    "correct": 12,
+    "accuracy": 0.8571428571428571,
+    "fail_correct": 7,
+    "fail_n": 7,
+    "success_correct": 5,
+    "success_n": 7
+  },
+  "two_stage_search": {
+    "n": 43,
+    "correct": 30,
+    "accuracy": 0.6976744186046512,
+    "fail_correct": 20,
+    "fail_n": 26,
+    "success_correct": 10,
+    "success_n": 17
+  },
+  "two_stage_frozen_lift": {
+    "n": 43,
+    "correct": 36,
+    "accuracy": 0.8372093023255814,
+    "fail_correct": 24,
+    "fail_n": 26,
+    "success_correct": 12,
+    "success_n": 17
+  },
+  "chosen_counts": [
+    [
+      "global_joint_speed_std",
+      7
+    ],
+    [
+      "lift_joint_speed_maxabs",
+      4
+    ],
+    [
+      "approach_vz_mean",
+      1
+    ],
+    [
+      "approach_track_err_std",
+      1
+    ],
+    [
+      "approach_track_err_maxabs",
+      1
+    ]
+  ],
+  "n_inside": 14,
+  "n_outside": 29
+}

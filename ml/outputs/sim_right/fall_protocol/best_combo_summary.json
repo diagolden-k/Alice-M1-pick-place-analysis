@@ -1,0 +1,158 @@
+{
+  "chosen": "approach_speed_maxabs+novel_omega_place_maxabs",
+  "chosen_k": 2,
+  "selection_ba": 0.7525999999999988,
+  "top": [
+    {
+      "rank": 1,
+      "features": "approach_speed_maxabs+novel_omega_place_maxabs",
+      "k": 2,
+      "confirm_ba": 0.7525999999999988,
+      "confirm_acc": 0.764
+    },
+    {
+      "rank": 2,
+      "features": "approach_speed_maxabs+novel_pre_pitch_delta+novel_omega_place_maxabs",
+      "k": 3,
+      "confirm_ba": 0.750899999999999,
+      "confirm_acc": 0.764625
+    },
+    {
+      "rank": 3,
+      "features": "approach_speed_maxabs+novel_pre_tip_delta+novel_omega_place_maxabs",
+      "k": 3,
+      "confirm_ba": 0.7505333333333325,
+      "confirm_acc": 0.7645
+    },
+    {
+      "rank": 4,
+      "features": "approach_speed_maxabs+novel_pre_tip_delta+novel_pre_pitch_delta+novel_omega_place_maxabs",
+      "k": 4,
+      "confirm_ba": 0.7493333333333327,
+      "confirm_acc": 0.76225
+    },
+    {
+      "rank": 5,
+      "features": "approach_speed_maxabs+novel_pre_pitch_delta",
+      "k": 2,
+      "confirm_ba": 0.7472333333333334,
+      "confirm_acc": 0.765875
+    },
+    {
+      "rank": 6,
+      "features": "approach_speed_maxabs+novel_pre_omega_max+novel_pre_pitch_delta+novel_omega_place_maxabs",
+      "k": 4,
+      "confirm_ba": 0.7470333333333323,
+      "confirm_acc": 0.758625
+    },
+    {
+      "rank": 7,
+      "features": "approach_speed_maxabs+novel_pre_tip_delta",
+      "k": 2,
+      "confirm_ba": 0.746066666666667,
+      "confirm_acc": 0.765
+    },
+    {
+      "rank": 8,
+      "features": "approach_speed_maxabs+novel_fall_omega_max+novel_pre_pitch_delta",
+      "k": 3,
+      "confirm_ba": 0.7460666666666662,
+      "confirm_acc": 0.7605
+    },
+    {
+      "rank": 9,
+      "features": "approach_speed_maxabs+novel_fall_omega_max+novel_pre_tip_delta",
+      "k": 3,
+      "confirm_ba": 0.7456999999999997,
+      "confirm_acc": 0.760375
+    },
+    {
+      "rank": 10,
+      "features": "approach_speed_maxabs+novel_fall_omega_max+novel_pre_omega_max+novel_pre_pitch_delta+novel_omega_place_maxabs",
+      "k": 5,
+      "confirm_ba": 0.7456666666666657,
+      "confirm_acc": 0.757
+    },
+    {
+      "rank": 11,
+      "features": "approach_speed_maxabs+novel_pre_omega_max+novel_pre_tip_delta+novel_omega_place_maxabs",
+      "k": 4,
+      "confirm_ba": 0.7456333333333323,
+      "confirm_acc": 0.756875
+    },
+    {
+      "rank": 12,
+      "features": "approach_speed_maxabs+novel_fall_omega_max+novel_pre_tip_delta+novel_pre_pitch_delta",
+      "k": 4,
+      "confirm_ba": 0.7455666666666664,
+      "confirm_acc": 0.758875
+    },
+    {
+      "rank": 13,
+      "features": "approach_speed_maxabs+novel_pre_omega_max+novel_pre_tip_delta+novel_pre_pitch_delta+novel_omega_place_maxabs",
+      "k": 5,
+      "confirm_ba": 0.7447333333333325,
+      "confirm_acc": 0.75575
+    },
+    {
+      "rank": 14,
+      "features": "approach_speed_maxabs+novel_fall_omega_max+novel_pre_pitch_delta+novel_omega_place_maxabs",
+      "k": 4,
+      "confirm_ba": 0.744699999999999,
+      "confirm_acc": 0.756375
+    },
+    {
+      "rank": 15,
+      "features": "approach_speed_maxabs+novel_fall_omega_max+novel_pre_omega_max+novel_pre_tip_delta+novel_omega_place_maxabs",
+      "k": 5,
+      "confirm_ba": 0.7442666666666657,
+      "confirm_acc": 0.75525
+    }
+  ],
+  "show": {
+    "confirm": {
+      "accuracy": {
+        "mean": 0.7656875,
+        "p10": 0.6875,
+        "p50": 0.75,
+        "p90": 0.875
+      },
+      "fail_recall": {
+        "mean": 0.7927000000000001,
+        "p10": 0.6,
+        "p50": 0.8,
+        "p90": 0.9
+      },
+      "success_recall": {
+        "mean": 0.7206666666666667,
+        "p10": 0.5,
+        "p50": 0.6666666666666666,
+        "p90": 1.0
+      }
+    },
+    "all": {
+      "accuracy": {
+        "mean": 0.7672790697674416,
+        "p10": 0.7209302325581395,
+        "p50": 0.7674418604651163,
+        "p90": 0.813953488372093
+      },
+      "fail_recall": {
+        "mean": 0.8021923076923079,
+        "p10": 0.7692307692307693,
+        "p50": 0.8076923076923077,
+        "p90": 0.8461538461538461
+      },
+      "success_recall": {
+        "mean": 0.7138823529411763,
+        "p10": 0.6470588235294118,
+        "p50": 0.7058823529411765,
+        "p90": 0.7647058823529411
+      }
+    }
+  },
+  "fail_high_fraction": {
+    "접근 속력": 1.0,
+    "놓기 각속도": 0.998
+  }
+}
