@@ -1,0 +1,5 @@
+cluster,name,n,n_success,n_fail,success_rate,Strict5_Q_mean,Strict5_Q_std,approach_track_err_std_raw_mean,approach_track_err_std_z_mean,novel_finger_sync_at_grasplift_mean_raw_mean,novel_finger_sync_at_grasplift_mean_z_mean,novel_lift_closure_slope_raw_mean,novel_lift_closure_slope_z_mean,novel_post_release_omega_max_raw_mean,novel_post_release_omega_max_z_mean,carry_right_vy_mean_raw_mean,carry_right_vy_mean_z_mean,episodes
+J0,정석 · 안정 성공형,21,19,2,0.905,67.82,9.83,0.0304,-0.589,0.0184,0.632,0.0017,0.368,1.0142,0.674,-0.0676,-0.84,"9,13,14,16,17,22,23,26,27,29,30,31,36,37,38,39,41,42,43,44,47"
+J1,완만 운반 · 파지 보상 성공형,6,6,0,1.0,53.59,6.01,0.0318,-0.362,0.0182,0.595,0.0021,0.715,0.8032,0.06,-0.0092,1.107,"20,32,33,34,40,46"
+J2,접근 불안정 실패형,10,1,9,0.1,26.36,13.34,0.0436,1.54,0.0126,-0.664,0.0007,-0.325,0.5118,-0.789,-0.0301,0.409,"1,3,4,6,7,10,15,18,24,35"
+J3,그립 · 들기 풀림 실패형,11,1,10,0.091,31.3,6.38,0.0335,-0.078,0.0114,-0.927,0.0001,-0.797,0.576,-0.602,-0.0235,0.628,"2,5,8,11,12,19,21,25,28,45,48"

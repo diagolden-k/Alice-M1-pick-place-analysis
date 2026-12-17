@@ -1,0 +1,57 @@
+{
+  "features": [
+    "approach_track_err_std",
+    "novel_finger_sync_at_grasplift_mean",
+    "novel_lift_closure_slope",
+    "novel_post_release_omega_max",
+    "carry_right_vy_mean"
+  ],
+  "fit_split": "explore_31",
+  "bounds": {
+    "approach_track_err_std": {
+      "q05": 0.02664622518694076,
+      "q95": 0.04622316171256227,
+      "short": "접근 궤적 오차",
+      "unit": "rad",
+      "dir": "lower_better",
+      "weight": 0.2,
+      "penalty_label": "접근 흔들림 과다"
+    },
+    "novel_finger_sync_at_grasplift_mean": {
+      "q05": 0.008891791281263958,
+      "q95": 0.02261148348656996,
+      "short": "파지 손가락 적응도",
+      "unit": "rad",
+      "dir": "higher_better",
+      "weight": 0.2,
+      "penalty_label": "그립 적응 부족"
+    },
+    "novel_lift_closure_slope": {
+      "q05": -0.00029697314878370684,
+      "q95": 0.003329613549390707,
+      "short": "들기 닫힘 유지 기울기",
+      "unit": "rad/frame",
+      "dir": "higher_better",
+      "weight": 0.2,
+      "penalty_label": "들기 중 그립 풀림"
+    },
+    "novel_post_release_omega_max": {
+      "q05": 0.259408438272673,
+      "q95": 1.299113803377427,
+      "short": "개방 직후 회전 속도",
+      "unit": "rad/s",
+      "dir": "higher_better",
+      "weight": 0.2,
+      "penalty_label": "개방 후퇴 회전 미흡"
+    },
+    "carry_right_vy_mean": {
+      "q05": -0.09020288917593883,
+      "q95": -0.005925618975502478,
+      "short": "오른쪽 운반 속도",
+      "unit": "m/s",
+      "dir": "lower_better",
+      "weight": 0.2,
+      "penalty_label": "우측 운반 추진 부족"
+    }
+  }
+}

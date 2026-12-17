@@ -1,0 +1,167 @@
+{
+  "descriptive_rest_top": [
+    {
+      "feature": "approach_track_err_maxabs",
+      "d": 0.9260068917130413
+    },
+    {
+      "feature": "descend_speed_maxabs",
+      "d": -0.7479615062773741
+    },
+    {
+      "feature": "descend_frac",
+      "d": -0.7241487016305658
+    },
+    {
+      "feature": "descend_speed_std",
+      "d": -0.7234184054351674
+    },
+    {
+      "feature": "place_acc_mag_std",
+      "d": -0.7193260727825184
+    },
+    {
+      "feature": "novel_presecure_partial_close_max",
+      "d": -0.6898761798732059
+    },
+    {
+      "feature": "global_closure_maxabs",
+      "d": -0.6898761798732059
+    },
+    {
+      "feature": "novel_omega_place_maxabs",
+      "d": -0.6725874619299204
+    },
+    {
+      "feature": "novel_thumb_gap_std",
+      "d": -0.6688335008235716
+    },
+    {
+      "feature": "novel_omega_place_std",
+      "d": -0.6629890674250567
+    },
+    {
+      "feature": "place_joint_jerk_std",
+      "d": -0.6570155584562302
+    },
+    {
+      "feature": "lift_joint_speed_maxabs",
+      "d": 0.6524091789688462
+    },
+    {
+      "feature": "lift_joint_speed_std",
+      "d": 0.6441464933385492
+    },
+    {
+      "feature": "novel_post_release_omega_max",
+      "d": -0.6397884887343275
+    },
+    {
+      "feature": "novel_fall_omega_max",
+      "d": -0.6397884887343275
+    }
+  ],
+  "stage1_test_acc": {
+    "n_reps": 200,
+    "mean": 0.8326291265923618,
+    "p10": 0.7142857142857143,
+    "p50": 0.8333333333333334,
+    "p90": 1.0
+  },
+  "stage2_test_acc": {
+    "n_reps": 200,
+    "mean": 0.4433975876419762,
+    "p10": 0.2727272727272727,
+    "p50": 0.4494949494949495,
+    "p90": 0.6
+  },
+  "stage2_test_n": {
+    "n_reps": 200,
+    "mean": 12.84,
+    "p10": 10.0,
+    "p50": 13.0,
+    "p90": 17.0
+  },
+  "stage2_fail_ok": {
+    "n_reps": 200,
+    "mean": 2.285,
+    "p10": 0.0,
+    "p50": 2.0,
+    "p90": 5.0
+  },
+  "stage2_fail_n": {
+    "n_reps": 200,
+    "mean": 5.43,
+    "p10": 3.0,
+    "p50": 5.0,
+    "p90": 9.0
+  },
+  "stage2_succ_ok": {
+    "n_reps": 200,
+    "mean": 3.425,
+    "p10": 2.0,
+    "p50": 3.0,
+    "p90": 6.0
+  },
+  "stage2_succ_n": {
+    "n_reps": 200,
+    "mean": 7.41,
+    "p10": 6.0,
+    "p50": 7.0,
+    "p90": 9.0
+  },
+  "all_test_acc": {
+    "n_reps": 200,
+    "mean": 0.6036363636363636,
+    "p10": 0.5,
+    "p50": 0.5909090909090909,
+    "p90": 0.7272727272727273
+  },
+  "all_test_correct_rate_note": "accuracy on the 22 test episodes",
+  "top_stage2_features": [
+    [
+      "global_joint_speed_maxabs",
+      10
+    ],
+    [
+      "global_joint_speed_std",
+      10
+    ],
+    [
+      "approach_track_err_std",
+      10
+    ],
+    [
+      "global_closure_std",
+      8
+    ],
+    [
+      "lift_joint_acc_mean",
+      6
+    ],
+    [
+      "global_dy",
+      6
+    ],
+    [
+      "approach_track_err_maxabs",
+      6
+    ],
+    [
+      "descend_joint_jerk_mean",
+      4
+    ],
+    [
+      "cube_vxy_release",
+      4
+    ],
+    [
+      "global_acc_mag_mean",
+      4
+    ]
+  ],
+  "stage2_majority_fail_acc": {
+    "mean": 0.40757517536213356,
+    "p50": 0.4166666666666667
+  }
+}
